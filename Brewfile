@@ -162,6 +162,9 @@ if OS.mac? && !ENV["CI"]
   # Knowledge base that works on top of a local folder of plain text Markdown files https://obsidian.md/
   cask "obsidian"
 
+  # App to write, plan, collaborate, and get organised https://www.notion.com/
+  cask "notion"
+
   # Voice and text chat software. https://discord.com
   cask "discord"
 
