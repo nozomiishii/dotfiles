@@ -18,10 +18,10 @@ mkdir -p ~/.gemini/config/rules
 cp home/AGENTS.md ~/.gemini/config/rules/AGENTS.md
 
 # Agents (skills)
-mkdir -p ~/.agents ~/.claude/skills ~/.gemini/config/skills
+# Antigravity 2.36.0 以降は ~/.agents/skills を直接読むため、~/.gemini/config/skills へはコピーしない
+mkdir -p ~/.agents ~/.claude/skills
 cp -R home/.agents/. ~/.agents/
 cp -R home/.agents/skills/. ~/.claude/skills/
-cp -R home/.agents/skills/. ~/.gemini/config/skills/
 
 # mise
 if ! command -v mise >/dev/null 2>&1; then
