@@ -563,6 +563,11 @@
 
   // ----------------------------------------------------------------
   // Cursor
+  // Agent の返信言語用の settings.json キーは、現行 Cursor 3.31 にも公式ドキュメントにもない。
+  // 以前の「AI Response Language」は User Rules に統合された。
+  // 設定場所: Cursor Settings → Customize → Rules → User Rules
+  // https://cursor.com/docs/rules
+  // https://forum.cursor.com/t/why-cant-i-set-the-output-language-of-cursor-to-simplified-chinese-anymore/161872
   // ----------------------------------------------------------------
   "cursor.composer.shouldChimeAfterChatFinishes": false,
   "cursor.composer.usageSummaryDisplay": "always",
