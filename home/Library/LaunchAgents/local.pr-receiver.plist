@@ -10,8 +10,8 @@
     <string>/bin/zsh</string>
     <string>-l</string>
     <string>-c</string>
-    <!-- 設定ファイルが無いマシンでは bun 未導入でも exit 0 で静かに終了し、PATH を補ってから起動 -->
-    <string>[ -f "$HOME/.config/pr-receiver/env" ] || exit 0; export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"; exec "$HOME/.local/bin/pr-receiver.ts"</string>
+    <!-- 設定ファイルが無いマシンでは exit 0 で静かに終了し、あるマシンだけ env を読み込んで起動 -->
+    <string>[ -f "$HOME/.config/pr-receiver/env" ] || exit 0; set -a; source "$HOME/.config/pr-receiver/env"; set +a; export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"; exec "$HOME/.local/bin/pr-receiver.ts"</string>
   </array>
 
   <!-- ログイン時に起動し、異常終了時のみ再起動（設定未配置のマシンでは exit 0 でループしない） -->
