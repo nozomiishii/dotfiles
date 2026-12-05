@@ -44,6 +44,8 @@ trust_brew_bundle_formulae() {
   brew trust --formula \
     smudge/smudge/nightlight \
     stripe/stripe-cli/stripe
+  brew trust --cask \
+    saffsanity/sill/sill
 }
 
 if ! command -v brew >/dev/null 2>&1; then
