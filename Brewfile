@@ -216,6 +216,9 @@ if OS.mac? && !ENV["CI"]
   # Tool for using an iPad as a second display https://www.duetdisplay.com/
   cask "duet"
 
+  # Stream Mac windows to iPhone and iPad https://getsill.app/
+  cask "saffsanity/sill/sill", trusted: true
+
   # Mozilla Firefox https://www.mozilla.org/firefox
   cask "firefox"
 
