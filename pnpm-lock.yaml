@@ -213,8 +213,8 @@ importers:
         specifier: 0.81.0
         version: 0.81.0
       skills:
-        specifier: 1.9.1
-        version: 1.9.1
+        specifier: 1.10.0
+        version: 1.10.0
 
 packages:
 
@@ -1114,8 +1114,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  skills@1.9.1:
-    resolution: {integrity: sha512-apCGOld13FyVhv3282T/PmDKdtaH/UI5idOGvzAfhOEsFu5lR5ih+oaYk8QbruH8Zyxh2DgBJORnnmOpz5s1Rw==}
+  skills@1.10.0:
+    resolution: {integrity: sha512-GCi3k1IoaJuRlra9ebby+ANYphAnkBiehRm6ql+FIGA33pM6cLGTWLyrzC+Pxt5HIT95q5o92niW8B0oKWM2fQ==}
     engines: {node: '>=22.20.0'}
     hasBin: true
 
@@ -2002,7 +2002,7 @@ snapshots:
 
   semver@7.8.6: {}
 
-  skills@1.9.1:
+  skills@1.10.0:
     dependencies:
       nostics: 1.4.0
       tar: 7.5.24
