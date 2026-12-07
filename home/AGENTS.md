@@ -97,7 +97,7 @@
 
 ## PR の運用
 
-- PR の運用（本文・タイトル・レビュー対応・マージ後）は [PR の運用](https://github.com/nozomiishii/dotfiles/blob/main/docs/PR%E3%81%AE%E9%81%8B%E7%94%A8.md) に従う
+- PR の運用（担当ラベル・本文・タイトル・レビュー対応・マージ後）は [PR の運用](https://github.com/nozomiishii/dotfiles/blob/main/docs/PR%E3%81%AE%E9%81%8B%E7%94%A8.md) に従う
 
 ## Issue
 
