@@ -69,7 +69,7 @@
 
 - GitHub に登録する secret は `OP_SERVICE_ACCOUNT_TOKEN` だけにする。他のシークレットを GitHub Secrets に置かない。
 - 1Password の参照 `op://<vault>/<item>/<section>/<field>` は、区切りごとに次で決める。
-  - vault は配り先で決める。使う repo が 1 つなら repo 名、2 つ以上で共有するなら用途名、repo が無いプロジェクトはプロジェクト名
+  - vault は配り先で決める。使う repo が 1 つなら repo 名、2 つ以上で共有するなら用途名（読む repo の組ごとに分ける）、repo が無いプロジェクトはプロジェクト名
   - item は発行元のサービス名
   - vault と item は kebab-case で書く
   - field 名は環境変数名
