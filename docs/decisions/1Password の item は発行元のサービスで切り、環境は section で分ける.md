@@ -52,13 +52,11 @@ date: 2026-10-03
 
 ブラウザに配る値は bundle で公開されるので、1Password に入れても隠せない。Sentry の DSN も公開してよいと [Sentry が明記している](https://docs.sentry.io/concepts/key-terms/dsn-explainer/)。
 
-次の vault は、鍵 1 つごとの item と組み込みの field を使う今の形のまま変えない。
-
-- `cloudflare-access`: infra が作った Access の service token を置く用途名の vault
+Service Account は許可された vault 内の item をすべて読めるため、用途名の vault は読む repo の組ごとに分ける。
 
 ### item の切り方
 
-発行元のサービスごとに item を 1 つ作る。鍵 1 つごとの item は infra とそろうが、item を複製して値を変えないまま使い回す事故を重く見て採らない。
+発行元のサービスごとに item を 1 つ作る。item を複製して値を変えないまま使い回す事故を重く見て、鍵 1 つごとの item は採らない。
 
 ### section の名前
 
