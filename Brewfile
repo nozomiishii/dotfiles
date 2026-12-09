@@ -54,6 +54,9 @@ if OS.mac? && !ENV["CI"]
   # Terminal emulator that uses platform-native UI and GPU acceleration https://ghostty.org/
   cask "ghostty"
 
+  # Terminal multiplexer with persistent sessions https://www.superlogical.com/rex
+  cask "rex-app"
+
   # Japanese programming font combining JetBrains Mono and BIZ UDGothic https://github.com/yuru7/udev-gothic
   cask "font-udev-gothic"
 
@@ -215,6 +218,9 @@ if OS.mac? && !ENV["CI"]
 
   # Tool for using an iPad as a second display https://www.duetdisplay.com/
   cask "duet"
+
+  # Stream Mac windows to iPhone and iPad https://getsill.app/
+  cask "saffsanity/sill/sill", trusted: true
 
   # Mozilla Firefox https://www.mozilla.org/firefox
   cask "firefox"

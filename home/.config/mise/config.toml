@@ -1,22 +1,22 @@
 # https://mise.jdx.dev/configuration.html
 [tools]
-node = "26.13.1"
+node = "26.14.0"
 bun = "1.4.5"
-pnpm = "12.24.0"
-uv = "0.13.10"
-"op" = "2.42.0"
+pnpm = "12.27.0"
+uv = "0.13.13"
+"op" = "2.43.0"
 rust = { version = "1.100.1", components = ["rust-analyzer"] }
 ruby = "4.0.10"
 go = "1.27.4"
 "npm:typescript-language-server" = "6.1.0"
-"npm:@devcontainers/cli" = "0.91.0"
+"npm:@devcontainers/cli" = "0.92.0"
 "npm:@antfu/ni" = "30.6.0"
 # Brewfile のフォーマット用
 "gem:rufo" = "0.18.2"
 # mise の zsh 補完用
-usage = "7.4.1"
+usage = "7.5.0"
 # Antigravity CLI
-agy = "1.5.21"
+agy = "1.5.25"
 
 [bootstrap.packages]
 # Apple Brooklyn event inspired screen saver for Apple Silicon https://github.com/nozomiishii/Brooklyn
