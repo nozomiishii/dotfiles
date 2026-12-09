@@ -7,10 +7,7 @@
 - 明示的な指定なしに Draft PR を作らない。
 - PR タイトルは repo の commitlint 設定に従う。
 - PR に依頼と無関係な変更を混ぜない。
-- merge 手順が発生する場合や大きな変更を分割して出す場合は、[GitHub Stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs) を GitHub CLI の `gh stack` で作る（単に base ブランチをつなぐだけにしない）。
-  - 新規作成: `gh stack init` → `gh stack add <branch>` → `gh stack submit`
-  - 既存のブランチや PR をスタックに束ねる: `gh stack link <PR番号やブランチ名をボトムアップ順に>`
-  - スタック全体の同期・リベース: `gh stack sync`
+- merge 手順が発生する場合や大きな変更を分割して出す場合は、[GitHub Stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs) を GitHub CLI の `gh stack` で作る
 - PR を作ったら、レビューコメントも含めて conflict や CI 失敗を監視してマージできる状態にする。ユーザーがコメントやマージを都度知らせる必要はないように、担当のエージェントが能動的に確認する。
 - 運用の変更や改善があったら、その都度このドキュメントへ記録し、PR で提案する。
 - PR のリンクをユーザーへ渡すときは、GitHub の URL と、レビューアプリで直接開く URL（`https://github.nozomiishii.dev/?url=<GitHub の PR URL>`）の両方を添える。
