@@ -26,9 +26,9 @@ description: >-
 
 - infra への変更は PR で入れる。visibility と description はこの PR で決める。visibility はユーザーに確認する。公開なら GitHub Actions が無料になる。
 - plan / apply は infra の AGENTS.md の実行境界に従う。apply はユーザーが行う。
-- `auto_init` は false にし、GitHub の README と `Initial commit` を生成させない。認証と作成の順序は [infra の運用](https://github.com/nozomiishii/infra/blob/main/docs/運用.md#新しい-repo-を追加する)に従う。
-- repo 固有の CI を必須チェックにするときは、workflow に集約 `required` job を持たせ、infra の `required_status_checks` に `<workflow> / required` の名前で登録された状態にする。正本は infra の docs/required_status_checksの命名と最小構成.md。共通チェックの `recommended / required` は infra が付ける。
-- private repo の CI は自宅 Mac mini の self-hosted runner で動く。runner が新しい repo の job を拾うには、ユーザーの手作業が要る。次の条件を[runner の運用](https://github.com/nozomiishii/infra/blob/main/docs/github-runner.md#repo-を足す外す)と一緒にユーザーに伝える。
+- `auto_init` は false にし、GitHub の README と `Initial commit` を生成させない。認証と作成の順序は [infra の GitHub リポジトリ管理](https://github.com/nozomiishii/infra/blob/main/docs/GitHubリポジトリ管理.md#新しいリポジトリを追加する手順)に従う。
+- repo 固有の CI を必須チェックにするときは、workflow に集約 `required` job を持たせ、infra の `required_status_checks` に `<workflow> / required` の名前で登録された状態にする。正本は infra の `docs/required_status_checks.md`。共通チェックの `recommended / required` は infra が付ける。
+- private repo の CI は自宅 Mac mini の self-hosted runner で動く。runner が新しい repo の job を拾うには、ユーザーの手作業が要る。次の条件を [runner の運用](https://github.com/nozomiishii/infra/blob/main/docs/github-runner.md#リポジトリの追加削除)と一緒にユーザーに伝える。
   - 作成された repo が、runner の fine-grained PAT の Repository access に含まれている
   - infra の PR の merge 後、Mac mini に新しい repo 用の runner が登録されている
 

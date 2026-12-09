@@ -21,8 +21,7 @@ description: >-
 置き場はこのスキルの中で決め、ユーザーへ一問一答しない。
 
 - 未着手の話（思いつき、保留）、実装が終わるまでの設計書と計画 → 対象 repo の issue
-- なぜこうしたかの判断記録 → 対象 repo の `docs/decisions/` に ADR
-- 今どうなっているかの事実（仕様、手順） → 対象 repo の `docs/`（実装の PR に同梱。実装完了時に issue から残す仕様を移す）
+- 仕様・手順・なぜそう決めたかの設計判断 → 対象 repo の `docs/` に 1 ノート＝1 トピック（1 主張）で書く（実装の PR に同梱。方針や仕様が変わったら新しい決定ログを足すのではなく、該当するノートを直接書き換えて常に最新を保つ。実装完了時に issue から残す内容を移す）
 - エージェントへの行動指針 → `AGENTS.md`（全 repo 共通は dotfiles の `home/AGENTS.md`、repo 固有は対象 repo の `AGENTS.md`。repo や上位ディレクトリに `CLAUDE.md`、`.claude/CLAUDE.md`、`CLAUDE.local.md` があると `AGENTS.md` が読まれないため、書き先についてユーザーに判断を聞く）
 - repo に限らない学び → `nozomiishii/brain` の知識ノート（分類や書式は brain repo の指示に従う）
 
@@ -39,7 +38,7 @@ description: >-
 - README: `README.ja.md` と `README.md` を両方置くときは同じ構成を保ち、食い違うときは日本語版を正とする。
 - SKILL.md・routine の prompt: ゴール、境界、出力の条件を書く。手順やコマンドを足す必要が出たらユーザーに判断を聞く。
 - コード内コメント: 会話でユーザーから質問が出た項目を書く。
-- ADR: 対象 repo に既存書式があれば従い、無ければ frontmatter（`status`, `date`）と 4 見出し（`背景と課題`、`検討した選択肢`、`決定`、`結果`）にする。却下した案も残す。差し替え時は `status: superseded by <後継 ADR>` として理由を冒頭に書く。
+- `docs/` のノート: 1 ノートに 1 つのトピック・主張を収め、話題が分かれるときはノートを切り出して標準 Markdown リンクで相互につなぐ（`docs/README.md` がある repo では新規ノートをそこにも載せる）。先頭には Obsidian 互換の YAML frontmatter（`tags`・`aliases`）を付け、更新履歴は Git に任せて `updated` は置かない。意思決定を伴うトピックでは、選んだ理由・見送った案・引き受けている制約・見直しのタイミングを同じノート内に残す。
 
 ## 文章の推敲
 
