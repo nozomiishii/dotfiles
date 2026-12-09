@@ -18,43 +18,35 @@ $line_break\
 $character
 """
 
-
 # username と hostname は SSH 先でだけ表示する (ssh_only は既定値)
 [username]
 format = '[$user](bold yellow)@'
-
 
 [hostname]
 ssh_only = true
 format = '[$hostname](bold yellow) '
 
-
 [character]
 success_symbol = '[→](bold green)'
 error_symbol = '[x](bold red)'
-
 
 [cmd_duration]
 format = '[$duration]($style) '
 show_notifications = true
 min_time_to_notify = 60_000
 
-
 [git_branch]
 format = '[git:\([($branch)](bold red)\)]($style) '
 style = 'bold blue'
-
 
 [git_state]
 style = 'bold red'
 format = '[$state( $progress_current/$progress_total)]($style) '
 
-
 [git_commit]
 format = '[$hash$tag]($style) '
 style = 'bold blue'
 tag_symbol = 'tag: '
-
 
 [git_status]
 format = '$conflicted[$ahead_behind](bold blue)$stashed$staged$deleted$renamed$modified$untracked'
