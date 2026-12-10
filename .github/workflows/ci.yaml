@@ -51,6 +51,7 @@ jobs:
               - "home/skills-lock.json"
               - "package.json"
               - "pnpm-lock.yaml"
+              - "pnpm-workspace.yaml"
 
   format:
     runs-on: ubuntu-slim
@@ -71,6 +72,29 @@ jobs:
 
       - name: Format check
         run: pnpm format
+
+  lint:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: read # required by actions/checkout to fetch repository code
+    steps:
+      - name: Get code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup tools
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
 
   install:
     needs: changes
@@ -94,7 +118,7 @@ jobs:
   required:
     # name 変更時は infra 側の required_status_checks も更新する
     name: CI / required
-    needs: [changes, format, install]
+    needs: [changes, format, lint, install]
     if: always()
     runs-on: ubuntu-slim
     timeout-minutes: 1
