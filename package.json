@@ -41,7 +41,7 @@
     "eslint": "10.16.0",
     "lefthook": "2.3.1",
     "markdownlint-cli2": "0.24.2",
-    "oxfmt": "0.81.0",
+    "oxfmt": "0.82.0",
     "skills": "1.10.1",
     "typescript": "6.0.3"
   },
