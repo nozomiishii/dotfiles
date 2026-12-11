@@ -14,7 +14,7 @@ go = "1.27.4"
 # Brewfile のフォーマット用
 "gem:rufo" = "0.18.2"
 # mise の zsh 補完用
-usage = "7.5.0"
+usage = "7.6.0"
 # Antigravity CLI
 agy = "1.5.25"
 
