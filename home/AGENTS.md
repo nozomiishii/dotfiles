@@ -83,6 +83,7 @@
 
 ## GitHub・リポジトリ運用
 
+- リポジトリの修正は、repo 固有の指定がある場合を除き `git worktree` で作業ブランチを作って行う。
 - PR の運用（担当ラベル・本文・タイトル・レビュー対応・マージ後）は [PR の運用](https://github.com/nozomiishii/dotfiles/blob/main/docs/PR%E3%81%AE%E9%81%8B%E7%94%A8.md) に従う。
 - Issue のタイトルは作業の概要を日本語で書き（`feat:` などの Conventional Commits 形式にはしない）、分類は Labels で付ける。
 - 自分と所属 Organization 以外の管理外のリポジトリへの書き込みは /oss スキルを使う。
