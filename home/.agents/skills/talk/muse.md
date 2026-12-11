@@ -36,15 +36,15 @@ BODY
 export TALK_BODY
 
 osascript <<'EOF'
-set mailFrom to system attribute "TALK_FROM"
-set mailTo to system attribute "TALK_TO"
-set mailSubject to system attribute "TALK_SUBJECT"
-set mailBody to system attribute "TALK_BODY"
+set senderAddr to system attribute "TALK_FROM"
+set targetAddr to system attribute "TALK_TO"
+set msgSubject to system attribute "TALK_SUBJECT"
+set msgBody to system attribute "TALK_BODY"
 
 tell application "Mail"
-    set newMessage to make new outgoing message with properties {subject:mailSubject, content:mailBody, sender:mailFrom, visible:false}
+    set newMessage to make new outgoing message with properties {subject:msgSubject, content:msgBody, sender:senderAddr, visible:false}
     tell newMessage
-        make new to recipient at end of to recipients with properties {address:mailTo}
+        make new to recipient at end of to recipients with properties {address:targetAddr}
     end tell
     send newMessage
 end tell
