@@ -1,61 +1,89 @@
 {
-  "version": 2,
   "skills": {
+    "component-docs": {
+      "commit": "2984d7950bfdb09e25b3a1389092d76b696d2511",
+      "computedHash": "c0ff93cd23de5f55a3159aa70688595cbe3237ca98af50340074ecbcb05f4f1b",
+      "skillPath": "skills/component-docs/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
     "defuddle": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "computedHash": "d2a7c7818a403ebca2e9740c2eabed8ac31a9927a697791570843f0a4ca998bf",
       "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
-      "computedHash": "d2a7c7818a403ebca2e9740c2eabed8ac31a9927a697791570843f0a4ca998bf"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "json-canvas": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "computedHash": "5d0499ad8ce7f68bcd501bea93a80c3a0406722f182a5b50cd9d1ec3c34c4ea5",
       "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
-      "computedHash": "5d0499ad8ce7f68bcd501bea93a80c3a0406722f182a5b50cd9d1ec3c34c4ea5"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "knap": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "computedHash": "a1c609fa7cdc2de45a04d989b49b16ba691308d611733e08388f5e22c01cf5ec",
       "skillPath": "plugins/obsidian/skills/knap/SKILL.md",
-      "computedHash": "a1c609fa7cdc2de45a04d989b49b16ba691308d611733e08388f5e22c01cf5ec"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-bases": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "computedHash": "69a3105a2237f0d09a74ee197a64be3c3a07e401e4dcd7fd9ad499c574b58cf6",
       "skillPath": "plugins/obsidian/skills/obsidian-bases/SKILL.md",
-      "computedHash": "69a3105a2237f0d09a74ee197a64be3c3a07e401e4dcd7fd9ad499c574b58cf6"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-cli": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "computedHash": "c50a6a32f35be2656fcae1b1ead19fd8ef228fcd89b852d4d8b9f9b93b975a1c",
       "skillPath": "plugins/obsidian/skills/obsidian-cli/SKILL.md",
-      "computedHash": "c50a6a32f35be2656fcae1b1ead19fd8ef228fcd89b852d4d8b9f9b93b975a1c"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-headless": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "computedHash": "4cc2015ac915d7cf7114fd4c7b46e02475ced3cf711b84025432a33fc8bad24d",
       "skillPath": "plugins/obsidian/skills/obsidian-headless/SKILL.md",
-      "computedHash": "4cc2015ac915d7cf7114fd4c7b46e02475ced3cf711b84025432a33fc8bad24d"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
     },
     "obsidian-markdown": {
-      "source": "obsidianmd/obsidian-skills",
       "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
-      "sourceType": "github",
+      "computedHash": "c5c46fd4ab6321d2ccc3f680ee5372efd1d070749e6ddb8e571e0b0c2ac1ae16",
       "skillPath": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
-      "computedHash": "c5c46fd4ab6321d2ccc3f680ee5372efd1d070749e6ddb8e571e0b0c2ac1ae16"
+      "source": "obsidianmd/obsidian-skills",
+      "sourceType": "github"
+    },
+    "test-stories": {
+      "commit": "2984d7950bfdb09e25b3a1389092d76b696d2511",
+      "computedHash": "eaef98166ba3cc644e5bc6c90a9ab0dfd2c3490c339dee992789123aa50ad203",
+      "skillPath": "skills/test-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "ui-review": {
+      "commit": "2984d7950bfdb09e25b3a1389092d76b696d2511",
+      "computedHash": "815d054e688fa19e6b4b77421a8d9a0f74aabd55b7ca835c14379912bb82b2a4",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    },
+    "write-stories": {
+      "commit": "2984d7950bfdb09e25b3a1389092d76b696d2511",
+      "computedHash": "05567f5a8d34cd182f1388ccab05a11cff7419240e290489324cbec446947279",
+      "skillPath": "skills/write-stories/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
     },
     "yomiyasu": {
-      "source": "nanaism/yomiyasu",
       "commit": "ddf365b5d5b36a7aa4ffab798dce1b694dbb1afd",
-      "sourceType": "github",
+      "computedHash": "e932db01ae30a709e6a5ce96941bb3774f2d2c130fd167140de0ee8a0ffb2e8e",
       "skillPath": "skills/yomiyasu/SKILL.md",
-      "computedHash": "e932db01ae30a709e6a5ce96941bb3774f2d2c130fd167140de0ee8a0ffb2e8e"
+      "source": "nanaism/yomiyasu",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
