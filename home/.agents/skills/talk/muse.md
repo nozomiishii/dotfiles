@@ -23,38 +23,45 @@ macOS の標準メールアプリ（Mail.app）を `osascript` で操作し、Mu
 ## 送信
 
 1. 依頼内容をもとに From・To・件名・本文の下書きをチャットで提示し、ユーザーの承認を待つ。
-2. 承認を得たら、件名と本文をクォート付き heredoc で UTF-8 の一時ファイルへ書き出し、`osascript` を実行する。スニペット全体を 1 回のシェル実行で流すこと。AppleScript へはファイルのパスだけを環境変数で渡し、内容は `read ... as «class utf8»` で読み込む。送信元と宛先のメールアドレスは ASCII のため、環境変数でそのまま渡す。環境変数の値を `system attribute` で直接読むと、実行環境によっては非 ASCII 文字が MacRoman として解釈され、件名と本文が文字化けする。Mail.app の `send` は送信キュー投入までを行うため、エラーが無ければ送信依頼の完了として扱う。
+2. 承認を得たら、次のスニペットを 1 回のシェル実行で流して送信する。Mail.app の `send` は送信キュー投入までを行うため、エラーが無ければ送信依頼の完了として扱う。
 
 ```bash
+(
+set -e
 export TALK_FROM='you@example.com'
 export TALK_TO='agent@example.com'
 
 TALK_TMPDIR=$(mktemp -d)
 trap 'rm -rf "$TALK_TMPDIR"' EXIT
 
-cat > "$TALK_TMPDIR/subject.txt" <<'SUBJECT'
+cat > "$TALK_TMPDIR/subject.txt" <<'TALK_SUBJECT_EOF'
 件名
-SUBJECT
+TALK_SUBJECT_EOF
 
-cat > "$TALK_TMPDIR/body.txt" <<'BODY'
+cat > "$TALK_TMPDIR/body.txt" <<'TALK_BODY_EOF'
 本文をここに書く
-BODY
+TALK_BODY_EOF
 
 export TALK_SUBJECT_FILE="$TALK_TMPDIR/subject.txt"
 export TALK_BODY_FILE="$TALK_TMPDIR/body.txt"
 
 osascript <<'EOF'
+on readUtf8File(filePath)
+    if (get eof (POSIX file filePath)) is 0 then return ""
+    set contentText to read (POSIX file filePath) as «class utf8»
+    if contentText ends with linefeed then
+        if (count of contentText) > 1 then
+            return text 1 thru -2 of contentText
+        end if
+        return ""
+    end if
+    return contentText
+end readUtf8File
+
 set senderAddr to system attribute "TALK_FROM"
 set targetAddr to system attribute "TALK_TO"
-set subjectPath to system attribute "TALK_SUBJECT_FILE"
-set bodyPath to system attribute "TALK_BODY_FILE"
-
-set msgSubject to read (POSIX file subjectPath) as «class utf8»
-if msgSubject ends with linefeed then set msgSubject to text 1 thru -2 of msgSubject
-if msgSubject ends with return then set msgSubject to text 1 thru -2 of msgSubject
-set msgBody to read (POSIX file bodyPath) as «class utf8»
-if msgBody ends with linefeed then set msgBody to text 1 thru -2 of msgBody
-if msgBody ends with return then set msgBody to text 1 thru -2 of msgBody
+set msgSubject to my readUtf8File(system attribute "TALK_SUBJECT_FILE")
+set msgBody to my readUtf8File(system attribute "TALK_BODY_FILE")
 
 tell application "Mail"
     set newMessage to make new outgoing message with properties {subject:msgSubject, content:msgBody, sender:senderAddr, visible:false}
@@ -64,10 +71,11 @@ tell application "Mail"
     send newMessage
 end tell
 EOF
-
-rm -rf "$TALK_TMPDIR"
-trap - EXIT
+)
 ```
+
+- 件名と本文は一時ファイル経由で UTF-8 として読み込む。環境変数を `system attribute` で直接読むと、非 ASCII 文字が MacRoman として解釈されて文字化けするため。
+- 送信元と宛先のメールアドレスは ASCII のため、環境変数でそのまま渡す。
 
 ## 返信確認
 
