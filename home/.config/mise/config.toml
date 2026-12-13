@@ -17,6 +17,8 @@ go = "1.27.5"
 usage = "7.6.0"
 # Antigravity CLI
 agy = "1.5.28"
+# Google Workspace CLI https://github.com/googleworkspace/cli
+"github:googleworkspace/cli" = "0.22.5"
 
 [bootstrap.packages]
 # Apple Brooklyn event inspired screen saver for Apple Silicon https://github.com/nozomiishii/Brooklyn
