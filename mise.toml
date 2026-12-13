@@ -59,3 +59,7 @@ mise -C "${common%/.git}" bootstrap dotfiles apply --yes --force
 [tasks.sync-antigravity]
 description = "Sync Claude Code permissions into Antigravity config.json"
 run = "node ./scripts/sync-antigravity-permissions.ts"
+
+[tasks.setup-gws]
+description = "Configure gws OAuth client from 1Password and log in to Gmail"
+run = "bash ./scripts/setup-gws.sh"
