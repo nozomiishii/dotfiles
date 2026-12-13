@@ -37,7 +37,7 @@
     "@nozomiishii/oxfmt-config": "2.8.2",
     "@nozomiishii/postinstall": "2.8.2",
     "@nozomiishii/tsconfig": "2.8.2",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "eslint": "10.16.0",
     "lefthook": "2.3.2",
     "markdownlint-cli2": "0.24.2",
