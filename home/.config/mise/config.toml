@@ -16,7 +16,7 @@ go = "1.27.5"
 # mise の zsh 補完用
 usage = "7.6.0"
 # Antigravity CLI
-agy = "1.5.27"
+agy = "1.5.28"
 
 [bootstrap.packages]
 # Apple Brooklyn event inspired screen saver for Apple Silicon https://github.com/nozomiishii/Brooklyn
