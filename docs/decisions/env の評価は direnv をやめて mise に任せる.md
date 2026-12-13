@@ -38,8 +38,6 @@ direnv を撤去し、env の評価は mise に任せる。
 
 実行入口は各 repo の mise task と AGENTS.md に任せる。`mise activate --shims` は `[env]` を非 mise ツールに渡さないため、env に依存するコマンドは repo 側で task に包む。wt スキルからは env の実行ルールを削る。
 
-[repo をまたぐタスクの ADR](repo%20をまたぐタスクはセッションごと分ける.md)のうち、`direnv が無いときの扱い` の論点と、決定の「環境評価の正本は `.envrc`」「必ず direnv を通す」をここで差し替える。同 ADR の他の柱はそのまま。
-
 ## 結果
 
 ### 良くなったこと
