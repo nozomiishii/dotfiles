@@ -56,6 +56,12 @@ git login
 mise --cd "$HOME/Code/nozomiishii/dotfiles" run repo
 ```
 
+- Google Workspace CLI (`gws`) のログイン
+
+```shell
+mise --cd "$HOME/Code/nozomiishii/infra" run setup-gws
+```
+
 ## その他アプリの設定
 
 ### 💻 システム設定
