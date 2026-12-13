@@ -23,17 +23,11 @@ flowchart TD
 
 ### 担当ラベル
 
-- 作成時に担当を表す `agent:<name>` ラベル（小文字 kebab-case）を 1 つ付ける。未作成のリポジトリでは勝手に作らずユーザーへ伝える。
+- 一覧の正本は [infra の GitHub stack](https://github.com/nozomiishii/infra/blob/main/iac/stacks/github/main.tf) の `locals.agent_label_colors` で、個人リポジトリへの同期方針は [GitHub リポジトリ管理](https://github.com/nozomiishii/infra/blob/main/docs/GitHub%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E7%AE%A1%E7%90%86.md) にある。
+- PR 作成時は対象リポジトリにある自分の `agent:<name>` ラベル（小文字 kebab-case）を 1 つ付ける。`Claude Code` は `agent:claude`、`Grok Bot` は `agent:grok` のように短い識別名を使い、クライアント名ではなくエージェント名で選ぶ。
+- 対象リポジトリや正本に該当ラベルが無い場合は勝手に作成せず、ラベル無しで進めるか `infra` の `locals.agent_label_colors` へ追加するかユーザーへ確認する。
 - 自動監視・対応の対象は自分の `agent:*` ラベル付き PR のみとし、ラベル無し PR はユーザーから明示的に依頼されたときだけ触る。
-- 引き継ぎ時は新しい担当ラベルへ付け替え、1 PR につき 1 ラベルを保つ。表にないエージェントはユーザー確認のうえ追記する。
-
-| エージェント | ラベル |
-| --- | --- |
-| Antigravity | `agent:antigravity` |
-| Claude Code | `agent:claude` |
-| Codex | `agent:codex` |
-| Grok Bot | `agent:grok` |
-| Muse | `agent:muse` |
+- 引き継ぎ時は新しい担当ラベルへ付け替え、1 PR につき 1 ラベルを保つ。
 
 ### PR 本文
 
