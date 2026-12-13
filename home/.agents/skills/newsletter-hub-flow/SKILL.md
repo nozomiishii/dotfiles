@@ -14,12 +14,12 @@ description: >-
 
 ## 全体の流れ
 
-1. 到着: Cooper Press 6誌と Bytes が nozomiishii@muse.ai（Muse Mail）に届く
-2. 取り込み: 定期ジョブ `cooper-press-newsletter-space`（48時間ごと）が未処理の号を検出する
-3. 制作: 号ページを作り、`merumagamatome` の `upsertissue` アクションで追加する。号ごとの新規 Space は作らない
-4. 検証: 下記の検証手順を通してから「確認済み」と言う
-5. 記録: 処理済みメッセージ ID を状態ファイル `~/workspace/goals/cooper-press-space/hidden_files/state.json` に追記し、二重登録を防ぐ
-6. 報告: 新しく号を追加したときだけ、メインチャットへ短く1通。それ以外は報告しない
+- 到着: Cooper Press 6誌と Bytes が nozomiishii@muse.ai（Muse Mail）に届く
+- 取り込み: 定期ジョブ `cooper-press-newsletter-space`（48時間ごと）が未処理の号を検出する
+- 制作: 号ページを作り、`merumagamatome` の `upsertissue` アクションで追加する。号ごとの新規 Space は作らない
+- 検証: 下記の検証手順を通してから「確認済み」と言う
+- 記録: 処理済みメッセージ ID を状態ファイル `~/workspace/goals/cooper-press-space/hidden_files/state.json` に追記し、二重登録を防ぐ
+- 報告: 新しく号を追加したときだけ、メインチャットへ短く1通。それ以外は報告しない
 
 ## 作り方の規則
 
