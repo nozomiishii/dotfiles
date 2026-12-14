@@ -1,6 +1,6 @@
 # メール連携（macOS Mail.app フォールバック）
 
-内蔵のメール機能やメール系 MCP が使えない macOS 環境で、Mail.app を `osascript` で操作して送信と返信確認を行う手順。
+内蔵のメール機能・メール系 MCP・メール用 CLI が使えない macOS 環境で、Mail.app を `osascript` で操作して送信と返信確認を行う手順。
 
 ## 前提
 

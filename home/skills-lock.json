@@ -76,13 +76,6 @@
       "skillPath": "skills/write-stories/SKILL.md",
       "source": "storybookjs/skills",
       "sourceType": "github"
-    },
-    "yomiyasu": {
-      "commit": "ddf365b5d5b36a7aa4ffab798dce1b694dbb1afd",
-      "computedHash": "e932db01ae30a709e6a5ce96941bb3774f2d2c130fd167140de0ee8a0ffb2e8e",
-      "skillPath": "skills/yomiyasu/SKILL.md",
-      "source": "nanaism/yomiyasu",
-      "sourceType": "github"
     }
   },
   "version": 2

@@ -56,6 +56,12 @@ git login
 mise --cd "$HOME/Code/nozomiishii/dotfiles" run repo
 ```
 
+- Google Workspace CLI (`gws`) login
+
+```shell
+mise --cd "$HOME/Code/nozomiishii/infra" run setup-gws
+```
+
 ## Other app setup
 
 ### 💻 System Preferences
