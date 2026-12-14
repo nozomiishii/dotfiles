@@ -30,6 +30,6 @@ fork の PR を再利用するときは head repo へ push する。base repo �
 
 ## 引き継ぎ
 
-PR 作成または push の後、sibling の [pr SKILL.md](../pr/SKILL.md) を明示的に読んで引き継ぐ。PR 番号または URL を渡す。pr skill は explicit-only なので、暗黙には選ばれない。
+PR の作成は sibling の [pr SKILL.md](../pr/SKILL.md) に従って行い、作成または push 後に PR 番号または URL を渡して監視・対応へ引き継ぐ。
 
 draft PR は引き継がない。修正途中の前提なので、CI の失敗を勝手に直さない。
