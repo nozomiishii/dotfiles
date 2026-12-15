@@ -7,7 +7,7 @@ date: 2026-08-26
 
 ## 背景と課題
 
-env の正本を `.envrc` から `mise.toml` の `[env]` へ移した結果、手元の repo に `.envrc` の実ファイルが 1 つも残らなくなった。dotfiles には direnv 本体の導入 (Brewfile / cloud setup)、shell hook、whitelist だけが残っている。
+env の定義を `.envrc` から `mise.toml` の `[env]` へ移した結果、手元の repo に `.envrc` の実ファイルが 1 つも残らなくなった。dotfiles には direnv 本体の導入 (Brewfile / cloud setup)、shell hook、whitelist だけが残っている。
 
 `.envrc` が担っていた cd 時の副作用は、各 repo の `.hooks/setup.sh` と SessionStart hook へ移した。mise に相当機能が無いのは Nix の flake 連携だけで、手元に `flake.nix` も `shell.nix` も無い。
 
@@ -43,7 +43,7 @@ direnv を撤去し、env の評価は mise に任せる。
 ### 良くなったこと
 
 - 実ファイルが無い機能の導入と設定が消える
-- env の正本が各 repo の `mise.toml` 1 箇所になる
+- env の定義が各 repo の `mise.toml` 1 箇所になる
 
 ### 引き受けたコスト
 

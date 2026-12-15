@@ -39,7 +39,7 @@ home/skills-lock.json (commit と computedHash を固定)
 | リポジトリへの同梱（見送り） | 外部スキルの全ファイル（`yomiyasu` 単体で約 2.8 万行）が dotfiles の Git リポジトリに残り、更新のたびに大きな差分が出る |
 | `gh skill`（見送り） | 追加パッケージなしで `--pin` 固定できるが、宣言ファイルやロックファイルを持たない |
 
-### 更新の運用方法
+### 更新方法
 
 | 選択肢 | 評価 |
 | --- | --- |
@@ -51,14 +51,14 @@ home/skills-lock.json (commit と computedHash を固定)
 ### 配布・管理ツール
 
 - 外部スキルの管理には `vercel-labs/skills` を使い、`package.json` の `devDependencies` で管理する
-- 宣言と版固定の正本は `home/skills-lock.json` とし、`~` へはリンクしない
+- 宣言と版固定は `home/skills-lock.json` に置き、`~` へはリンクしない
 - 展開先の外部スキルディレクトリは `.gitignore` で追跡対象外とする
 - 復元処理は `package.json` の `skills` スクリプトに集約し、`install.sh`・`lefthook` の `post-merge`・`cloud-setup.yaml` から共通で呼び出す
 - `-a universal` を指定すると共通の `.agents/skills/` へ展開されるため、既存の symlink 構成を崩さず複数エージェントへ配布する
 
-### 更新の運用
+### 更新
 
-- 更新は当面、手動で `skills update` を実行して PR を作成する
+- 更新は当面、手動で `skills update` を実行して PR を出す
 - Renovate の `skills-lock.json` 対応や `microsoft/apm` の成熟度は、[自動更新手段の月次見直し issue](https://github.com/nozomiishii/dotfiles/issues/2123) に記録し、毎月確認する
 
 ## 結果

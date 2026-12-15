@@ -2,10 +2,10 @@
 
 Next.js(App Router)での title / canonical / OGP / robots / アイコン / PWA manifest の入れ方。
 
-## サイト情報の正本
+## サイト情報の置き場
 
 - サービス名・説明・OG 画像定義を 1 ファイル(例: lib/site.ts)に集約する。名前が未定でも仮名で構造を先に作り、確定時にそこだけ差し替える
-- 公開 URL(ドメイン)の正本はデプロイ設定の環境変数に置き、site.ts に持たせて二重管理にしない
+- 公開 URL(ドメイン)はデプロイ設定の環境変数に置き、site.ts に持たせて二重管理にしない
 
 ## Metadata API の罠
 

@@ -47,7 +47,7 @@ argument-hint: "[PR URL | PR 番号]（任意）"
 管理リポジトリの担当 PR には、自分の `agent:<name>` ラベル（小文字 kebab-case）が 1 つ付いていること。
 
 - クライアント名（T3 Code やエディタなど）ではなくエージェント名の短い識別名を使う（例: `Claude Code` は `agent:claude`、`Grok Bot` は `agent:grok`）。
-- 対象リポジトリに該当ラベルが無いときは勝手に作成せず、ラベル無しで進めるか [infra の GitHub stack](https://github.com/nozomiishii/infra/blob/main/iac/stacks/github/main.tf) の `locals.agent_label_colors` へ追加するかをユーザーへ確認する（自分のラベル名の正本も同ファイルにあり、個人リポジトリへの同期方針は [GitHub リポジトリ管理](https://github.com/nozomiishii/infra/blob/main/docs/GitHub%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E7%AE%A1%E7%90%86.md) にある）。
+- 対象リポジトリに該当ラベルが無いときは勝手に作成せず、ラベル無しで進めるか [infra の GitHub stack](https://github.com/nozomiishii/infra/blob/main/iac/stacks/github/main.tf) の `locals.agent_label_colors` へ追加するかをユーザーへ確認する（自分のラベル名も同ファイルにあり、個人リポジトリへの同期方針は [GitHub リポジトリ管理](https://github.com/nozomiishii/infra/blob/main/docs/GitHub%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E7%AE%A1%E7%90%86.md) にある）。
 - ラベル無し PR や他エージェント担当の PR は、ユーザーから明示的に依頼されたときだけ触る。
   - 担当を引き継ぐ依頼なら自分の `agent:*` ラベルへ付け替えて 1 PR につき 1 ラベルを保ち、単発対応の依頼ならラベルを変えず依頼された修正だけ行う。
 
