@@ -14,11 +14,11 @@
     <string>PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" exec "$HOME/.local/bin/repo-sync.sh"</string>
   </array>
 
-  <!-- ログイン時と 2 分おきに実行する (スリープ中に経過した分は復帰時に 1 回まとめて実行される) -->
+  <!-- ログイン時と 5 分おきに実行する (スリープ中の回はスキップされ、復帰後の次回周期で追従する) -->
   <key>RunAtLoad</key>
   <true/>
   <key>StartInterval</key>
-  <integer>120</integer>
+  <integer>300</integer>
 
   <key>StandardOutPath</key>
   <string>/tmp/repo-sync.log</string>
