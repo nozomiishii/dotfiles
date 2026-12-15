@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.repo-sync</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-l</string>
+    <string>-c</string>
+    <!-- $HOME を展開し、Homebrew と ~/.local/bin を優先して起動する -->
+    <string>PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH" exec "$HOME/.local/bin/repo-sync.sh"</string>
+  </array>
+
+  <!-- ログイン時と 2 分おきに実行する (スリープ中に経過した分は復帰時に 1 回まとめて実行される) -->
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>120</integer>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/repo-sync.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/repo-sync.log</string>
+</dict>
+</plist>
