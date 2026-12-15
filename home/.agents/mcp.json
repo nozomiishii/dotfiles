@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "cloudflare": {
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "mobbin": {
+      "url": "https://api.mobbin.com/mcp"
+    }
+  }
+}
