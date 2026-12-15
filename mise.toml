@@ -30,7 +30,7 @@ run = "bash ./scripts/darwin/macos.sh"
 [tasks.toolchains]
 description = "Set up language toolchains"
 # mise.sh は install.sh 専用。理由は
-# docs/decisions/dotfiles のリンクは mise の task に一本化する.md
+# docs/dotfilesのリンク管理.md#taskstoolchains-と分けている理由
 run = [
   "mise install",
   "pnpm install --frozen-lockfile",

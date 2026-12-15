@@ -30,7 +30,7 @@ post-merge:
       glob: "{Brewfile,home/.config/mise/config.toml}"
       interactive: true
       # homebrew → packages の直列。理由は
-      # docs/decisions/brooklyn は Brewfile ではなく mise bootstrap.packages で管理する.md
+      # docs/brooklynのmise管理.md#タスクの呼び出し順
       run: mise run homebrew && mise run packages
     - name: skills
       glob: "home/skills-lock.json"

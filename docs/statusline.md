@@ -1,3 +1,13 @@
+---
+tags:
+  - dotfiles
+  - ai-agent
+aliases:
+  - statusline
+  - statusline.sh
+  - Claude Code statusline
+---
+
 # Statusline 実装ガイド
 
 Claude Code の statusline を編集するときの手順。
