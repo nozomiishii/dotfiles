@@ -37,7 +37,7 @@ is_clean_branch() {
 }
 
 sync_repo() {
-  local dir="$1" name="" branch="" before="" after="" link_err=""
+  local dir="$1" name="" branch="" before="" after=""
   local git_dir="$dir/.git"
 
   # シンボリックリンク・worktree・rebase/merge 途中は触らない
@@ -65,18 +65,6 @@ sync_repo() {
   git_bg "$dir" merge --ff-only --quiet "refs/remotes/origin/$branch" 2>/dev/null || return 0
   name="${dir#"$repo_root"/}"
   log "updated: $name ($branch ${before:0:7}..${after:0:7})"
-
-  # 自身の dotfiles で home/ の追加・削除・移動・型変更があったときだけ symlink を更新する
-  if [ "$dir/home/.local/bin/repo-sync.sh" -ef "${BASH_SOURCE[0]}" ] &&
-    [ -f "$dir/mise.toml" ] && grep -q '^\[dotfiles\]' "$dir/mise.toml" 2>/dev/null &&
-    grep -q '^\[tasks\.link\]' "$dir/mise.toml" 2>/dev/null && command -v mise >/dev/null 2>&1 &&
-    [ -n "$(git -C "$dir" diff-tree -r -M --name-only --no-commit-id --diff-filter=ADRT "$before" "$after" -- home/ </dev/null 2>/dev/null || true)" ]; then
-    if link_err="$(mise -C "$dir" run --skip-tools link </dev/null 2>&1 >/dev/null)"; then
-      log "relinked: $name"
-    else
-      log "error (mise run link): $name: $(printf '%s' "$link_err" | tr '\n' ' ')"
-    fi
-  fi
 }
 
 [ -d "$repo_root" ] || exit 0
