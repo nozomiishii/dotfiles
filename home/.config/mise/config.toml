@@ -16,7 +16,7 @@ go = "1.27.5"
 # mise の zsh 補完用
 usage = "7.6.0"
 # Antigravity CLI
-agy = "1.5.29"
+agy = "1.5.30"
 # Google Workspace CLI https://github.com/googleworkspace/cli
 "github:googleworkspace/cli" = "0.22.5"
 
