@@ -12,7 +12,7 @@ aliases:
 
 # dotfiles のリンク管理
 
-`home/` 配下の設定ファイルは [mise の dotfiles 機能](https://mise.jdx.dev/dotfiles.html)（`symlink-each`）で `~` へシンボリックリンクし、操作を [mise.toml](../mise.toml) の `[tasks.link]` にまとめる。
+`home/` から `~` へのシンボリックリンクは [mise の dotfiles 機能](https://mise.jdx.dev/dotfiles.html)（`symlink-each`）を使い、実行箇所を [mise.toml](../mise.toml) の `[tasks.link]` 1 箇所に絞る（基本ルールは [AGENTS.md](../AGENTS.md) を参照）。
 
 ## GNU Stow ではなく mise を使う理由
 
@@ -21,15 +21,14 @@ aliases:
 - GNU Stow はディレクトリごと 1 本のリンクにまとめるため、外部ツールが書き込んだファイルがリポジトリへ混ざりやすく、事前の `mkdir` や `git restore` による保護が要る
 - `mise`（2026.8 以降）ならツール管理と同じ仕組みに寄せられ、`home/` から消したファイルのリンクも次回の適用時に自動で片付く
 - `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force` で上書きする
+- 例外として `~/.agents/skills` のみ、Codex が個別ファイルリンクを読めない制約に合わせてディレクトリ単位（`mode = "symlink"`）でリンクする
 
-## `[tasks.link]` にまとめる理由
+## `[tasks.link]` 1 箇所にまとめる理由
 
-リンク処理の定義を 1 箇所に絞り、複数箇所に別コマンドが残って片方だけ直す事故を防ぐ。
+複数箇所に別コマンドが残って片方だけ直す事故を防ぐため、`scripts/toolchains/mise.sh` も `lefthook` の `post-merge` も `[tasks.link]` を呼ぶ。
 
-- `scripts/toolchains/mise.sh` や `lefthook` の `post-merge` からはすべて `[tasks.link]` を呼ぶ
-- `git rev-parse --git-common-dir` で本体のリポジトリを見つけて適用する
-  - worktree の `home/` をリンク先にすると、worktree を消したときに `~` のリンクがすべて切れる
-  - `mise` の `dotfiles.root` は `source = "home"` を明示している構成では無視されるため、`-C` で本体のディレクトリを渡す
+- worktree を消したときに `~` のリンクが切れないよう、`git rev-parse --git-common-dir` で本体のリポジトリを見つけて `-C` で渡す
+  - `mise` の `dotfiles.root` は `source = "home"` を明示している構成では無視されるため使えない
 
 ## `[tasks.toolchains]` と分けている理由
 
@@ -38,18 +37,11 @@ aliases:
 - `[tasks.toolchains]` に `mise.sh` を入れると、毎回 `--force` で `~` の実ファイルが確認なしに上書きされてしまう
 - `mise` 本体の更新は [home/.config/mise/config.toml](../home/.config/mise/config.toml) の `auto_update = true` に任せているため、`mise.sh` は `install.sh` 専用とする
 
-## `install.sh` での実行順
-
-`install.sh` では `mise.sh`（導入とリンク）→ `macos.sh` → `mise run toolchains` の順に実行する。
-
-- グローバルツールを宣言する `~/.config/mise/config.toml` は `home/` からリンクされるため、`mise install` はリンクより後になる
-- `macos.sh` が `home/` 由来の LaunchAgent plist を読み込むため、リンクを先に張る
-- ツールのダウンロードが失敗しても macOS 設定の適用までは完了させるため、`toolchains` を `macos.sh` の後に置く
-
 ## 注意点
 
 - worktree で編集中の `home/` を手元で試したいときは、merge するか `mise -C <worktree> bootstrap dotfiles apply --force` を直接実行する（`--force` なしだと本体への既存リンクと衝突する）
+  - 一時適用したまま worktree を消すと `~` のリンクが切れるため、確認が終わったら `mise run link` で本体の `home/` へ戻す
 - `mise` が入っていない環境でリンクを復旧したいときは `bash scripts/toolchains/mise.sh` を実行する
 - リンクの記録は各マシンの `~/.local/state/mise/dotfiles` に保存される
   - 記録が壊れたときはこのファイルを消して `mise run link` をやり直すと復旧できるが、管理外になった古いリンクは `~` に残るため手動で消す
-- `lefthook` の `post-merge` から呼ぶ `mise run link` は、`mise` の `auto_install` がリポジトリの `mise.toml` にある `node` と `pnpm` を入れようとするため、オフライン環境では失敗することがある（`mise.sh` 側は `MISE_TASK_RUN_AUTO_INSTALL=0` で回避している）
+- `lefthook` の `post-merge` から呼ぶ `mise run link` は、`mise` の `auto_install` がリポジトリの `mise.toml` にある `node` と `pnpm` を入れようとするため、オフライン環境では失敗することがある

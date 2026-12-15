@@ -35,6 +35,6 @@ aliases:
   - 通常の更新や入れ直しは `mise run packages` を使う
 - `Brewfile` へ戻すときは、衝突を避けるため次の順で行う
   - `home/.config/mise/config.toml` からエントリを消し、`mise bootstrap packages prune --manager brew-cask --yes` で実体と記録を消す
-  - `Brewfile` にエントリを戻して `mise run homebrew` を実行する
-- `post-merge` で `homebrew` の後に `packages` が失敗すると、`mise run packages` をやり直すまで `brooklyn` が未導入のままになる
+  - `Brewfile` にエントリを戻し、`scripts/homebrew.sh` の `brew trust` 対象へ `nozomiishii/tap/brooklyn` を戻してから `mise run homebrew` を実行する
+- `Brewfile` 管理のマシンから初回移行するとき、`post-merge` で `homebrew` の後に `packages` が失敗すると、`mise run packages` をやり直すまで `brooklyn` が未導入のままになる
 - `brew-cask` はバージョン固定に対応しておらず Renovate も解析しないため、実行時の最新版が入る

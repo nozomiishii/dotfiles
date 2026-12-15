@@ -30,4 +30,4 @@ Homebrew で管理するパッケージは [Brewfile](../Brewfile) 1 ファイ�
 - `brew bundle --force-cleanup` を 1 コマンドで実行すると、ガード用の `HOMEBREW_BUNDLE_CLEANUP_NO_MAS` が読まれない（Homebrew 6.0.12 の実装で確認）
 - `Brewfile` に `mas` の行を書かなければ Mac App Store アプリの cleanup 自体がスキップされるため、`mas` 本体を入れず App Store から手動で入れる
 - Safari 拡張も Safari 設定の「デバイス間で共有」から必要に応じて入れる
-- `mas` 管理を導入する場合は、単独の `brew bundle cleanup --no-cleanup-mas` を使うなど cleanup 無効化が確実に効く形を用意する
+- `mas` 管理を導入する場合は、`brew bundle --force-cleanup` 側で MAS 除外が効くようになるか、依存パッケージを巻き添え削除せずに `brew bundle cleanup --no-cleanup-mas` を分離できることを確認してから進める（[scripts/homebrew.sh](../scripts/homebrew.sh) では依存の巻き添え削除を防ぐため install と cleanup を一体化している）

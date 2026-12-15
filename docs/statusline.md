@@ -10,49 +10,40 @@ aliases:
 
 # Statusline 実装ガイド
 
-Claude Code の statusline を編集するときの手順。
+Claude Code の statusline（[home/.claude/settings.json](../home/.claude/settings.json) の `statusLine` と [home/.claude/statusline.sh](../home/.claude/statusline.sh)）を編集・確認するときの手順。
 
-## ソースの場所
+## worktree の変更をローカルで確認する
 
-- 設定: [home/.claude/settings.json](../home/.claude/settings.json) の `statusLine`
-- 実装: [home/.claude/statusline.sh](../home/.claude/statusline.sh)
+`~/.claude/statusline.sh` は通常、本体リポジトリの `home/` を指している（詳細は [dotfiles のリンク管理](dotfilesのリンク管理.md#注意点)）。
 
-```text
-~/.claude/statusline.sh
-  └─ dotfiles リンク → main repo の home/.claude/statusline.sh   ← Claude が読むのはここ
-
-worktree の home/.claude/statusline.sh                       ← Claude からは見えない
-```
-
-worktree で直したら main repo にも入れる。
+- worktree で編集した `statusline.sh` を PR 前に試したいときは、`mise -C <worktree> bootstrap dotfiles apply --force` で一時的にリンクを向ける
+- 確認が終わったら `mise run link` で本体の `home/` へ戻す
 
 ## 色やレイアウトの候補を見比べる
 
-`\033[32m` のような ANSI エスケープは、文字列のままでは何色か判別できない。実環境にレンダリングして見比べる。
+`\033[32m` のような ANSI エスケープは文字列のままでは見た目が分からないため、実際の Claude Code 上に表示して見比べる。
 
-- `statusline.sh` を一時的に複数行出力にする
-- 各行に異なる色コードとラベルを並べる
+- `statusline.sh` を一時的に複数行出力にし、各行に異なる色コードとラベルを並べる
 - Claude Code を再描画して全候補を見比べる
 
 ## PR 本文に before / after を載せる
 
-本文に修正前後の表示例を必ず書く。
+PR 本文には修正前後の表示例を載せる。
 
 ````markdown
 ## Statusline before / after
 
 Before:
 
-```
-dotfiles[shiny-munching-rose] git:(main) !1
-Opus 4.7 | 12% | [editor]
+```text
+example worktree:(sample-wt) git:(main) !1
+Opus 4.7 | high | 12% | [editor]
 ```
 
 After:
 
-```
-cursor://file/Users/nozomiishii/dotfiles/.claude/worktrees/shiny-munching-rose
-dotfiles[shiny-munching-rose] git:(main) !1
-Opus 4.7 | 12%
+```text
+example worktree:(sample-wt) git:(main) !1
+Opus 4.7 | high | 12% | h 18% (2h30m) | [editor]
 ```
 ````
