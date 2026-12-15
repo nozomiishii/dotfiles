@@ -9,9 +9,9 @@ argument-hint: <routine-name> <概要>
 
 Claude Code Routine を git 管理で追加・変更し、`.routines/` の frontmatter と cloud trigger を一致させる。Codex から実行する場合も、Codex の scheduled task や automation で代替しない。Claude Code Routine を読み書きできなければ停止する。片側だけ更新しない。
 
-## 正本
+## prompt の置き場
 
-- prompt の正本は `nozomiishii/brain` の `.routines/<name>.md`
+- prompt は `nozomiishii/brain` の `.routines/<name>.md` に置く
 - cloud trigger の Instructions は `.routines/<name>.md を Read し、その指示に従って実行お願い。` だけにする
 - 全 routine に `nozomiishii/brain` と対象リポジトリを関連付ける
 

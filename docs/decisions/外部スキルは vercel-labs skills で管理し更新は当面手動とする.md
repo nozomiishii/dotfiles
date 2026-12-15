@@ -51,7 +51,7 @@ home/skills-lock.json (commit と computedHash を固定)
 ### 配布・管理ツール
 
 - 外部スキルの管理には `vercel-labs/skills` を使い、`package.json` の `devDependencies` で管理する
-- 宣言と版固定の正本は `home/skills-lock.json` とし、`~` へはリンクしない
+- 宣言と版固定は `home/skills-lock.json` に置き、`~` へはリンクしない
 - 展開先の外部スキルディレクトリは `.gitignore` で追跡対象外とする
 - 復元処理は `package.json` の `skills` スクリプトに集約し、`install.sh`・`lefthook` の `post-merge`・`cloud-setup.yaml` から共通で呼び出す
 - `-a universal` を指定すると共通の `.agents/skills/` へ展開されるため、既存の symlink 構成を崩さず複数エージェントへ配布する

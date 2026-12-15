@@ -4,7 +4,7 @@ webhook の取りこぼし・逆順配送・諦めた再配送で残る「決済
 
 ## 設計
 
-- 正本はプロバイダ API の現在状態(customer ごとの subscriptions.list 等)。イベントの再生ではなく状態の突き合わせにする
+- 突き合わせの基準はプロバイダ API の現在状態(customer ごとの subscriptions.list 等)。イベントの再生ではなく状態の突き合わせにする
 - 現在状態 → あるべき entitlement の変換は、webhook と同じ status 対応の純関数にする。webhook 処理と別の解釈を作ると二重定義になる
 - 修復は webhook と同じ書き込み経路(順序ガード付きの単文 RPC 等)を再利用する。新しい書き込み経路を作ると競合解決の二重実装になる
 - occurredAt には取得開始時刻を使う。取得〜書き込みの間に届いた webhook はより新しい時刻を持つため順序ガードで勝ち、reconcile が新しい状態を巻き戻さない
