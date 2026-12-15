@@ -300,7 +300,7 @@ launchctl bootstrap "gui/$UID" "$local_raycast_backup_plist"
 # ----------------------------------------------------------------
 # Repo sync
 # ----------------------------------------------------------------
-# ~/Code 配下の各 repo を 5 分おきに巡回し、デフォルトブランチを安全に早送りする
+# ~/Code 配下の各 repo を 10 分おきに巡回し、デフォルトブランチを安全に早送りする
 echo "- 🔄 Repo sync"
 
 local_repo_sync_plist="$HOME/Library/LaunchAgents/local.repo-sync.plist"
