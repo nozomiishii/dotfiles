@@ -263,4 +263,4 @@ if OS.mac? && !ENV["CI"]
 end
 
 # Mac App Store アプリは mas で管理しない。App Store から手動でインストールする。
-# 理由: docs/decisions/Mac App Store アプリは mas で管理しない.md
+# 理由: docs/Brewfileの運用.md#mac-app-store-アプリを入れない理由
