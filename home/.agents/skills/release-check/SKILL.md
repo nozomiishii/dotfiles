@@ -58,7 +58,7 @@ issue の開始ゲートの次に公開計画を置く。計画は次を満た�
   - 重複や置き換え済みの issue は、移行先へのリンクをコメントして閉じる。残タスクを閉じた issue に置かない
 - ファイル・doc へのリンクは issue 上で解決される URL (`https://github.com/<owner>/<repo>/blob/main/...`) で書く
   - repo 相対パスは issue では壊れる
-- 対象が外部 repo、または所有者を判定できない場合は、issue 作成より先に sibling の [oss SKILL.md](../oss/SKILL.md) を読み、その承認境界に従う
+- 対象が外部 repo、または所有者を判定できない場合は、issue 作成より先に sibling の [oss SKILL.md](../oss/SKILL.md) を読み、その承認ルールに従う
 
 ## チェックリストの更新
 

@@ -39,7 +39,7 @@ argument-hint: "[Issue URL / owner/repo#number]（任意）"
 - 自分の作業への影響
 - 解消後に取るアクション
 
-承認後、外部リポジトリの購読状態を変更する前に sibling の [oss SKILL.md](../oss/SKILL.md) を読み、その合意、下書き、承認の境界に従う。
+承認後、外部リポジトリの購読状態を変更する前に sibling の [oss SKILL.md](../oss/SKILL.md) を読み、その合意・下書き・承認のルールに従う。
 
 ## 追跡を作る
 

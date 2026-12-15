@@ -9,7 +9,7 @@ description: MacでGoogle Meetを録画するときや、このスキルで始�
 
 操作は、実行環境の標準機能から[OBS公式API](https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md)へ直接接続して行う。
 
-## 境界
+## 守るルール
 
 - 依頼された会議だけを対象にし、対象を特定できないときは録画を始めない。
 - 接続先は同じMacに限定する。認証情報は接続にのみ使い、チャットやログへ出さない。

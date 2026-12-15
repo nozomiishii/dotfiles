@@ -25,7 +25,7 @@ description: >-
 完了は、新しい repo が infra の `iac/stacks/github/main.tf` の `locals.repositories` の定義どおり GitHub に作られ、手元のコミット履歴と main 保護が反映された状態。
 
 - infra への変更は PR で入れる。visibility と description はこの PR で決める。visibility はユーザーに確認する。公開なら GitHub Actions が無料になる。
-- plan / apply は infra の AGENTS.md の実行境界に従う。apply はユーザーが行う。
+- plan / apply は infra の AGENTS.md の実行ルールに従う。apply はユーザーが行う。
 - `auto_init` は false にし、GitHub の README と `Initial commit` を生成させない。認証と作成の順序は [infra の GitHub リポジトリ管理](https://github.com/nozomiishii/infra/blob/main/docs/GitHubリポジトリ管理.md#新しいリポジトリを追加する手順)に従う。
 - repo 固有の CI を必須チェックにするときは、workflow に集約 `required` job を持たせ、infra の `required_status_checks` に `<workflow> / required` の名前で登録された状態にする。詳細は infra の `docs/required_status_checks.md` を参照する。共通チェックの `recommended / required` は infra が付ける。
 - private repo の CI は自宅 Mac mini の self-hosted runner で動く。runner が新しい repo の job を拾うには、ユーザーの手作業が要る。次の条件を [runner の運用](https://github.com/nozomiishii/infra/blob/main/docs/github-runner.md#リポジトリの追加削除)と一緒にユーザーに伝える。
