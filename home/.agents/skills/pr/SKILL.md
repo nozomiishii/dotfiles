@@ -24,7 +24,17 @@ argument-hint: "[PR URL | PR 番号]（任意）"
 ## 変更の範囲
 
 - 依頼や会話に関係する変更だけが PR に含まれている（無関係な変更はこの PR に混ぜず、必要なら別 PR や issue への切り出しをユーザーへ提案する）。
-- merge 順がある変更や大きな変更を分割するときは、[GitHub Stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)（`gh stack` など）で構成されている。
+- merge 順がある変更や大きな変更を分割するときは、[GitHub Stacked PRs](https://docs.github.com/en/pull-requests/get-started/about-stacked-prs)（`gh stack` など）で構成されている（Renovate の PR を除く）。
+
+### Renovate の依存更新に合わせて修正が必要なとき
+
+Renovate のブランチには直接 push せず、Stacked PR も積まない。自動マージによる未レビューマージ・自動更新停止・自動 rebase での破損を避けるため、デフォルトブランチ向けの PR で進める。
+
+- **更新または修正のどちらかが単体で CI を通るとき**: 先に通る方がデフォルトブランチへマージされた後、もう一方を進めている。
+- **更新と修正をセットにしないと CI が通らないとき**: 次のすべてを満たす別 PR をデフォルトブランチ向けに出している。
+  - Renovate の更新内容と修正をすべて含み、`renovate/` 以外のブランチ名で作成されている。
+  - PR のタイトル・本文から更新と修正の両方を含むことが分かり、本文に元の Renovate PR へのリンクがある。
+  - 元の Renovate PR を手動で close せず残している（手動 close すると Renovate がその更新を無視扱いにするため。更新がすべて反映されると次回実行で自動 close される）。
 
 ## PR の体裁
 
