@@ -3,6 +3,10 @@
 # 常駐 watcher のため errexit は付けず、1 回の失敗で止めない (PR 作成側は set -Ceu)。
 set -uo pipefail
 
+# launchd (bash -l) は ~/.zprofile を読まず、/etc/paths.d/homebrew も /opt/homebrew/bin のみで
+# $HOME を展開できないため、[tools] の gh (shims) と mise 本体 (.local/bin) をここで PATH に通す
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+
 # export の受け口。処理後に消える一時置き場で、コミット済みの実体は置かない。
 export_dir="${RAYCAST_EXPORT_DIR:-$HOME/Desktop}"
 backup_rel="home/.config/raycast/backup"
@@ -82,6 +86,11 @@ cleanup_pr_worktree() {
 create_pr() (
   set -Ceuo pipefail
   export GIT_TERMINAL_PROMPT=0 GH_PROMPT_DISABLED=1
+  # 一時 worktree 内の未信頼 mise.toml で gh shim が止まらないよう、実体パス優先と skip を併用する
+  export MISE_SHIMS_UNTRUSTED_CONFIG=skip
+  if command -v mise >/dev/null 2>&1 && gh_bin="$(mise -C "$HOME" which gh 2>/dev/null)" && [ -n "$gh_bin" ]; then
+    export PATH="${gh_bin%/*}:$PATH"
+  fi
 
   candidate="$1"
   expected_identity="$2"

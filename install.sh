@@ -29,11 +29,9 @@ reset='\033[0m'
 # a subshell would not affect the current process, so it must remain here.
 #
 # timestamp_timeout + keepalive (sudo -n true) の延命方式は使わない。
-# brew は起動するたびに `sudo --reset-timestamp` で sudo の認証キャッシュを
-# 破棄するため (Library/Homebrew/brew.sh)、homebrew.sh 以降の sudo が tty で
-# 再プロンプトしてしまう。そこでインストール中だけ NOPASSWD を付与し、
+# CLT 導入・/etc/paths.d/homebrew 作成・.pkg 形式の cask 導入・
+# macos.sh などが数十分におよぶため、インストール中だけ NOPASSWD を付与し、
 # 終了時に EXIT trap で取り除く。
-# @See https://github.com/Homebrew/brew/commit/2adf25dcaf
 request_admin_privileges() {
   if [ "${CI:-false}" = "true" ]; then
     return
@@ -160,14 +158,15 @@ request_admin_privileges
 ensure_xcode_clt
 clone_dotfiles_repo
 bash "$SCRIPT_DIR/scripts/nix.sh"
-bash "$SCRIPT_DIR/scripts/homebrew.sh"
-eval "$(/opt/homebrew/bin/brew shellenv)"
-# macos.sh は LaunchAgent plist など home/ からリンクされるファイルを使うため、
-# リンクを張る mise.sh より後に置く
 bash "$SCRIPT_DIR/scripts/toolchains/mise.sh"
+# mise.sh の PATH 追加はサブシェル限りなので、shims と /opt/homebrew を含めてここで通す
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$SCRIPT_DIR" run packages
+if [ "${CI:-false}" = "false" ]; then
+  mise -C "$SCRIPT_DIR" install "github:smudge/nightlight"
+fi
+# ツールの取得失敗で macOS 設定を巻き添えにしないよう、toolchains より先に macos.sh を走らせる
 bash "$SCRIPT_DIR/scripts/darwin/macos.sh"
-# mise.sh の PATH 追加はサブシェル限りなので、ここで改めて通す
-export PATH="$HOME/.local/bin:$PATH"
 mise -C "$SCRIPT_DIR" run toolchains
 bash "$SCRIPT_DIR/scripts/default_apps.sh"
 bash "$SCRIPT_DIR/scripts/darwin/open_config_apps.sh"
@@ -194,10 +193,10 @@ printf '%s\n' \
   "      sudo reboot" \
   "" \
   "" \
-  "📦 If Homebrew was interrupted:" \
+  "📦 If package installation was interrupted:" \
   "" \
   "    run:" \
-  "      mise --cd \"$SCRIPT_DIR\" run homebrew" \
+  "      mise --cd \"$SCRIPT_DIR\" run packages" \
   "" \
   "" \
   "📦 After restarting, complete the remaining setup:" \

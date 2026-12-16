@@ -16,7 +16,7 @@ COOLDOWN_SECONDS=3600
 log() { printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
 
 if ! command -v fswatch >/dev/null 2>&1; then
-  log "fswatch not found in PATH; install via 'brew install fswatch'"
+  log "fswatch not found in PATH; install via 'mise bootstrap packages apply brew:fswatch'"
   exit 127
 fi
 

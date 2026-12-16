@@ -22,6 +22,5 @@ mise trust "$DOTFILES_DIR/mise.toml"
 # リンクに repo の [tools] は要らない。ここで入れるとネットワーク待ちが増える
 MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$DOTFILES_DIR" run link
 
-# グローバルツールの導入は mise run toolchains が担う。install.sh では macos.sh の
-# 後ろに置き、ツールの取得に失敗しても macOS 設定を巻き添えにしない
+# パッケージとグローバルツールの導入は mise run packages / mise run toolchains が担う
 echo "👨‍🍳 mise setup is complete 🎉"

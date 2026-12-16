@@ -149,7 +149,6 @@
   //   ".actrc*": "properties",
   //   ".tool-versions": "properties",
   //   ".ssh/config": "ssh-config",
-  //   "Brewfile*": "ruby",
   //   ".env*": "dotenv",
   //   "*.ejs": "html",
   //   "CODEOWNERS": "ignore"
@@ -364,15 +363,6 @@
   // ----------------------------------------------------------------
   // Obsidianから直接VScodeを開くのを許可する
   "security.promptForLocalFileProtocolHandling": false,
-
-  // ----------------------------------------------------------------
-  // Ruby
-  // ----------------------------------------------------------------
-  // rufo.exe は既定値の "rufo" のまま PATH から解決させる。
-  // .zprofile の mise activate --shims が ~/.local/share/mise/shims を PATH に入れる。
-  "[ruby]": {
-    "editor.defaultFormatter": "jnbt.vscode-rufo",
-  },
 
   // ----------------------------------------------------------------
   // yaml

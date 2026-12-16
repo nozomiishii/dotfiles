@@ -1,11 +1,19 @@
+# 非ログインシェルでも mise 管理の starship / carapace / fzf を引けるよう先に通す
+export PATH="$HOME/.local/share/mise/shims:${XDG_BIN_HOME:-$HOME/.local/bin}:$PATH"
+
 # starship
 export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
-eval "$(starship init zsh)"
+if command -v starship >/dev/null; then
+  eval "$(starship init zsh)"
+fi
 
 # Initialize zsh's auto-completion system
 # Enable zsh completions distributed through the Nix profile.
 if [[ -d "$HOME/.nix-profile/share/zsh/site-functions" ]]; then
   fpath=("$HOME/.nix-profile/share/zsh/site-functions" $fpath)
+fi
+if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
+  fpath=("/opt/homebrew/share/zsh/site-functions" $fpath)
 fi
 autoload -Uz compinit
 zmodload -i zsh/complist
@@ -22,9 +30,8 @@ fi
 
 # fzf-tab - replace zsh tab completion with fzf preview menu
 # Must be sourced after compinit and before zsh-syntax-highlighting.
-brew_prefix=''
-if command -v brew >/dev/null; then
-  brew_prefix="$(brew --prefix)"
+brew_prefix="/opt/homebrew"
+if [[ -d "$brew_prefix" ]]; then
   fzf_tab_path="$brew_prefix/share/fzf-tab/fzf-tab.zsh"
 
   # shellcheck source=/dev/null
