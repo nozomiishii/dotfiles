@@ -45,6 +45,7 @@ GitHub PR や Figma などコメントスレッドがあるツールで指摘に
 ## 調査
 
 - ユーザー本人や開発環境の情報が必要なときは [PROFILE.md](https://github.com/nozomiishii/brain/blob/main/brain/PROFILE.md) を参照する。
+- 使えるサービスや依頼・案内先の AI エージェントは [PROFILE.md](https://github.com/nozomiishii/brain/blob/main/brain/PROFILE.md) から辿れる契約状況と一覧で確認し、利用中のものから選ぶ。解約済み・停止中のツールが候補に出たときは、利用中の代替先を提案するか契約再開の要否を確認する。
 - 外部調査を始める前に、まず対象 repo の issue・`docs/` と Obsidian（brain vault）を確認する。
 
 ## ドキュメント

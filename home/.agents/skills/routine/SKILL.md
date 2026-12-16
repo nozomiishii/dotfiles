@@ -29,6 +29,7 @@ flowchart LR
 | Grok Bot | ルーティン（Routines） | クラウド | [Grok Bot](references/grok-bot.md) |
 | Muse | Scheduled tasks / Routines | クラウド | - |
 
+- 実行先や同期対象は [各 AI とのコミュニケーション方法](https://github.com/nozomiishii/brain/blob/main/brain/main/%E5%90%84AI%E3%81%A8%E3%81%AE%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E6%96%B9%E6%B3%95.md) の「利用中」にあるアプリから選ぶ。「停止中」のアプリは新規作成や更新案内の対象外とし、移行や削除が必要なときは利用中アプリへの移行先または手順ファイル削除の要否を確認する。
 - 実行先が未指定のときは、ファイルを作る前にユーザーへ確認する。
 - 1 回きりのリマインドや一時タイマーは `.routines/` に置かず、アプリ側だけで管理する。
 
