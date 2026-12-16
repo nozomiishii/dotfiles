@@ -169,9 +169,6 @@ request_admin_privileges
 ensure_xcode_clt
 ensure_rosetta
 clone_dotfiles_repo
-if [ "${CI:-false}" = "true" ]; then
-  export MISE_ENV=ci
-fi
 bash "$SCRIPT_DIR/scripts/nix.sh"
 bash "$SCRIPT_DIR/scripts/toolchains/mise.sh"
 # mise.sh の PATH 追加はサブシェル限りなので、shims と /opt/homebrew を含めてここで通す

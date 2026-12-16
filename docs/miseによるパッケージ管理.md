@@ -10,7 +10,6 @@ aliases:
   - brew-cask
   - mas
   - Mac App Store
-  - miserc.toml
 ---
 
 # mise によるパッケージ管理
@@ -27,14 +26,12 @@ CLI ツール・システム向け formula・macOS GUI アプリはすべて [ho
 | `[bootstrap.packages]`（`brew:` / `brew-cask:`） | `/opt/homebrew` に置く formula・cask（採用） | Homebrew 本体なしで公式ボトルや cask を直接取得でき、宣言を `mise` に統一できる | バージョン固定は不可。既存 Homebrew 導入済み cask と `.pkg` 形式 cask は `prune` で自動削除されない |
 | Homebrew（`Brewfile` + `brew bundle`） | formula / cask の一括管理（不採用） | `--force-cleanup` で未宣言 cask も含めて一括削除できる | `mise` とは別に Ruby 製 CLI の導入・管理が必要になる |
 
-## 1 ファイルでの環境出し分け
+## 1 ファイルにまとめる理由
 
-すべての `[bootstrap.packages]` は [home/.config/mise/config.toml](../home/.config/mise/config.toml) の 1 ファイルにまとめ、[home/.config/mise/miserc.toml](../home/.config/mise/miserc.toml) と環境変数で適用範囲を切り替える。
+すべての `[bootstrap.packages]` は環境ごとにファイルを分けず、[home/.config/mise/config.toml](../home/.config/mise/config.toml) の 1 ファイルにまとめる。
 
-- **1 ファイルにまとめる理由**: `mise bootstrap packages prune` は読み込まれた設定に載っていないパッケージを削除対象にするため、環境ごとにファイルを分けるとローカル実行時に別ファイル側のアプリが誤って削除対象になる危険がある
-- **ローカルの既定**: `home/.config/mise/miserc.toml` で `env = ["desktop"]` を設定し、通常コマンド（`mise run packages` や `prune`）が常に全パッケージを認識する
-- **CI での絞り込み**: [install.sh](../install.sh) は `CI=true` のときに `MISE_ENV=ci` を設定して `miserc.toml` を上書きし、`env = "desktop"` が付いた `[bootstrap.packages]` をスキップして最小構成だけを検証する（[mise 環境設定](https://mise.jdx.dev/configuration/environments.html)）
-  - デメリットとして、`env = "desktop"` のパッケージやアプリはローカル Mac でのみ検証される
+- `mise bootstrap packages prune` は読み込まれた設定に載っていないパッケージを削除対象にするため、ファイルを分けると読み込み条件次第で別ファイル側のアプリが誤って削除対象になる危険がある
+- 1 ファイルに集約すれば、[install.sh](../install.sh) でも日常の `mise run packages`・`prune` でも常に同じパッケージ一覧を参照できる
 
 ## Mac App Store アプリを手動導入にする理由
 
@@ -52,6 +49,5 @@ Mac App Store アプリは `mas:` バックエンド（[mise mas](https://mise.j
 - **`/opt/homebrew` の PATH 設定**: `mise` の `brew:` / `brew-cask:` は Homebrew 本体（`brew` コマンド）を使わず `/opt/homebrew` に直接展開するため、ログインシェル（[home/.zprofile](../home/.zprofile)）と `launchd` 用の `[bootstrap.files."/etc/paths.d/homebrew"]` で `/opt/homebrew/bin` を `PATH` に通している
 - **既存 Homebrew 環境からの引き継ぎ**: Homebrew が導入した cask（`/opt/homebrew/Caskroom/<token>/.metadata` を持つもの）は `installed and managed by Homebrew` と判定されて `apply` / `upgrade` / `prune` の対象外になるため、Homebrew 本体を撤去するときはメタデータを整理して `mise` 管理（`.mise-cask.toml`）へ引き継ぐ
 - **削除（`prune`）の制約**:
-  - `MISE_ENV` 環境変数を指定すると `miserc.toml` の `env = ["desktop"]` が上書きされるため、`mise bootstrap packages prune` は別の `MISE_ENV` を設定していない状態で実行する
   - `brew-cask` の `prune` は `mise` 自身が導入した未変更 cask のみを対象にし、自動更新アプリや `.pkg` 形式の cask（`tailscale-app`・`google-drive`・`nordvpn`・`zoom`・`jump-desktop-connect`）は自動削除しない
 - **バージョン固定**: `brew:` はバージョン付き formula 名（例: `postgresql@17`）のみ対応し、`brew-cask:` は常に実行時の最新版が入る
