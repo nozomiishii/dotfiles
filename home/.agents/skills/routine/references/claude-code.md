@@ -11,12 +11,11 @@ cloud trigger の操作は RemoteTrigger（`/schedule`）だけを使い、他�
 
 ## 登録・更新の注意点
 
-- `model` と必要な `connectors` は frontmatter 管理外のため、新規作成・変更時に確認する。
-- `session_context.sources` を frontmatter の `repos` と一致させる。
+- `model`・必要な `connectors`・`session_context.sources`（対象リポジトリと `nozomiishii/brain`）は新規作成・変更時に確認する。
 - `create` はアカウントの全 connector が付く。connector をすべて外すときは `mcp_connections` に空配列を渡さず `clear_mcp_connections` を使う。
 - `update` で `job_config` を送ると丸ごと置き換わるため、変更しない項目もそのまま残す。
 - `name` を変えたときは旧 `name` の既存 trigger を更新して実行履歴を保つ（旧 `name` が分からなければ触らず報告する）。
-- 次回実行時刻を JST に換算して意図した曜日・時刻と一致するか確かめ、出力にも並べて示す。
+- cron を UTC で書くときは JST からの -9 時間の日またぎ（例: JST 05:00 は前日 20:00 UTC、曜日も 1 日前）に注意し、次回実行時刻の JST を確かめて出力にも並べて示す。
 
 ## 削除
 
@@ -26,14 +25,13 @@ RemoteTrigger から削除できない環境では [Routine 管理画面](https:
 
 ## 整合性の確認
 
-Claude Code で動かす `.routines/` と全 cloud trigger を `name` で照合する（他アプリ用のファイルは対象外）。
+登録済みの全 cloud trigger（および今回追加・変更する対象）を起点に、対応する `.routines/<名前>/ROUTINE.md` と `name` で照合する（`GROKBOT.md` 掲載分など他アプリ用のルーティンは対象外）。
 
 | 項目 | 確認基準 |
 | --- | --- |
-| `name` | trigger 名と frontmatter の `name` が一致 |
-| `schedule` | trigger の schedule と frontmatter の `schedule`（UTC cron）が一致 |
-| `repos` | trigger の `session_context.sources` と frontmatter の `repos` が一致 |
-| `prompt` | Instructions が正しい手順ファイルを参照する 1 文になっている |
-| `model` / `connectors` | frontmatter 管理外のため現在値を表へ併記し、意図と異なる場合だけ確認する |
+| `name` | trigger 名と `.routines/` のフォルダ名が一致 |
+| `prompt` | Instructions が正しい `.routines/<名前>/ROUTINE.md` を参照する 1 文になっている |
+| `repos` | `session_context.sources` に `nozomiishii/brain` と、手順内で読み書きする対象リポジトリが含まれている |
+| `schedule` / `model` / `connectors` | 現在値と次回実行時刻（JST）を表へ併記し、意図と異なる場合だけ確認する |
 
-`name`・`schedule`・`repos`・`prompt` は未設定も差分として扱う。
+`name`・`prompt`・`repos` は未設定も差分として扱う。

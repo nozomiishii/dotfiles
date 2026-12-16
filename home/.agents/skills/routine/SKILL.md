@@ -11,7 +11,7 @@ argument-hint: "[routine-name 概要]（任意）"
 
 ```mermaid
 flowchart LR
-  App["1. 実行先アプリを決める"] --> Body["2. .routines/ を PR で更新"]
+  App["1. 実行先アプリと内容を決める"] --> Body["2. .routines/<名前>/ROUTINE.md を PR で更新"]
   Body -->|"main マージ後"| Sync["3. アプリ側の設定を登録・同期"]
   Sync --> Check["4. 差分を一覧で確認"]
 ```
@@ -34,32 +34,30 @@ flowchart LR
 
 ## `.routines/` の置き方
 
-手順の本体は `nozomiishii/brain` に置き、アプリ側の指示欄には手順ファイルを読む 1 文だけを書く（例: `nozomiishii/brain の <手順ファイルのパス> を読み、そのとおりに実行する。`）。既存の登録済み指示文も同じ意味の 1 文なら文言差だけで書き直さない。
+Skill と同じ「1 ルーティン = 1 フォルダ」で管理する。frontmatter や固定テンプレートは使わず、スケジュール・モデル・コネクタは実行アプリ側で持つ。
 
-| 置き場 | 用途 | ルール |
-| --- | --- | --- |
-| `.routines/<名前>.md` | GitHub issue を作る定期実行（4 型） | `.routines/README.md`・`.routines/docs/ルーティンの編集方針.md` に従い、`scripts/schemas/routines/routines.ts` で frontmatter を検証 |
-| `.routines/<業務>/<名前>.md` | アプリ非依存の業務別手順（`dev/`・`events/`・`finance/`・`journaling/` 等） | frontmatter 不要。本文はゴール・条件・出力で書く |
-| `apps/<アプリ>/docs/` | 特定アプリ（`morning-brief`・`food-db` 等）の運用手順 | 該当アプリの docs 規約に従う |
+```text
+.routines/
+  README.md                        ← GitHub issue を作る定期実行の共通ルール
+  docs/ルーティンの編集方針.md       ← issue 本文の文体と構成
+  <ルーティン名>/
+    ROUTINE.md                     ← 手順本体（ゴール・条件・出力）
+    <付属ファイルや参照資料>        ← 必要なときだけ同居させる
+```
 
-### `.routines/<名前>.md` の条件
-
-直下に置くファイルは `.routines/_templates/` から型を選び、プレースホルダーを残さない。必須セクションを削るときは理由をユーザーと合意する。
-
-- 型: `news`（情報収集）・`watch`（条件監視）・`audit`（定点監査）・`reminder`（手作業の催促）
-- frontmatter: `name`・`type`・`repos`・`schedule` の 4 項目だけを書く（strict 検証のため `model`・`connectors`・`tags` 等は書かない）
-- ファイル名と `name`: `<頻度>-<対象>`（小文字 kebab-case。頻度は `daily`・`weekly`・`biweekly`・`monthly`・`quarterly`・`biannual`）
-  - `monthly` は JST 2〜28 日のうち既存と重ならない最小の日を選び、`monthly-<2桁の日>-<対象>`・`05:00 JST` にする
-- `schedule`: UTC の 5 フィールド cron と JST コメント（既定は `05:00 JST`。UTC 換算時の -9 時間の日またぎに注意）
-- `repos`: 対象リポジトリと `nozomiishii/brain` を含める
+- フォルダ名は小文字 kebab-case（例: `weekly-cloudflare-news`・`daily-purchase-notes`）にする。
+- 特定アプリの運用手順は `apps/<アプリ>/docs/`、特定アプリの固有機能に依存する手順はそのアプリ固有の置き場（例: Grok Bot は `.grokbot/routines/`）に置く。
+- アプリ側の指示欄には手順ファイルを読む 1 文だけを書く（例: `nozomiishii/brain の .routines/<ルーティン名>/ROUTINE.md を読み、そのとおりに実行する。`）。既存の登録済み指示文も同じ意味の 1 文なら文言差だけで書き直さない。
+- GitHub issue を作る定期実行は `.routines/README.md` と `.routines/docs/ルーティンの編集方針.md` に従う。
 
 ## 運用のルール
 
-- 事前確認: 依頼から読み取れない項目（目的・成果物・実行先・頻度と時刻・対象リポジトリ・既存との重複）だけ確認して合意してから作る。既存を変える前はアプリ側の現行設定と次回実行時刻を取得し、取得できなければ変更しない。
+- 事前確認: 依頼から読み取れない項目（ゴール・成果物・実行先・頻度と時刻・対象リポジトリ・既存との重複）だけ確認し、計画を合意してから作る。既存を変える前はアプリ側の現行設定と次回実行時刻を取得し、取得できなければ変更しない。
+  - 時刻の指定がなければ `05:00 JST` を既定にする（質問せず完了報告へ記載する）。
 - 片側だけ更新しない: アプリ側を読み書きできないときは作業を止めて報告する。
 - 追加・変更は 2 段階: 先に `nozomiishii/brain` へ PR を出して `main` へ反映し、マージ後の別の実行でアプリ側を登録・更新する。同じ実行で続けない。
-  - `.routines/<名前>.md` の新規追加 PR タイトルは `feat: add <name> routine prompt`、本文は日本語にする。
+  - 新規追加 PR のタイトルは `feat: add <name> routine`、本文は日本語にする。
   - `main` に無い内容や合意と食い違う内容でアプリ側を触らない。
-- 削除は逆順: 先にアプリ側の定期実行を消してから、`.routines/` のファイルを消す PR を出す。削除 PR マージ前はその項目を差分に含めない。
+- 削除は逆順: 先にアプリ側の定期実行を消してから、`.routines/<名前>/` を消す PR を出す。削除 PR マージ前はその項目を差分に含めない。
   - アプリ側をエージェントから消せない場合は、対象名と管理画面を案内してユーザーに削除してもらう。
-- 最後は一覧で確認: 対象アプリの登録内容と `main` の `.routines/`（名前・スケジュール・参照パス・対象リポジトリ）を照合して表で示す。差分があれば勝手に上書きせず確認する。
+- 最後は一覧で確認: `main` の手順ファイル（`.routines/`・`apps/<アプリ>/docs/` 等）と対象アプリの登録内容（名前・参照パス・対象リポジトリ）を照合し、スケジュール等のアプリ側設定とあわせて表で示す。差分があれば勝手に上書きせず確認する。

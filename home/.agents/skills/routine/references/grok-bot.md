@@ -4,10 +4,10 @@ Grok Bot のルーティンを追加・変更・削除するときに、共通�
 
 ## 置き場の使い分け
 
-- エージェント非依存の共通手順は `nozomiishii/brain` の `.routines/<業務>/<名前>.md` に置く。
+- エージェント非依存の共通手順は `nozomiishii/brain` の `.routines/<ルーティン名>/ROUTINE.md` に置く。
 - 特定アプリの運用手順は `apps/<アプリ>/docs/` に置く。
 - Grok Bot 固有機能（チームメイト連携・実機アラーム・Grok Bot Vault）に依存する手順だけを `.grokbot/routines/<業務>/<名前>.md` に置く。
-- フォルダ名はエージェント名ではなく業務名にし、ファイル名にはルーティン ID ではなく内容が分かる英語の kebab-case を使う。
+- フォルダ名・ファイル名にはルーティン ID ではなく内容が分かる英語の kebab-case を使う。
 
 ## `GROKBOT.md` との同期
 
