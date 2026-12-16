@@ -11,20 +11,24 @@ go = "1.27.5"
 "npm:typescript-language-server" = "6.1.0"
 "npm:@devcontainers/cli" = "0.92.0"
 "npm:@antfu/ni" = "30.6.0"
+
 # mise の zsh 補完用
 usage = "7.6.0"
+
 # Antigravity CLI
 agy = "1.5.30"
+
 # Google Workspace CLI https://github.com/googleworkspace/cli
 "github:googleworkspace/cli" = "0.22.5"
+
 # Build, test, and manage your Stripe integration https://stripe.com/docs/stripe-cli
 stripe = "1.56.4"
+
 # A CLI for configuring 'Night Shift' on macOS https://github.com/smudge/nightlight
-"github:smudge/nightlight" = { version = "1.2.0", os = "macos" }
+"github:smudge/nightlight" = "1.2.0"
 
 # launchd (bash -l) でも /opt/homebrew/bin を PATH に通す
 [bootstrap.files."/etc/paths.d/homebrew"]
-os = "macos"
 owner = "root"
 group = "wheel"
 mode = "0644"
@@ -32,173 +36,256 @@ content = "/opt/homebrew/bin\n"
 
 [bootstrap.packages]
 # ----------------------------------------------------------------
-# Base (CI + local macOS)
+# Prompt
 # ----------------------------------------------------------------
 # Fish shell like syntax highlighting for zsh https://github.com/zsh-users/zsh-syntax-highlighting
-"brew:zsh-syntax-highlighting" = { os = "macos" }
+"brew:zsh-syntax-highlighting" = "latest"
+
 # Multi-shell multi-command argument completer https://carapace.sh
-"brew:carapace" = { os = "macos" }
+"brew:carapace" = "latest"
+
 # Replace zsh tab completion menu with fzf https://github.com/Aloxaf/fzf-tab
-"brew:fzf-tab" = { os = "macos" }
+"brew:fzf-tab" = "latest"
+
 # Cross-shell prompt for astronauts https://starship.rs
-"brew:starship" = { os = "macos" }
+"brew:starship" = "latest"
+
 # Pluggable terminal workspace, with terminal multiplexer as the base feature https://zellij.dev/
-"brew:zellij" = { os = "macos" }
+"brew:zellij" = "latest"
+
 # Agent multiplexer that lives in your terminal https://herdr.dev
-"brew:herdr" = { os = "macos" }
+"brew:herdr" = "latest"
+
 # Smarter Dockerfile linter to validate best practices https://github.com/hadolint/hadolint
-"brew:hadolint" = { os = "macos" }
+"brew:hadolint" = "latest"
+
 # Remote desktop app https://jumpdesktop.com/connect/
-"brew-cask:jump-desktop-connect" = { os = "macos" }
+"brew-cask:jump-desktop-connect" = "latest"
+
 # Command-line fuzzy finder written in Go https://github.com/junegunn/fzf
-"brew:fzf" = { os = "macos" }
+"brew:fzf" = "latest"
+
 # Apple Brooklyn event inspired screen saver for Apple Silicon https://github.com/nozomiishii/Brooklyn
-"brew-cask:nozomiishii/tap/brooklyn" = { os = "macos" }
+"brew-cask:nozomiishii/tap/brooklyn" = "latest"
 
 # ----------------------------------------------------------------
-# Desktop (local macOS only)
+# Local packages
 # ----------------------------------------------------------------
-# GitHub command-line tool. https://github.com/cli/cli
-"brew:gh" = { os = "macos", env = "desktop" }
-# Send clickable macOS notifications from the command line https://github.com/julienXX/terminal-notifier
-"brew:terminal-notifier" = { os = "macos", env = "desktop" }
-# Autoformat shell script source code https://github.com/mvdan/sh
-"brew:shfmt" = { os = "macos", env = "desktop" }
-# Static analysis and lint tool, for (ba)sh scripts https://www.shellcheck.net/
-"brew:shellcheck" = { os = "macos", env = "desktop" }
-# Bash Automated Testing System https://github.com/bats-core/bats-core
-"brew:bats-core" = { os = "macos", env = "desktop" }
-# Dependency manager that installs and runs Swift command-line tool packages https://github.com/yonaskolb/Mint
-"brew:mint" = { os = "macos", env = "desktop" }
-# Run your GitHub Actions locally https://github.com/nektos/act
-"brew:act" = { os = "macos", env = "desktop" }
-# Cat(1) clone with syntax highlighting and Git integration. https://github.com/sharkdp/bat
-"brew:bat" = { os = "macos", env = "desktop" }
-# Modern replacement for ls. https://github.com/eza-community/eza
-"brew:eza" = { os = "macos", env = "desktop" }
-# Distributed revision control system. https://git-scm.com
-"brew:git" = { os = "macos", env = "desktop" }
-# Syntax-highlighting pager for git, diff, grep output https://github.com/dandavison/delta
-"brew:git-delta" = { os = "macos", env = "desktop" }
-# GNU grep, egrep and fgrep https://www.gnu.org/software/grep/
-"brew:grep" = { os = "macos", env = "desktop" }
-# Review-first terminal diff viewer for agent-authored changesets https://hunk.dev/
-"brew:hunk" = { os = "macos", env = "desktop" }
-# Lightweight and flexible command-line JSON processor https://stedolan.github.io/jq/
-"brew:jq" = { os = "macos", env = "desktop" }
-# Object-relational database system https://www.postgresql.org/
-"brew:postgresql@17" = { os = "macos", env = "desktop" }
-# Protocol buffers (Google's data interchange format) https://github.com/protocolbuffers/protobuf/
-"brew:protobuf" = { os = "macos", env = "desktop" }
-# Persistent key-value database, with built-in net interface https://redis.io/
-"brew:redis" = { os = "macos", env = "desktop" }
-# Dependencies app.sh | Select default apps for documents and URL schemes on macOS https://github.com/moretension/duti/
-"brew:duti" = { os = "macos", env = "desktop" }
-# File change monitor used by local LaunchAgents https://github.com/emcrisostomo/fswatch
-"brew:fswatch" = { os = "macos", env = "desktop" }
-# Generate your Xcode project from a spec file and your folder structure https://github.com/yonaskolb/XcodeGen
-"brew:xcodegen" = { os = "macos", env = "desktop" }
-# Play, record, convert, and stream audio and video https://ffmpeg.org/
-"brew:ffmpeg" = { os = "macos", env = "desktop" }
-# Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
-"brew:yt-dlp" = { os = "macos", env = "desktop" }
-# Official Amazon AWS command-line interface https://aws.amazon.com/cli/
-"brew:awscli" = { os = "macos", env = "desktop" }
-
 # GUI: Mesh VPN based on WireGuard https://tailscale.com/
-"brew-cask:tailscale-app" = { os = "macos", env = "desktop" }
+"brew-cask:tailscale-app" = { env = "desktop" }
+
+# GitHub command-line tool. https://github.com/cli/cli
+"brew:gh" = { env = "desktop" }
+
+# Send clickable macOS notifications from the command line https://github.com/julienXX/terminal-notifier
+"brew:terminal-notifier" = { env = "desktop" }
+
 # Password manager that keeps all passwords secure behind one password. https://1password.com
-"brew-cask:1password" = { os = "macos", env = "desktop" }
+"brew-cask:1password" = { env = "desktop" }
+
 # Terminal emulator that uses platform-native UI and GPU acceleration https://ghostty.org/
-"brew-cask:ghostty" = { os = "macos", env = "desktop" }
+"brew-cask:ghostty" = { env = "desktop" }
+
 # Terminal multiplexer with persistent sessions https://www.superlogical.com/rex
-"brew-cask:rex-app" = { os = "macos", env = "desktop" }
+"brew-cask:rex-app" = { env = "desktop" }
+
 # Japanese programming font combining JetBrains Mono and BIZ UDGothic https://github.com/yuru7/udev-gothic
-"brew-cask:font-udev-gothic" = { os = "macos", env = "desktop" }
+"brew-cask:font-udev-gothic" = { env = "desktop" }
+
 # Dictation tool including LLM reformatting https://superwhisper.com/
-"brew-cask:superwhisper" = { os = "macos", env = "desktop" }
+"brew-cask:superwhisper" = { env = "desktop" }
+
 # Speech-to-text system https://withaqua.com/
-"brew-cask:aqua-voice" = { os = "macos", env = "desktop" }
+"brew-cask:aqua-voice" = { env = "desktop" }
+
+# ----------------------------------------------------------------
+# Shell Development Environments
+# ----------------------------------------------------------------
+# Autoformat shell script source code https://github.com/mvdan/sh
+"brew:shfmt" = { env = "desktop" }
+
+# Static analysis and lint tool, for (ba)sh scripts https://www.shellcheck.net/
+"brew:shellcheck" = { env = "desktop" }
+
+# Bash Automated Testing System https://github.com/bats-core/bats-core
+"brew:bats-core" = { env = "desktop" }
+
+# Dependency manager that installs and runs Swift command-line tool packages https://github.com/yonaskolb/Mint
+"brew:mint" = { env = "desktop" }
+
+# ----------------------------------------------------------------
+# Brew
+# ----------------------------------------------------------------
+# Run your GitHub Actions locally https://github.com/nektos/act
+"brew:act" = { env = "desktop" }
+
+# Cat(1) clone with syntax highlighting and Git integration. https://github.com/sharkdp/bat
+"brew:bat" = { env = "desktop" }
+
+# Modern replacement for ls. https://github.com/eza-community/eza
+"brew:eza" = { env = "desktop" }
+
+# Distributed revision control system. https://git-scm.com
+"brew:git" = { env = "desktop" }
+
+# Syntax-highlighting pager for git, diff, grep output https://github.com/dandavison/delta
+"brew:git-delta" = { env = "desktop" }
+
+# GNU grep, egrep and fgrep https://www.gnu.org/software/grep/
+"brew:grep" = { env = "desktop" }
+
+# Review-first terminal diff viewer for agent-authored changesets https://hunk.dev/
+"brew:hunk" = { env = "desktop" }
+
+# Lightweight and flexible command-line JSON processor https://stedolan.github.io/jq/
+"brew:jq" = { env = "desktop" }
+
+# Object-relational database system https://www.postgresql.org/
+"brew:postgresql@17" = { env = "desktop" }
+
+# Protocol buffers (Google's data interchange format) https://github.com/protocolbuffers/protobuf/
+"brew:protobuf" = { env = "desktop" }
+
+# Persistent key-value database, with built-in net interface https://redis.io/
+"brew:redis" = { env = "desktop" }
+
+# Dependencies app.sh | Select default apps for documents and URL schemes on macOS https://github.com/moretension/duti/
+"brew:duti" = { env = "desktop" }
+
+# File change monitor used by local LaunchAgents https://github.com/emcrisostomo/fswatch
+"brew:fswatch" = { env = "desktop" }
+
+# Generate your Xcode project from a spec file and your folder structure https://github.com/yonaskolb/XcodeGen
+"brew:xcodegen" = { env = "desktop" }
+
+# Play, record, convert, and stream audio and video https://ffmpeg.org/
+"brew:ffmpeg" = { env = "desktop" }
+
+# Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
+"brew:yt-dlp" = { env = "desktop" }
+
+# Official Amazon AWS command-line interface https://aws.amazon.com/cli/
+"brew:awscli" = { env = "desktop" }
+
 # Web browser focusing on privacy https://brave.com/
-"brew-cask:brave-browser" = { os = "macos", env = "desktop" }
+"brew-cask:brave-browser" = { env = "desktop" }
+
 # Anthropic's official Claude AI desktop app https://www.anthropic.com/
-"brew-cask:claude" = { os = "macos", env = "desktop" }
+"brew-cask:claude" = { env = "desktop" }
+
 # Google's desktop app for managing coding agents https://antigravity.google/
-"brew-cask:antigravity" = { os = "macos", env = "desktop" }
+"brew-cask:antigravity" = { env = "desktop" }
+
 # Extensible coding agent for the terminal https://x.ai/build
-"brew-cask:grok-build" = { os = "macos", env = "desktop" }
+"brew-cask:grok-build" = { env = "desktop" }
+
 # Interactive terminal coding agent https://dev.meta.ai/
-"brew-cask:muse-code" = { os = "macos", env = "desktop" }
+"brew-cask:muse-code" = { env = "desktop" }
+
 # Minimal GUI for AI code agents https://t3.codes/
-"brew-cask:t3-code" = { os = "macos", env = "desktop" }
+"brew-cask:t3-code" = { env = "desktop" }
+
 # Replacement for Docker Desktop https://orbstack.dev/
-"brew-cask:orbstack" = { os = "macos", env = "desktop" }
+"brew-cask:orbstack" = { env = "desktop" }
+
 # Knowledge base that works on top of a local folder of plain text Markdown files https://obsidian.md/
-"brew-cask:obsidian" = { os = "macos", env = "desktop" }
+"brew-cask:obsidian" = { env = "desktop" }
+
 # App to write, plan, collaborate, and get organised https://www.notion.com/
-"brew-cask:notion" = { os = "macos", env = "desktop" }
+"brew-cask:notion" = { env = "desktop" }
+
 # Voice and text chat software. https://discord.com
-"brew-cask:discord" = { os = "macos", env = "desktop" }
+"brew-cask:discord" = { env = "desktop" }
+
 # Collaborative interface design tool. https://www.figma.com
-"brew-cask:figma" = { os = "macos", env = "desktop" }
+"brew-cask:figma" = { env = "desktop" }
+
 # Product development and issue tracking app https://linear.app/
-"brew-cask:linear" = { os = "macos", env = "desktop" }
+"brew-cask:linear" = { env = "desktop" }
+
 # OpenAI's official ChatGPT desktop app https://chatgpt.com/
-"brew-cask:chatgpt" = { os = "macos", env = "desktop" }
+"brew-cask:chatgpt" = { env = "desktop" }
+
 # xAI's AI teammates that work across your apps and tools https://x.ai/bot
-"brew-cask:grok-bot" = { os = "macos", env = "desktop" }
+"brew-cask:grok-bot" = { env = "desktop" }
+
 # Web browser. https://www.google.com/chrome
-"brew-cask:google-chrome" = { os = "macos", env = "desktop" }
+"brew-cask:google-chrome" = { env = "desktop" }
+
 # Google Cloud SDK https://cloud.google.com/sdk/
-"brew-cask:gcloud-cli" = { os = "macos", env = "desktop" }
+"brew-cask:gcloud-cli" = { env = "desktop" }
+
 # Client for the Google Drive storage service https://www.google.com/drive/
-"brew-cask:google-drive" = { os = "macos", env = "desktop" }
+"brew-cask:google-drive" = { env = "desktop" }
+
 # Collaboration platform for API development. https://www.postman.com
-"brew-cask:postman" = { os = "macos", env = "desktop" }
+"brew-cask:postman" = { env = "desktop" }
+
 # Control your tools with a few keystrokes https://raycast.app/
-"brew-cask:raycast" = { os = "macos", env = "desktop" }
+"brew-cask:raycast" = { env = "desktop" }
+
 # Team communication and collaboration software. https://slack.com
-"brew-cask:slack" = { os = "macos", env = "desktop" }
+"brew-cask:slack" = { env = "desktop" }
+
 # Native GUI tool for relational databases https://tableplus.com/
-"brew-cask:tableplus" = { os = "macos", env = "desktop" }
+"brew-cask:tableplus" = { env = "desktop" }
+
 # SSH client https://www.termius.com/
-"brew-cask:termius" = { os = "macos", env = "desktop" }
+"brew-cask:termius" = { env = "desktop" }
+
 # Open-source code editor. https://code.visualstudio.com
-"brew-cask:visual-studio-code" = { os = "macos", env = "desktop" }
+"brew-cask:visual-studio-code" = { env = "desktop" }
+
 # Write, edit, and chat about your code with AI (Cursor / Grok Build) https://cursor.sh/
-"brew-cask:grok-build-app" = { os = "macos", env = "desktop" }
+"brew-cask:grok-build-app" = { env = "desktop" }
+
 # Lock/unlock Apple computers using the proximity of a bluetooth low energy device https://github.com/ts1/BLEUnlock
-"brew-cask:bleunlock" = { os = "macos", env = "desktop" }
+"brew-cask:bleunlock" = { env = "desktop" }
+
 # Tool for using an iPad as a second display https://www.duetdisplay.com/
-"brew-cask:duet" = { os = "macos", env = "desktop" }
+"brew-cask:duet" = { env = "desktop" }
+
 # Stream Mac windows to iPhone and iPad https://getsill.app/
-"brew-cask:saffsanity/sill/sill" = { os = "macos", env = "desktop" }
+"brew-cask:saffsanity/sill/sill" = { env = "desktop" }
+
 # Mozilla Firefox https://www.mozilla.org/firefox
-"brew-cask:firefox" = { os = "macos", env = "desktop" }
+"brew-cask:firefox" = { env = "desktop" }
+
 # Messaging app with a focus on speed and security https://macos.telegram.org/
-"brew-cask:telegram" = { os = "macos", env = "desktop" }
+"brew-cask:telegram" = { env = "desktop" }
+
 # VPN client for secure internet access and private browsing https://nordvpn.com/
-"brew-cask:nordvpn" = { os = "macos", env = "desktop" }
+"brew-cask:nordvpn" = { env = "desktop" }
+
 # Video communication and virtual meeting platform https://www.zoom.us/
-"brew-cask:zoom" = { os = "macos", env = "desktop" }
+"brew-cask:zoom" = { env = "desktop" }
+
 # Wallet desktop application to maintain multiple cryptocurrencies https://www.ledgerwallet.com/live
-"brew-cask:ledger-wallet" = { os = "macos", env = "desktop" }
+"brew-cask:ledger-wallet" = { env = "desktop" }
+
 # Music streaming service. https://www.spotify.com
-"brew-cask:spotify" = { os = "macos", env = "desktop" }
+"brew-cask:spotify" = { env = "desktop" }
+
 # Virtual machines UI using QEMU https://getutm.app/
-"brew-cask:utm" = { os = "macos", env = "desktop" }
+"brew-cask:utm" = { env = "desktop" }
+
 # Tools for building Android applications https://developer.android.com/studio
-"brew-cask:android-studio" = { os = "macos", env = "desktop" }
+"brew-cask:android-studio" = { env = "desktop" }
+
 # Free and open-source 3D creation suite. https://www.blender.org
-"brew-cask:blender" = { os = "macos", env = "desktop" }
+"brew-cask:blender" = { env = "desktop" }
+
 # Instant messaging application focusing on security https://signal.org/
-"brew-cask:signal" = { os = "macos", env = "desktop" }
+"brew-cask:signal" = { env = "desktop" }
+
 # Multimedia player. https://www.videolan.org/vlc
-"brew-cask:vlc" = { os = "macos", env = "desktop" }
+"brew-cask:vlc" = { env = "desktop" }
+
 # Virtualization tool https://github.com/insidegui/VirtualBuddy
-"brew-cask:virtualbuddy" = { os = "macos", env = "desktop" }
+"brew-cask:virtualbuddy" = { env = "desktop" }
+
 # Open-source software for live streaming and screen recording https://obsproject.com/
-"brew-cask:obs" = { os = "macos", env = "desktop" }
+"brew-cask:obs" = { env = "desktop" }
 
 # Mac App Store アプリは mas で管理せず、App Store から手動でインストールする（docs/miseによるパッケージ管理.md）
 

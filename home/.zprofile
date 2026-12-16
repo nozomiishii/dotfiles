@@ -1,4 +1,4 @@
-# /opt/homebrew (mise の brew / brew-cask パッケージ導入先)
+# mise の brew / brew-cask バックエンドは Homebrew 本体を使わず /opt/homebrew に直接展開するため PATH を通す
 if [[ -d /opt/homebrew ]]; then
   export HOMEBREW_PREFIX="/opt/homebrew"
   export HOMEBREW_CELLAR="/opt/homebrew/Cellar"

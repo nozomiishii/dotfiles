@@ -1,10 +1,9 @@
-# @see
-# https://github.com/evilmartians/lefthook
+# @see https://github.com/evilmartians/lefthook
 #
-# Run the command to test:
+# 動作確認コマンド:
 #   pnpx lefthook run [-v,--verbose] <hook-name>
 #
-# Examples:
+# 例:
 #   pnpx lefthook run --verbose pre-commit
 #   pnpx lefthook run --verbose commit-msg
 #   pnpx lefthook run --verbose post-merge
@@ -13,8 +12,8 @@ extends:
   - ./node_modules/@nozomiishii/lefthook-config/recommended.yaml
 
 post-merge:
-  # post-merge does not auto-populate changed files, so glob alone won't filter.
-  # Feed the merge diff to jobs so their glob can actually skip when unrelated.
+  # post-merge は変更ファイル一覧を自動で渡さないため、glob だけでは絞り込めない。
+  # 無関係なマージでスキップできるよう、マージ差分を各ジョブへ渡す。
   files: git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD
   jobs:
     - name: mise-sync
@@ -23,10 +22,8 @@ post-merge:
         jobs:
           - name: symlink
             glob: "home/**"
-            # Only re-link when a path is added or removed under home/. Edits to
-            # existing files don't need re-linking — the symlink already points at
-            # them. Deletions still trigger mise run link so the apply can clean up
-            # the dangling symlink from its recorded state.
+            # home/ 配下の追加・削除時だけリンクを更新する。既存ファイルの編集はリンク先が
+            # すでに実体を指しているため張り直し不要。削除時は記録からリンク切れを掃除する。
             files: git diff-tree -r --name-only --no-commit-id --diff-filter=AD ORIG_HEAD HEAD
             run: mise run link
           - name: packages
