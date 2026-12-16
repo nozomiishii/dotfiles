@@ -17,22 +17,16 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions: {}
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-slim
     timeout-minutes: 5
     permissions:
       contents: read # required by actions/checkout to fetch repository code
-      pages: write # required by actions/deploy-pages to publish to GitHub Pages
-      id-token: write # required by actions/deploy-pages for OIDC-based deployment verification
-    environment:
-      name: github-pages
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Get code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,6 +40,8 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Install external skills
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm skills
 
       # cloud-setup tarball を作成して _site/ に配置
@@ -60,5 +56,17 @@ jobs:
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      pages: write # required by actions/deploy-pages to publish to GitHub Pages
+      id-token: write # required by actions/deploy-pages for OIDC-based deployment verification
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
