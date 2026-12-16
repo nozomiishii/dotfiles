@@ -1,8 +1,8 @@
 ---
 name: watch
 description: >-
-  外部 Issue の調査で継続追跡が必要になったとき、または外部バグや依存制約の一時対応をコードへ入れるときに使用する。
-argument-hint: "[Issue URL / owner/repo#number]（任意）"
+  外部 Issue・PR の継続追跡を依頼されたとき、調査で継続追跡が必要になったとき、または外部バグや依存制約の一時対応をコードへ入れるときに使用する。
+argument-hint: "[Issue・PR URL / owner/repo#number]（任意）"
 ---
 
 # /watch
@@ -13,43 +13,57 @@ argument-hint: "[Issue URL / owner/repo#number]（任意）"
 
 次のいずれかで発動する。
 
-- 調査した外部 Issue が open で、自分の作業に影響し、自分では修正できない
+- ユーザーから外部 Issue・PR の追跡（watch）を直接依頼された
+- 調査した外部 Issue・PR が open で、自分の作業に影響し、自分では修正できない
 - 外部バグや依存制約による workaround または一時対応をコードへ入れる
 
 時間がないことや、回避コードを書き終えたことを理由に追跡を省かない。
 
 ## 追跡方法を決める
 
-解消条件を依存バージョンで表せ、対象リポジトリで `unicorn/expiring-todo-comments` が有効な場合は expiring TODO を使う。依存更新時の lint で workaround の削除を要求できる形にする。
+コードに workaround を入れており、解消条件を依存バージョンで表せ、対象リポジトリで `unicorn/expiring-todo-comments` が有効な場合は expiring TODO を使う。依存更新時の lint で workaround の削除を要求できる形にする。
 
 ```tsx
 // TODO [storybook@>=10.5.0]: parameters.htmlLang に移行してこの workaround を削除する
 // https://github.com/storybookjs/storybook/pull/35321
 ```
 
-修正時期やバージョンが不明な場合、または lint が無効な場合は追跡 Issue を使う。workaround をコードへ入れた場合は、コメントに追跡 Issue の URL を含める。
+修正時期やバージョンが不明な場合、コード変更を伴わない場合、または lint が無効な場合は追跡 Issue を使う。workaround をコードへ入れた場合は、コメントに追跡 Issue の URL を含める。
 
 どちらの場合も、機械的な検知先に結び付かないコメントだけで終えない。
 
-## 提案する
+## 作成先と確認の要否
 
-追跡 Issue を使う場合は、実行前に次を示し、「この Issue を追跡しますか？」とユーザーに確認する。
+追跡 Issue の作成先は、自分または所属 Organization が管理するリポジトリに限る。
 
-- 追跡対象の Issue
-- 自分の作業への影響
-- 解消後に取るアクション
+- ユーザーが指定した管理リポジトリ、指定がなければ作業中の管理リポジトリを使う
+- 作業中の管理リポジトリが無い場合は、対象ツールや話題に対応する管理リポジトリが 1 つに絞れればそこを使う
+- 管理外リポジトリには作成しない
 
-承認後、外部リポジトリの購読状態を変更する前に sibling の [oss SKILL.md](../oss/SKILL.md) を読み、その合意・下書き・承認のルールに従う。
+実行前に確認するかどうかは、きっかけで分ける。
+
+- ユーザーから追跡自体を直接依頼されたときは、確認を挟まず「追跡を作る」へ進む
+  - `/watch` の起動や「watch しておきたい」「この Issue・PR を追跡して」などの依頼を対象とする
+  - 追跡対象の Issue・PR や作成先の管理リポジトリが 1 つに絞れないときだけ確認する
+- エージェントから自発的に提案するときは、実行前に次を示して追跡してよいか確認する
+  - workaround 実装など間接的な依頼から発動したときもここに含める
+  - 提示項目は、追跡対象の Issue・PR・作成先リポジトリ・自分の作業への影響・解消後に取るアクションとする
 
 ## 追跡を作る
 
-入力から owner、repo、Issue 番号を取り出す。owner と repo は英数字、`.`、`_`、`-` のみ、Issue 番号は正の整数に限定する。検証できなければ外部状態を変更しない。
+まず入力と前提を検証する。条件を満たさなければ外部状態を変更せず、状況を報告する。
 
-承認後に次を達成する。
+- 対象が GitHub の Issue または PR であり、owner と repo は英数字・`.`・`_`・`-` のみ、番号は正の整数であること
+- 対象が open であること（すでに close・merged の場合は新規作成せず報告する）
+- 作成先リポジトリに同一対象の open な追跡 Issue がないこと（既にある場合は既存 Issue を案内する）
 
-- 外部 Issue を購読する
-- 作業中のリポジトリに `upstream-watch` ラベルを用意する。説明は「外部 Issue の追跡」、色は `d4c5f9` とする
-- 作業中のリポジトリに追跡 Issue を作り、`upstream-watch` ラベルを付ける
+検証を通ったら次を達成する。
+
+- 該当の外部 Issue・PR 単体を購読する
+  - 自分の通知設定のみの変更であり外部リポジトリへの書き込みではないため、[oss スキル](../oss/SKILL.md) の対象外とする
+  - コメント投稿やリアクションなど外部から見える操作は行わず、購読できない場合はその旨を報告する
+- 作成先リポジトリに `upstream-watch` ラベルを用意する。説明は「外部 Issue の追跡」、色は `d4c5f9` とする
+- 作成先リポジトリに追跡 Issue を作り、`upstream-watch` ラベルを付ける
 - workaround がある場合は、そのコメントから追跡 Issue へ到達できるようにする
 
 追跡 Issue のタイトルは `[upstream-watch] <owner>/<repo>#<number> の短い要約` とする。本文は次の形にする。
@@ -57,7 +71,7 @@ argument-hint: "[Issue URL / owner/repo#number]（任意）"
 ```markdown
 ## 追跡対象
 
-<外部 Issue の URL>
+<外部 Issue・PR の URL>
 
 ## きっかけ
 
@@ -69,7 +83,7 @@ argument-hint: "[Issue URL / owner/repo#number]（任意）"
 
 ## 解消後のアクション
 
-<Issue が解消した後に行う具体的な作業>
+<解消した後に行う具体的な作業>
 ```
 
 作成した追跡 Issue の URL を報告する。
