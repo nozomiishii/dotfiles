@@ -1,7 +1,7 @@
 ---
 name: watch
 description: >-
-  ユーザーから外部 Issue・PR の追跡（watch）を頼まれたとき、調査した外部の open な Issue・PR を追跡したいとき、または外部バグや依存の制約による一時対応をコードへ入れるときに使う。
+  ユーザーから外部 Issue・PR の追跡（watch）を頼まれたとき、調査した外部の open な Issue・PR を追跡したいとき、または外部バグや依存の制約による一時対応（ワークアラウンド）をコードへ入れるときに使う。
 argument-hint: "[Issue・PR URL / owner/repo#number]（任意）"
 ---
 

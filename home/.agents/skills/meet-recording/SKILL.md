@@ -1,6 +1,7 @@
 ---
 name: meet-recording
-description: MacでGoogle Meetを録画するときや、このスキルで始めた録画を停止・確認するときに使う。「Meetを録音して」「Meetを録画して」などの依頼が対象。
+description: >-
+  Mac で Google Meet を録画するときや、このスキルで始めた録画を停止・確認するときに使う。「Meet を録音して」「Meet を録画して」などの依頼が対象。
 ---
 
 # Meetの録画

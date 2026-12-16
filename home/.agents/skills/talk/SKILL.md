@@ -1,7 +1,7 @@
 ---
 name: talk
 description: >-
-  Muse・Grok Bot・T3 Code などの外部 AI エージェントへ作業や調査を依頼し、返信や結果を確認するときに使用する。
+  Muse・Grok Bot・T3 Code など外部の AI エージェントへ作業や調査を依頼するとき、またはその返信や結果を確認するときに使う。
 ---
 
 # /talk
