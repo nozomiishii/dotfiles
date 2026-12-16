@@ -54,7 +54,11 @@ jq = "1.8.2"
 # Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
 yt-dlp = "2026.12.12"
 
-# launchd (bash -l) でも /opt/homebrew/bin を PATH に通す
+# LaunchAgent は /bin/bash -l で起動するため zsh 用の ~/.zprofile を読まない。
+# ~/.bash_profile を増やして二重管理にせず、/etc/profile (path_helper) が読むこのファイルで
+# [bootstrap.packages] (brew:*) が入る /opt/homebrew/bin を bash -l / sh -l の PATH に通す。
+# 注: path_helper は PATH 末尾に追加するため OS 標準より優先させる先頭追加は ~/.zprofile で行い、
+# $HOME も展開しないため [tools] の shims (~/.local/share/mise/shims) は使うスクリプト側で足す。
 [bootstrap.files."/etc/paths.d/homebrew"]
 owner = "root"
 group = "wheel"

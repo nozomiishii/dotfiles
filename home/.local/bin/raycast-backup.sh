@@ -3,7 +3,8 @@
 # 常駐 watcher のため errexit は付けず、1 回の失敗で止めない (PR 作成側は set -Ceu)。
 set -uo pipefail
 
-# launchd (bash -l) では .zprofile を読まないため、mise 本体と shims を PATH に通す
+# launchd (bash -l) は ~/.zprofile を読まず、/etc/paths.d/homebrew も /opt/homebrew/bin のみで
+# $HOME を展開できないため、[tools] の gh (shims) と mise 本体 (.local/bin) をここで PATH に通す
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 
 # export の受け口。処理後に消える一時置き場で、コミット済みの実体は置かない。
