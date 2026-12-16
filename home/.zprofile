@@ -1,7 +1,10 @@
-# Homebrew
-eval "$(/opt/homebrew/bin/brew shellenv)"
-# 自前で更新する cask (Chrome 等) を brew upgrade の対象から外す。scripts/homebrew.sh にも同じ設定がある
-export HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
+# /opt/homebrew (mise の brew / brew-cask パッケージ導入先)
+if [[ -d /opt/homebrew ]]; then
+  export HOMEBREW_PREFIX="/opt/homebrew"
+  export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
+  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}"
+  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
+fi
 
 # lang
 export LANG="en_US.UTF-8"

@@ -337,7 +337,7 @@ defaults write NSGlobalDomain com.apple.mouse.scaling -float 3
 echo "- 🖥 Display"
 
 # Nightshift https://github.com/smudge/nightlight
-if command -v nightlight >/dev/null 2>&1; then
+if [ "${CI:-false}" = "false" ] && command -v nightlight >/dev/null 2>&1; then
   nightlight on
   nightlight schedule 7:00 6:59
 fi

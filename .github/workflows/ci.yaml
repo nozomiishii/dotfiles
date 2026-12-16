@@ -45,9 +45,8 @@ jobs:
             install:
               - "install.sh"
               - "mise.toml"
-              - "Brewfile"
               - "scripts/**"
-              - "home/.config/mise/config.toml"
+              - "home/.config/mise/**"
               - "home/skills-lock.json"
               - "package.json"
               - "pnpm-lock.yaml"

@@ -1,0 +1,3 @@
+# ローカル Mac では desktop 環境を既定で有効にする。
+# CI (CI=true) では MISE_ENV=ci で上書きし、最小構成のみ検証する。
+env = ["desktop"]

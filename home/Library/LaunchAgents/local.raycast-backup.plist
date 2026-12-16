@@ -10,7 +10,7 @@
     <string>/bin/bash</string>
     <string>-l</string>
     <string>-c</string>
-    <!-- Homebrew PATH と $HOME をログインシェルで解決する -->
+    <!-- /opt/homebrew/bin (/etc/paths.d/homebrew) と $HOME をログインシェルで解決する -->
     <string>exec "$HOME/.local/bin/raycast-backup.sh"</string>
   </array>
 

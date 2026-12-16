@@ -13,25 +13,26 @@ extends:
   - ./node_modules/@nozomiishii/lefthook-config/recommended.yaml
 
 post-merge:
-  parallel: true
   # post-merge does not auto-populate changed files, so glob alone won't filter.
   # Feed the merge diff to jobs so their glob can actually skip when unrelated.
   files: git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD
   jobs:
-    - name: symlink
-      glob: "home/**"
-      # Only re-link when a path is added or removed under home/. Edits to
-      # existing files don't need re-linking — the symlink already points at
-      # them. Deletions still trigger mise run link so the apply can clean up
-      # the dangling symlink from its recorded state.
-      files: git diff-tree -r --name-only --no-commit-id --diff-filter=AD ORIG_HEAD HEAD
-      run: mise run link
-    - name: homebrew
-      glob: "{Brewfile,home/.config/mise/config.toml}"
-      interactive: true
-      # homebrew → packages の直列。理由は
-      # docs/brooklynのmise管理.md#タスクの呼び出し順
-      run: mise run homebrew && mise run packages
+    - name: mise-sync
+      group:
+        piped: true
+        jobs:
+          - name: symlink
+            glob: "home/**"
+            # Only re-link when a path is added or removed under home/. Edits to
+            # existing files don't need re-linking — the symlink already points at
+            # them. Deletions still trigger mise run link so the apply can clean up
+            # the dangling symlink from its recorded state.
+            files: git diff-tree -r --name-only --no-commit-id --diff-filter=AD ORIG_HEAD HEAD
+            run: mise run link
+          - name: packages
+            glob: "home/.config/mise/**"
+            interactive: true
+            run: MISE_TASK_RUN_AUTO_INSTALL=0 mise run packages
     - name: skills
       glob: "home/skills-lock.json"
       run: pnpm skills

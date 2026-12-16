@@ -10,7 +10,7 @@
     <string>/bin/bash</string>
     <string>-l</string>
     <string>-c</string>
-    <!-- fswatch を Homebrew PATH で解決し、$HOME を bash 展開で解決するためログインシェルで起動 -->
+    <!-- /opt/homebrew/bin (/etc/paths.d/homebrew) を PATH で解決し、$HOME を bash 展開で解決するためログインシェルで起動 -->
     <string>exec "$HOME/.local/bin/downloads-to-desktop.sh"</string>
   </array>
 

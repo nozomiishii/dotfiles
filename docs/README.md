@@ -13,8 +13,7 @@ aliases:
 ## 環境構築・パッケージ
 
 - [dotfiles のリンク管理](dotfilesのリンク管理.md): `mise` の `[tasks.link]` を使う理由、`[tasks.toolchains]` と分ける理由、復旧時の注意点
-- [Brewfile の運用](Brewfileの運用.md): `Brewfile` の 1 ファイル構成と Mac App Store アプリを `mas` で管理しない理由
-- [brooklyn の mise 管理](brooklynのmise管理.md): `brooklyn` を `mise` の `[bootstrap.packages]` で管理する理由と戻す手順
+- [mise によるパッケージ管理](miseによるパッケージ管理.md): `mise` への集約方針、1 ファイル構成と `miserc.toml` による環境出し分け、運用上の注意点
 - [Raycast 設定の自動バックアップ](Raycast設定の自動バックアップ.md): `~/Desktop` を監視先にして自動 PR を作る仕組みと注意点
 
 ## エージェント

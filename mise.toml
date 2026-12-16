@@ -15,13 +15,13 @@ lockfile = true
 # https://developers.openai.com/codex/skills#where-codex-loads-local-skills
 "~/.agents/skills" = { source = "home/.agents/skills", mode = "symlink" }
 
-[tasks.homebrew]
-description = "Install/update Homebrew packages"
-run = "bash ./scripts/homebrew.sh"
-
 [tasks.packages]
 description = "Install/upgrade mise-managed system packages"
-run = ["mise bootstrap packages apply --yes", "mise bootstrap packages upgrade --yes"]
+run = [
+  "mise bootstrap files apply --yes",
+  "mise bootstrap packages apply --yes",
+  "mise bootstrap packages upgrade --yes",
+]
 
 [tasks.macos]
 description = "Configure macOS settings"
@@ -37,7 +37,6 @@ run = [
   "pnpm skills",
   "bash ./scripts/toolchains/claude-code.sh",
   "bash ./scripts/toolchains/pm.sh",
-  "mise run packages",
 ]
 
 [tasks.repo]
