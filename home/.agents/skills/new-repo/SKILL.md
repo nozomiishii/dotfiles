@@ -1,7 +1,7 @@
 ---
 name: new-repo
 description: >-
-  nozomiishii 配下に新しいリポジトリを作る。
+  nozomiishii 配下に新しいリポジトリを作成するとき、またはその初期セットアップや main ブランチ保護を設定するときに使う。既存リポジトリの設定変更や他者・別 Organization のリポジトリは対象外。
 ---
 
 # /new-repo

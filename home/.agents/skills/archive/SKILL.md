@@ -1,7 +1,7 @@
 ---
 name: archive
 description: >-
-  自分が管理するリポジトリで使わなくなったファイルを nozomiishii/archives リポジトリへ退避するときに使用する。
+  自分が管理するリポジトリで使わなくなったファイルを、nozomiishii/archives へ退避したうえで元リポジトリから削除するときに使う。退避不要な単純削除は対象外。
 ---
 
 # /archive

@@ -1,7 +1,7 @@
 ---
 name: routine
 description: >-
-  Claude Code Routine を追加・変更・削除したいとき、または .routines/ と cloud trigger を同期するときに使用する。
+  定期実行タスク（Claude Code Routine）を追加・変更・削除するとき、または .routines/ と cloud trigger の整合性確認・同期を行うときに使う。
 argument-hint: <routine-name> <概要>
 ---
 

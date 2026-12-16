@@ -1,7 +1,7 @@
 ---
 name: broadcast
 description: >-
-  nozomiishii/infra の projects.json で管理されている複数の独立したリポジトリへ同じ変更を横断適用するときに使用する。
+  自分が管理する複数のリポジトリ（nozomiishii/infra の projects.json で管理）へ同じ変更を一括適用するときに使う。1 つのリポジトリ内での一括変更や分割作業は対象外。
 ---
 
 # /broadcast

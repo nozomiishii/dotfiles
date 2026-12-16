@@ -1,10 +1,7 @@
 ---
 name: oss
 description: >-
-  外部リポジトリへの投稿・変更を安全に進める。
-  自分と所属 Organization の管理外のリポジトリ (fork 元・upstream・他者の repo) への
-  書き込み操作 — issue / PR / コメントの作成・編集・クローズ、レビュー投稿、git push など — を
-  実行する前に使用する。
+  自分と所属 Organization の管理外のリポジトリ（fork 元・upstream・他者のリポジトリ）へ、Issue・PR・コメントの作成・編集・クローズ・再オープン、レビュー投稿、git push などの書き込み操作を行う前に使う。外部 Issue・PR の購読だけの追跡は対象外（watch スキルを使う）。
 argument-hint: "[リポジトリ名 / やりたいこと]（任意）"
 ---
 
