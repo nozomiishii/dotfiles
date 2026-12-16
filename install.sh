@@ -29,7 +29,7 @@ reset='\033[0m'
 # a subshell would not affect the current process, so it must remain here.
 #
 # timestamp_timeout + keepalive (sudo -n true) の延命方式は使わない。
-# CLT 導入・Rosetta 2 導入・/etc/paths.d/homebrew 作成・.pkg 形式の cask 導入・
+# CLT 導入・/etc/paths.d/homebrew 作成・.pkg 形式の cask 導入・
 # macos.sh などが数十分におよぶため、インストール中だけ NOPASSWD を付与し、
 # 終了時に EXIT trap で取り除く。
 request_admin_privileges() {
@@ -118,17 +118,6 @@ ensure_xcode_clt() {
   exit 1
 }
 
-ensure_rosetta() {
-  if [[ "$(uname -m)" != "arm64" ]]; then
-    return
-  fi
-  if [[ -f /Library/Apple/usr/share/rosetta/rosetta ]]; then
-    return
-  fi
-  echo "- 👨🏻‍🚀 Installing Rosetta 2..."
-  sudo softwareupdate --install-rosetta --agree-to-license
-}
-
 clone_dotfiles_repo() {
   if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -167,7 +156,6 @@ echo -e "${reset}"
 # NOPASSWD sudoers を先に確立してからヘッドレスで走らせる
 request_admin_privileges
 ensure_xcode_clt
-ensure_rosetta
 clone_dotfiles_repo
 bash "$SCRIPT_DIR/scripts/nix.sh"
 bash "$SCRIPT_DIR/scripts/toolchains/mise.sh"

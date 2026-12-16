@@ -1,10 +1,5 @@
-# mise の brew / brew-cask バックエンドは Homebrew 本体を使わず /opt/homebrew に直接展開するため PATH を通す
-if [[ -d /opt/homebrew ]]; then
-  export HOMEBREW_PREFIX="/opt/homebrew"
-  export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
-  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}"
-  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
-fi
+# OS 標準（/usr/bin/git 等）ではなく /opt/homebrew 側のコマンドを優先して使うため PATH の先頭に足す
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
 # lang
 export LANG="en_US.UTF-8"

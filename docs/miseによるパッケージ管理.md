@@ -14,7 +14,7 @@ aliases:
 
 # mise によるパッケージ管理
 
-CLI ツール・システム向け formula・macOS GUI アプリはすべて [home/.config/mise/config.toml](../home/.config/mise/config.toml) に集約し、[mise](https://mise.jdx.dev/) 単体で導入から更新までを完結させる。
+日常使う CLI ツール・システム向け formula・macOS GUI アプリは [home/.config/mise/config.toml](../home/.config/mise/config.toml) にまとめ、リポジトリ固有の開発 CLI は各リポジトリの `mise.toml` に分けて [mise](https://mise.jdx.dev/) で導入から更新までを管理する。
 
 ## 宣言先の使い分け
 
@@ -22,9 +22,11 @@ CLI ツール・システム向け formula・macOS GUI アプリはすべて [ho
 
 | 選択肢 | 対象 | 選んだ理由 | トレードオフ |
 | --- | --- | --- | --- |
-| `[tools]` | 言語・バイナリ配布 CLI（`node`・`stripe`・`nightlight` 等） | バージョン固定と Renovate による自動更新が効き、プロジェクト間の切り替えにも対応する | macOS 専用 formula や GUI アプリは扱えない |
+| `[tools]` | 言語・バイナリ配布 CLI（`node`・`gh`・`fzf`・`starship` 等） | バージョン固定と Renovate による自動更新が効き、プロジェクト間の切り替えにも対応する | macOS 専用 formula や GUI アプリは扱えない |
 | `[bootstrap.packages]`（`brew:` / `brew-cask:`） | `/opt/homebrew` に置く formula・cask（採用） | Homebrew 本体なしで公式ボトルや cask を直接取得でき、宣言を `mise` に統一できる | バージョン固定は不可。既存 Homebrew 導入済み cask と `.pkg` 形式 cask は `prune` で自動削除されない |
 | Homebrew（`Brewfile` + `brew bundle`） | formula / cask の一括管理（不採用） | `--force-cleanup` で未宣言 cask も含めて一括削除できる | `mise` とは別に Ruby 製 CLI の導入・管理が必要になる |
+
+- リポジトリ固有の開発・検証 CLI（`hadolint`・`shellcheck`・`awscli`・`stripe` 等）はグローバル設定に入れず、使うリポジトリ側の `mise.toml` に宣言する
 
 ## 1 ファイルにまとめる理由
 
@@ -45,9 +47,8 @@ Mac App Store アプリは `mas:` バックエンド（[mise mas](https://mise.j
 
 通常の導入・更新・整理は [mise.toml](../mise.toml) の `[tasks.packages]` と `mise bootstrap` サブコマンドで行う。
 
-- **更新手順**: `mise install` は `[bootstrap.packages]` を処理しないため、システムパッケージと `/etc/paths.d/homebrew` の適用・更新は `mise run packages`（および `lefthook` の `post-merge`）で実行する
+- **更新手順**: `mise install` は `[bootstrap.packages]` と `[bootstrap.files]` を処理しないため、システムパッケージと `/etc/paths.d/homebrew` の適用・更新は `mise run packages`（および `lefthook` の `post-merge`）で実行する
 - **`/opt/homebrew` の PATH 設定**: `mise` の `brew:` / `brew-cask:` は Homebrew 本体（`brew` コマンド）を使わず `/opt/homebrew` に直接展開するため、ログインシェル（[home/.zprofile](../home/.zprofile)）と `launchd` 用の `[bootstrap.files."/etc/paths.d/homebrew"]` で `/opt/homebrew/bin` を `PATH` に通している
-- **既存 Homebrew 環境からの引き継ぎ**: Homebrew が導入した cask（`/opt/homebrew/Caskroom/<token>/.metadata` を持つもの）は `installed and managed by Homebrew` と判定されて `apply` / `upgrade` / `prune` の対象外になるため、Homebrew 本体を撤去するときはメタデータを整理して `mise` 管理（`.mise-cask.toml`）へ引き継ぐ
-- **削除（`prune`）の制約**:
-  - `brew-cask` の `prune` は `mise` 自身が導入した未変更 cask のみを対象にし、自動更新アプリや `.pkg` 形式の cask（`tailscale-app`・`google-drive`・`nordvpn`・`zoom`・`jump-desktop-connect`）は自動削除しない
+- **既存 Homebrew 環境からの引き継ぎ**: Homebrew が導入した cask（`/opt/homebrew/Caskroom/<token>/.metadata` を持つもの）は `installed and managed by Homebrew` と判定されて `apply` / `upgrade` / `prune` の対象外になる。`mise` 管理（`.mise-cask.toml`）へ揃える場合は、対象の Caskroom ディレクトリ（`/opt/homebrew/Caskroom/<token>`）とアプリを取り除いたうえで `mise run packages` を実行する
+- **削除（`prune`）の制約**: `brew-cask` の `prune` は `mise` 自身が導入した未変更 cask のみを対象にし、自動更新アプリや `.pkg` 形式の cask（`tailscale-app`・`google-drive`・`nordvpn`・`zoom`・`jump-desktop-connect`）は自動削除しない
 - **バージョン固定**: `brew:` はバージョン付き formula 名（例: `postgresql@17`）のみ対応し、`brew-cask:` は常に実行時の最新版が入る

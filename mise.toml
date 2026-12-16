@@ -1,6 +1,10 @@
 [tools]
 node = "26.15.0"
 pnpm = "12.29.0"
+hadolint = "2.16.1"
+shellcheck = "0.12.0"
+shfmt = "3.15.0"
+"npm:@devcontainers/cli" = "0.92.0"
 
 [settings]
 lockfile = true

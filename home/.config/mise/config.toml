@@ -6,10 +6,7 @@ pnpm = "12.29.0"
 uv = "0.13.15"
 "op" = "2.43.0"
 rust = { version = "1.100.1", components = ["rust-analyzer"] }
-ruby = "4.0.10"
 go = "1.27.5"
-"npm:typescript-language-server" = "6.1.0"
-"npm:@devcontainers/cli" = "0.92.0"
 "npm:@antfu/ni" = "30.6.0"
 
 # mise の zsh 補完用
@@ -21,11 +18,41 @@ agy = "1.5.30"
 # Google Workspace CLI https://github.com/googleworkspace/cli
 "github:googleworkspace/cli" = "0.22.5"
 
-# Build, test, and manage your Stripe integration https://stripe.com/docs/stripe-cli
-stripe = "1.56.4"
-
 # A CLI for configuring 'Night Shift' on macOS https://github.com/smudge/nightlight
 "github:smudge/nightlight" = "1.2.0"
+
+# Multi-shell multi-command argument completer https://carapace.sh
+carapace = "1.8.6"
+
+# Cross-shell prompt for astronauts https://starship.rs
+starship = "1.28.0"
+
+# Pluggable terminal workspace, with terminal multiplexer as the base feature https://zellij.dev/
+zellij = "0.46.1"
+
+# Agent multiplexer that lives in your terminal https://herdr.dev
+herdr = "0.9.5"
+
+# Command-line fuzzy finder written in Go https://github.com/junegunn/fzf
+fzf = "0.76.0"
+
+# GitHub command-line tool. https://github.com/cli/cli
+gh = "2.107.0"
+
+# Cat(1) clone with syntax highlighting and Git integration. https://github.com/sharkdp/bat
+bat = "0.27.0"
+
+# Syntax-highlighting pager for git, diff, grep output https://github.com/dandavison/delta
+delta = "0.23.0"
+
+# Review-first terminal diff viewer for agent-authored changesets https://hunk.dev/
+hunk = "0.26.0"
+
+# Lightweight and flexible command-line JSON processor https://stedolan.github.io/jq/
+jq = "1.8.2"
+
+# Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
+yt-dlp = "2026.12.12"
 
 # launchd (bash -l) でも /opt/homebrew/bin を PATH に通す
 [bootstrap.files."/etc/paths.d/homebrew"]
@@ -41,38 +68,17 @@ content = "/opt/homebrew/bin\n"
 # Fish shell like syntax highlighting for zsh https://github.com/zsh-users/zsh-syntax-highlighting
 "brew:zsh-syntax-highlighting" = "latest"
 
-# Multi-shell multi-command argument completer https://carapace.sh
-"brew:carapace" = "latest"
-
 # Replace zsh tab completion menu with fzf https://github.com/Aloxaf/fzf-tab
 "brew:fzf-tab" = "latest"
 
-# Cross-shell prompt for astronauts https://starship.rs
-"brew:starship" = "latest"
-
-# Pluggable terminal workspace, with terminal multiplexer as the base feature https://zellij.dev/
-"brew:zellij" = "latest"
-
-# Agent multiplexer that lives in your terminal https://herdr.dev
-"brew:herdr" = "latest"
-
-# Smarter Dockerfile linter to validate best practices https://github.com/hadolint/hadolint
-"brew:hadolint" = "latest"
-
 # Remote desktop app https://jumpdesktop.com/connect/
 "brew-cask:jump-desktop-connect" = "latest"
-
-# Command-line fuzzy finder written in Go https://github.com/junegunn/fzf
-"brew:fzf" = "latest"
 
 # ----------------------------------------------------------------
 # Local packages
 # ----------------------------------------------------------------
 # GUI: Mesh VPN based on WireGuard https://tailscale.com/
 "brew-cask:tailscale-app" = "latest"
-
-# GitHub command-line tool. https://github.com/cli/cli
-"brew:gh" = "latest"
 
 # Send clickable macOS notifications from the command line https://github.com/julienXX/terminal-notifier
 "brew:terminal-notifier" = "latest"
@@ -96,55 +102,16 @@ content = "/opt/homebrew/bin\n"
 "brew-cask:aqua-voice" = "latest"
 
 # ----------------------------------------------------------------
-# Shell Development Environments
-# ----------------------------------------------------------------
-# Autoformat shell script source code https://github.com/mvdan/sh
-"brew:shfmt" = "latest"
-
-# Static analysis and lint tool, for (ba)sh scripts https://www.shellcheck.net/
-"brew:shellcheck" = "latest"
-
-# Bash Automated Testing System https://github.com/bats-core/bats-core
-"brew:bats-core" = "latest"
-
-# Dependency manager that installs and runs Swift command-line tool packages https://github.com/yonaskolb/Mint
-"brew:mint" = "latest"
-
-# ----------------------------------------------------------------
 # Brew
 # ----------------------------------------------------------------
-# Run your GitHub Actions locally https://github.com/nektos/act
-"brew:act" = "latest"
-
-# Cat(1) clone with syntax highlighting and Git integration. https://github.com/sharkdp/bat
-"brew:bat" = "latest"
-
 # Modern replacement for ls. https://github.com/eza-community/eza
 "brew:eza" = "latest"
 
 # Distributed revision control system. https://git-scm.com
 "brew:git" = "latest"
 
-# Syntax-highlighting pager for git, diff, grep output https://github.com/dandavison/delta
-"brew:git-delta" = "latest"
-
 # GNU grep, egrep and fgrep https://www.gnu.org/software/grep/
 "brew:grep" = "latest"
-
-# Review-first terminal diff viewer for agent-authored changesets https://hunk.dev/
-"brew:hunk" = "latest"
-
-# Lightweight and flexible command-line JSON processor https://stedolan.github.io/jq/
-"brew:jq" = "latest"
-
-# Object-relational database system https://www.postgresql.org/
-"brew:postgresql@17" = "latest"
-
-# Protocol buffers (Google's data interchange format) https://github.com/protocolbuffers/protobuf/
-"brew:protobuf" = "latest"
-
-# Persistent key-value database, with built-in net interface https://redis.io/
-"brew:redis" = "latest"
 
 # Dependencies app.sh | Select default apps for documents and URL schemes on macOS https://github.com/moretension/duti/
 "brew:duti" = "latest"
@@ -152,17 +119,8 @@ content = "/opt/homebrew/bin\n"
 # File change monitor used by local LaunchAgents https://github.com/emcrisostomo/fswatch
 "brew:fswatch" = "latest"
 
-# Generate your Xcode project from a spec file and your folder structure https://github.com/yonaskolb/XcodeGen
-"brew:xcodegen" = "latest"
-
 # Play, record, convert, and stream audio and video https://ffmpeg.org/
 "brew:ffmpeg" = "latest"
-
-# Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
-"brew:yt-dlp" = "latest"
-
-# Official Amazon AWS command-line interface https://aws.amazon.com/cli/
-"brew:awscli" = "latest"
 
 # Web browser focusing on privacy https://brave.com/
 "brew-cask:brave-browser" = "latest"
@@ -291,7 +249,3 @@ content = "/opt/homebrew/bin\n"
 
 [settings]
 auto_update = true
-
-# precompiled のみ使う。ソースビルドしないので openssl / libyaml が不要
-[settings.ruby]
-compile = false
