@@ -46,7 +46,7 @@ jobs:
               - "install.sh"
               - "mise.toml"
               - "scripts/**"
-              - "home/.config/mise/config.toml"
+              - "home/.config/mise/**"
               - "home/skills-lock.json"
               - "package.json"
               - "pnpm-lock.yaml"
