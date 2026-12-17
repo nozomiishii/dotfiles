@@ -123,7 +123,7 @@ create_pr() (
   url="$(cd "$worktree" && gh pr create --base main \
     --title "chore: update Raycast config" --body "Raycast 設定のバックアップを更新します。")"
   # notify -open に渡すため、gh の出力が PR の URL であることを確認する。
-  printf '%s\n' "$url" | grep -Eq '^https://github\.com/[^/]+/[^/]+/pull/[0-9]+$'
+  grep -Eq '^https://github\.com/[^/]+/[^/]+/pull/[0-9]+$' <<<"$url"
 
   remove_consumed_export "$candidate" "$expected_identity" "$destination"
   printf 'PR\t%s\n' "$url"

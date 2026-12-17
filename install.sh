@@ -15,9 +15,6 @@ export LANG=C.UTF-8
 DOTFILES_REPO="https://github.com/nozomiishii/dotfiles.git"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Code/nozomiishii/dotfiles}"
 
-# この placeholder があると softwareupdate -l が CLT をアップデート対象として列挙する
-CLT_PLACEHOLDER="/tmp/.com.apple.dt.CommandLineTools.installondemand.in-progress"
-
 # ----------------------------------------------------------------
 # utils
 # ----------------------------------------------------------------
@@ -41,9 +38,7 @@ request_admin_privileges() {
   sudo -v
 
   SUDOERS_FILE="/etc/sudoers.d/temp_dotfiles_installer"
-  # bash の EXIT trap は 1 本のみ。placeholder の掃除もここに集約する
-  # (ensure_xcode_clt で trap を新設すると sudoers の掃除を上書きして壊す)
-  trap 'sudo rm -f "${SUDOERS_FILE}" "${SUDOERS_FILE}.tmp" "${CLT_PLACEHOLDER}"' EXIT
+  trap 'sudo rm -f "${SUDOERS_FILE}" "${SUDOERS_FILE}.tmp"' EXIT
 
   # 壊れた sudoers.d ファイルは sudo 自体を使用不能にするため、反映前に検証する。
   # includedir は '.' を含むファイル名を無視するので、.tmp のまま検証してから mv する
@@ -57,15 +52,18 @@ request_admin_privileges() {
   sudo mv "${SUDOERS_FILE}.tmp" "${SUDOERS_FILE}"
 }
 
-# ensure_xcode_clt はスクリプトに切り出さず、このファイルに置く。
-# repo の clone には git が必要で、素の Mac では git を使うのに Command Line Tools が要る。
-# つまり curl | bash 経路でこの処理が走る時点では、repo のスクリプトはまだ手元に存在しない。
-#
-# Homebrew install.sh と同じ softwareupdate ヘッドレス方式でインストールし、
-# curl | bash 一発で最後まで走り切れるようにする。失敗時だけ GUI インストーラーに
-# フォールバックして再実行を促す。
-# @See https://developer.apple.com/documentation/xcode/installing-the-command-line-tools
-# @See https://github.com/Homebrew/install/blob/master/install.sh
+# ensure_mise / ensure_xcode_clt はスクリプトに切り出さず、このファイルに置く。
+# curl | bash 経路でこの処理が走る時点では、repo のスクリプトはまだ手元に存在しない。
+# 素の Mac でも curl と sh は標準で入っているため、先に mise を入れてから
+# mise bootstrap で Xcode Command Line Tools をヘッドレス導入し、そのあと git clone へ進む。
+ensure_mise() {
+  echo "- 👨‍🍳 Installing mise..."
+  curl -fsSL https://mise.run | sh
+  export PATH="$HOME/.local/bin:$PATH"
+  echo "- 👨‍🍳 mise $(mise --version)"
+}
+
+# @See https://mise.jdx.dev/bootstrap/command-line-tools.html
 ensure_xcode_clt() {
   echo "- 👨🏻‍🚀 Checking Xcode CLI tools..."
 
@@ -74,36 +72,8 @@ ensure_xcode_clt() {
     return
   fi
 
-  echo "- 👨🏻‍🚀 Xcode CLI tools not found. Installing them (this may take a while)..."
-  # 前回の中断で root 所有の残骸が残っていても上書きできるよう sudo で作る
-  sudo touch "${CLT_PLACEHOLDER}"
-
-  # ラベル例: "Command Line Tools for Xcode-16.4"
-  # ラベルが見つからないと grep が非ゼロ終了し pipefail でパイプ全体が失敗するため、
-  # || true で空文字に落として下のフォールバック判定に委ねる
-  local clt_label
-  clt_label="$(softwareupdate -l 2> /dev/null \
-    | grep -B 1 -E 'Command Line Tools' \
-    | awk -F'*' '/^ *\*/ {print $2}' \
-    | sed -e 's/^ *Label: //' -e 's/^ *//' \
-    | sort -V \
-    | tail -n 1 \
-    || true)"
-
-  if [ -n "${clt_label}" ]; then
-    echo "- 👨🏻‍🚀 Installing: ${clt_label}"
-    # 失敗しても set -e で即死させず、下の検証とフォールバックに進める
-    sudo softwareupdate -i "${clt_label}" --verbose || true
-  fi
-
-  sudo rm -f "${CLT_PLACEHOLDER}"
-
-  # インストール失敗時はディレクトリが無く、無条件に switch すると set -e で死ぬ
-  if [ -d /Library/Developer/CommandLineTools ]; then
-    sudo xcode-select --switch /Library/Developer/CommandLineTools
-  fi
-
-  if xcode-select -p &>/dev/null; then
+  echo "- 👨🏻‍🚀 Xcode CLI tools not found. Installing them via mise (this may take a while)..."
+  if mise bootstrap macos command-line-tools apply --yes; then
     echo "- 👨🏻‍🚀 Xcode CLI tools are ready to go 🎉"
     return
   fi
@@ -155,11 +125,11 @@ echo -e "${reset}"
 # ensure_xcode_clt は sudo を使い、CLT のダウンロードに数十分かかることがあるため、
 # NOPASSWD sudoers を先に確立してからヘッドレスで走らせる
 request_admin_privileges
+ensure_mise
 ensure_xcode_clt
 clone_dotfiles_repo
-bash "$SCRIPT_DIR/scripts/nix.sh"
 bash "$SCRIPT_DIR/scripts/toolchains/mise.sh"
-# mise.sh の PATH 追加はサブシェル限りなので、shims と /opt/homebrew を含めてここで通す
+# shims と /opt/homebrew を含めて後続タスクへ通す
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$SCRIPT_DIR" run packages
 if [ "${CI:-false}" = "false" ]; then
