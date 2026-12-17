@@ -52,14 +52,14 @@ sudo reboot
 - Github loginとレポジトリダウンロード
 
 ```shell
-git login
+mise run gh-login
 mise --cd "$HOME/Code/nozomiishii/dotfiles" run repo
 ```
 
 - Google Workspace CLI (`gws`) のログイン
 
 ```shell
-mise --cd "$HOME/Code/nozomiishii/infra" run setup-gws
+mise --cd "$HOME/Code/nozomiishii/infra" run gws-setup
 ```
 
 ## その他アプリの設定
