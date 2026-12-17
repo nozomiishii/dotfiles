@@ -269,5 +269,13 @@ stderr_path = "/tmp/raycast-backup.log"
 
 # Mac App Store アプリは mas で管理せず、App Store から手動でインストールする（docs/miseによるパッケージ管理.md）
 
+[tasks.gh-login]
+# home/.gitconfig の credential helper (gh auth git-credential) が使う gh の認証を作る。
+# 素の gh auth login だと notifications と workflow のスコープが落ちるためタスク化する。
+# raw = true は必須。既定では stdin が繋がらず、ブラウザ認証時の Enter 入力が返らない。
+description = "Log in to GitHub CLI with required scopes"
+raw = true
+run = "gh auth login --hostname github.com --git-protocol ssh --skip-ssh-key --web --scopes notifications,workflow"
+
 [settings]
 auto_update = true
