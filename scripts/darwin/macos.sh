@@ -4,12 +4,12 @@
 set -Ceuo pipefail
 
 # ----------------------------------------------------------------
-# macOS セットアップ
+# macOS setup
 # ----------------------------------------------------------------
 echo "💻 Initializing MacOS setup..."
 
 # ----------------------------------------------------------------
-# NVRAM（起動・起動音）
+# nvram
 # ----------------------------------------------------------------
 echo "- 🤖 nvram"
 
@@ -21,7 +21,7 @@ sudo nvram StartupMute=%01
 sudo nvram SystemAudioVolume=%80
 
 # ----------------------------------------------------------------
-# バッテリー・省エネルギー（pmset）
+# Battery
 # ----------------------------------------------------------------
 echo "- 🔋 Battery"
 # pmset の設定は /Library/Preferences/SystemConfiguration/com.apple.PowerManagement.plist に保存される
@@ -75,7 +75,7 @@ defaults write com.apple.dock largesize -int 56
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 
 # ----------------------------------------------------------------
-# メニューバー
+# Menu bar
 # ----------------------------------------------------------------
 echo "- 🕹 Menu bar" # killall SystemUIServer
 
@@ -97,7 +97,7 @@ defaults write com.apple.systemuiserver "NSStatusItem VisibleCC com.apple.menuex
 defaults write com.apple.donotdisturbd disableCloudSync -bool true
 
 # ----------------------------------------------------------------
-# コントロールセンター（メニューバーの表示項目）
+# Control Center
 # ----------------------------------------------------------------
 echo "- 🪁 Control Center"
 
@@ -120,7 +120,7 @@ defaults write com.apple.controlcenter "NSStatusItem Visible Sound" -bool false
 defaults write com.apple.controlcenter "NSStatusItem Visible NowPlaying" -bool false
 
 # ----------------------------------------------------------------
-# スクリーンショット
+# Screenshot
 # ----------------------------------------------------------------
 echo "- 📸 Screenshot"
 
@@ -128,7 +128,7 @@ echo "- 📸 Screenshot"
 defaults write com.apple.screencapture show-thumbnail -bool false
 
 # ----------------------------------------------------------------
-# 全般（NSGlobalDomain）
+# NSGlobalDomain(General)
 # ----------------------------------------------------------------
 echo "- 🐤 NSGlobalDomain(General)"
 
@@ -203,7 +203,7 @@ defaults write com.apple.dock mru-spaces -bool false
 defaults write com.apple.dock expose-group-apps -bool true
 
 # ----------------------------------------------------------------
-# セキュリティとプライバシー
+# Security & Privacy
 # ----------------------------------------------------------------
 echo "- 👮 Security & Privacy"
 
@@ -213,7 +213,7 @@ echo "- 👮 Security & Privacy"
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
 
 # ----------------------------------------------------------------
-# キーボード・ショートカット
+# Keyboard
 # ----------------------------------------------------------------
 echo "- ⌨️ Keyboard"
 
@@ -265,7 +265,7 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 81 '<dic
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 82 '<dict><key>enabled</key><false/></dict>'
 
 # ----------------------------------------------------------------
-# ネットワーク
+# Network
 # ----------------------------------------------------------------
 echo "- 📡 Network"
 # Wi-Fi の DNS を Cloudflare DNS（IPv6 / IPv4）に設定する
@@ -273,7 +273,7 @@ echo "- 📡 Network"
 networksetup -setdnsservers Wi-Fi 2606:4700:4700::1111 2606:4700:4700::1001 1.1.1.1 1.0.0.1 || true
 
 # ----------------------------------------------------------------
-# トラックパッド
+# Trackpad
 # ----------------------------------------------------------------
 echo "- 🖲 Trackpad"
 
@@ -292,7 +292,7 @@ defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
 defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerTapGesture -int 0
 
 # ----------------------------------------------------------------
-# マウス
+# Mouse
 # ----------------------------------------------------------------
 echo "- 🖱 Mouse"
 
@@ -300,7 +300,7 @@ echo "- 🖱 Mouse"
 defaults write NSGlobalDomain com.apple.mouse.scaling -float 3
 
 # ----------------------------------------------------------------
-# ディスプレイ
+# Display
 # ----------------------------------------------------------------
 echo "- 🖥 Display"
 
@@ -320,7 +320,7 @@ defaults write com.apple.dock wvous-br-corner -int 1
 defaults write com.apple.dock wvous-br-modifier -int 1048576
 
 # ----------------------------------------------------------------
-# Xcode Simulator
+# Simulator
 # ----------------------------------------------------------------
 echo '- 📱 Simulator'
 
@@ -328,7 +328,7 @@ echo '- 📱 Simulator'
 defaults write com.apple.iphonesimulator StartLastDeviceOnLaunch -int 0
 
 # ----------------------------------------------------------------
-# リモートログイン（SSH）
+# Remote Login
 # ----------------------------------------------------------------
 echo '- 📡 Remote Login'
 sudo launchctl load -w \
@@ -336,7 +336,7 @@ sudo launchctl load -w \
 sudo launchctl list com.openssh.sshd
 
 # ----------------------------------------------------------------
-# ログインウィンドウ
+# Loginwindow
 # ----------------------------------------------------------------
 echo '- 🪟 window'
 
@@ -346,7 +346,7 @@ echo '- 🪟 window'
 defaults write com.apple.loginwindow TALBlockSavingAndLaunch -bool true
 
 # ----------------------------------------------------------------
-# 設定反映のためのプロセス再起動
+# Killall
 # ----------------------------------------------------------------
 echo "- 👼 Killall..."
 
