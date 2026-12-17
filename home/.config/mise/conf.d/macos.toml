@@ -10,7 +10,8 @@ orientation = "right"
 # Dock を自動で隠す（⌥ + ⌘ + D で切り替え可能）
 autohide = true
 
-# 隠した Dock が表示されるまでの待ち時間を 60 秒にする（誤表示防止）
+# macOS には Dock を完全無効化する設定がないため、自動非表示の表示待ちを 60 秒にして
+# カーソルが端に触れても実質出てこないようにする（開きたいときだけ ⌥ + ⌘ + D）
 autohide_delay = 60.0
 
 # Dock に固定されているアプリアイコンをすべて消す
@@ -26,7 +27,7 @@ mru_spaces = false
 # Mission Control でウィンドウをアプリごとにグループ化する
 expose-group-apps = true
 
-# 右下のホットコーナー（クイックメモ）を無効にする
+# 既定では右下コーナーにクイックメモが割り当てられているため無効化する
 wvous-br-corner = 1
 wvous-br-modifier = 1048576
 
