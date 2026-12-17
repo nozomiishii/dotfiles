@@ -54,16 +54,34 @@ jq = "1.8.2"
 # Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
 yt-dlp = "2026.12.12"
 
-# LaunchAgent は /bin/bash -l で起動するため zsh 用の ~/.zprofile を読まない。
-# ~/.bash_profile を増やして二重管理にせず、/etc/profile (path_helper) が読むこのファイルで
-# [bootstrap.packages] (brew:*) が入る /opt/homebrew/bin を bash -l / sh -l の PATH に通す。
-# 注: path_helper は PATH 末尾に追加するため OS 標準より優先させる先頭追加は ~/.zprofile で行い、
-# $HOME も展開しないため [tools] の shims (~/.local/share/mise/shims) は使うスクリプト側で足す。
-[bootstrap.files."/etc/paths.d/homebrew"]
-owner = "root"
-group = "wheel"
-mode = "0644"
-content = "/opt/homebrew/bin\n"
+# https://mise.jdx.dev/bootstrap/launchd.html
+[bootstrap.macos.launchd.agents.keymap]
+# CapsLock (0x700000039) と Left Control (0x7000000E0) を入れ替え
+program = "/usr/bin/hidutil"
+args = [
+  "property",
+  "--set",
+  '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x7000000E0},{"HIDKeyboardModifierMappingSrc":0x7000000E0,"HIDKeyboardModifierMappingDst":0x700000039}]}',
+]
+run_at_load = true
+
+[bootstrap.macos.launchd.agents.downloads-to-desktop]
+# AirDrop の保存先は変更不可のため、~/Downloads に追加されたファイルを ~/Desktop へ移動する
+program = "~/.local/bin/downloads-to-desktop.sh"
+run_at_load = true
+keep_alive = true
+environment = { PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+stdout_path = "/tmp/downloads-to-desktop.log"
+stderr_path = "/tmp/downloads-to-desktop.log"
+
+[bootstrap.macos.launchd.agents.raycast-backup]
+# Raycast の手動 export を検知し、dotfiles の更新 PR と結果通知を作る
+program = "~/.local/bin/raycast-backup.sh"
+run_at_load = true
+keep_alive_on_failure = true
+environment = { PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+stdout_path = "/tmp/raycast-backup.log"
+stderr_path = "/tmp/raycast-backup.log"
 
 [bootstrap.packages]
 # ----------------------------------------------------------------

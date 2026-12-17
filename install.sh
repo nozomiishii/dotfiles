@@ -29,7 +29,7 @@ reset='\033[0m'
 # a subshell would not affect the current process, so it must remain here.
 #
 # timestamp_timeout + keepalive (sudo -n true) の延命方式は使わない。
-# CLT 導入・/etc/paths.d/homebrew 作成・.pkg 形式の cask 導入・
+# CLT 導入・.pkg 形式の cask 導入・
 # macos.sh などが数十分におよぶため、インストール中だけ NOPASSWD を付与し、
 # 終了時に EXIT trap で取り除く。
 request_admin_privileges() {
@@ -165,8 +165,8 @@ MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$SCRIPT_DIR" run packages
 if [ "${CI:-false}" = "false" ]; then
   mise -C "$SCRIPT_DIR" install "github:smudge/nightlight"
 fi
-# ツールの取得失敗で macOS 設定を巻き添えにしないよう、toolchains より先に macos.sh を走らせる
-bash "$SCRIPT_DIR/scripts/darwin/macos.sh"
+# ツールの取得失敗で macOS 設定を巻き添えにしないよう、toolchains より先に macos タスクを走らせる
+MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$SCRIPT_DIR" run macos
 mise -C "$SCRIPT_DIR" run toolchains
 bash "$SCRIPT_DIR/scripts/default_apps.sh"
 bash "$SCRIPT_DIR/scripts/darwin/open_config_apps.sh"
