@@ -37,7 +37,7 @@
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "lefthook": "2.3.3",
-    "oxfmt": "0.82.0",
+    "oxfmt": "0.83.0",
     "skills": "1.11.0",
     "typescript": "6.0.3"
   },
