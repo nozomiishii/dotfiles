@@ -13,12 +13,8 @@ echo "💻 Initializing MacOS setup..."
 # ----------------------------------------------------------------
 echo "- 🤖 nvram"
 
-# 自動起動の抑制設定（旧 Intel Mac 向けキー。本来の無効化値は %00 で、Apple Silicon macOS 15+ では BootPreference=%00 を使用）
-sudo nvram AutoBoot=%01
-
-# 起動音を消音する（現行 macOS 向け / 旧 Intel Mac 向け）
+# 起動音を消音する
 sudo nvram StartupMute=%01
-sudo nvram SystemAudioVolume=%80
 
 # ----------------------------------------------------------------
 # Battery
@@ -63,13 +59,6 @@ defaults write com.apple.dock magnification -bool true
 
 # Dock アイコン拡大時のサイズを 56px にする
 defaults write com.apple.dock largesize -int 56
-
-# Stage Manager の運用を試して合わなかったら消す
-# Launchpad のピンチジェスチャを無効にする
-# defaults write com.apple.dock showLaunchpadGestureEnabled -bool false
-
-# Stage Manager を無効にする
-# defaults write com.apple.WindowManager GloballyEnabled -bool false
 
 # 壁紙をクリックしてデスクトップを表示する機能をオフにする
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
@@ -137,15 +126,6 @@ defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 
 # ウィンドウのタイトルバーをダブルクリックしたときの動作を「何もしない」にする
 defaults write NSGlobalDomain AppleActionOnDoubleClick -string "None"
-
-# アクセントカラーをグリーンにする
-# defaults write NSGlobalDomain AppleAccentColor -int 3
-
-# ハイライトカラーをグリーンにする
-# defaults write NSGlobalDomain AppleHighlightColor -string "0.752941 0.964706 0.678431 Green"
-
-# メニューバーを自動で隠す
-# defaults write NSGlobalDomain _HIHideMenuBar -bool true
 
 # Finder で全ファイルの拡張子を常に表示する
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
@@ -228,8 +208,6 @@ defaults write com.apple.HIToolbox AppleFnUsageType -int 0
 
 # NSUserKeyEquivalents の修飾キー表記:
 #   @ = Command (⌘) / ^ = Control (⌃) / ~ = Option (⌥) / $ = Shift (⇧)
-# 全アプリ共通:「ペーストしてスタイルを合わせる」を ⌘ + V に割り当てる（代わりに ⌘ + ⇧ + V を使うため無効化）
-# defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Paste and Match Style" -string "@v"
 
 # Chrome:「閲覧履歴データを削除...」のショートカットを ⌃ + ⇧ + ⌘ + ⌥ + D に変更（誤操作防止）
 defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Clear Browsing Data..." -string "@~^\$d"
@@ -242,9 +220,6 @@ defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Save Page As...
 
 # Chrome:「このタブをブックマークに追加...」のショートカットを ⇧ + ⌘ + ⌥ + D に変更（誤操作防止）
 defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Bookmark This Tab..." -string "@~\$d"
-
-# Firefox Developer Edition:「プリント...」のショートカットを ⇧ + ⌘ + ⌥ + P に変更（誤操作防止）
-defaults write org.mozilla.firefoxdeveloperedition NSUserKeyEquivalents -dict-add "Print..." -string "@~\$p"
 
 # Spotlight 検索の表示（⌘ + Space）を無効にする（Raycast 等へ割り当てるため）
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><false/></dict>'
