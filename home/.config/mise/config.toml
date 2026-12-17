@@ -79,7 +79,7 @@ stderr_path = "/tmp/downloads-to-desktop.log"
 program = "~/.local/bin/raycast-backup.sh"
 run_at_load = true
 keep_alive_on_failure = true
-environment = { PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+environment = { PATH = "{{ env.HOME }}/.local/share/mise/shims:{{ env.HOME }}/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
 stdout_path = "/tmp/raycast-backup.log"
 stderr_path = "/tmp/raycast-backup.log"
 

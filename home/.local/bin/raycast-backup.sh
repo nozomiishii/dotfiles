@@ -3,10 +3,6 @@
 # 常駐 watcher のため errexit は付けず、1 回の失敗で止めない (PR 作成側は set -Ceu)。
 set -uo pipefail
 
-# launchd は ~/.zprofile を読まず、LaunchAgent の environment.PATH には /opt/homebrew/bin 等のみを置くため、
-# [tools] の gh (shims) と mise 本体 (.local/bin) をここで PATH に通す
-export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
-
 # export の受け口。処理後に消える一時置き場で、コミット済みの実体は置かない。
 export_dir="${RAYCAST_EXPORT_DIR:-$HOME/Desktop}"
 backup_rel="home/.config/raycast/backup"
