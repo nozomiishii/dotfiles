@@ -8,6 +8,8 @@ aliases:
   - RAYCAST_EXPORT_DIR
   - .rayconfig
   - Desktop
+  - TCC
+  - Operation not permitted
 ---
 
 # Raycast 設定の自動バックアップ
@@ -34,7 +36,8 @@ Raycast の手動 export ファイルを受け取る監視先を `~/Desktop` に
 
 ## 注意点
 
-- `launchd` から動くスクリプトが `~/Desktop` へアクセスするとき、初回は macOS のプライバシー許可（TCC）でブロックされることがある
+- `launchd` から動くスクリプトが `~/Desktop` へアクセスするとき、macOS のプライバシー許可（TCC）は `ProgramArguments[0]` を判定対象にする
+  - 無署名スクリプトを直接起動すると TCC の許可が紐付かず `Operation not permitted` になるため、[home/.config/mise/config.toml](../home/.config/mise/config.toml) では Apple 署名済みの `/bin/bash` を `program` に指定して引数でスクリプトを渡している
   - 環境を切り替えたら一度実際に export して動作を確かめる
 - `~/Desktop` 全体の変更イベントが届くが、`.rayconfig` 以外のファイルは無視する
 - 環境変数 `RAYCAST_EXPORT_DIR` で監視先を実体のあるフォルダへ変えられるため、固定名（`Raycast.rayconfig`）を除外するガードを残している

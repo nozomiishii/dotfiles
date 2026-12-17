@@ -67,7 +67,10 @@ run_at_load = true
 
 [bootstrap.macos.launchd.agents.downloads-to-desktop]
 # AirDrop の保存先は変更不可のため、~/Downloads に追加されたファイルを ~/Desktop へ移動する
-program = "~/.local/bin/downloads-to-desktop.sh"
+# 無署名スクリプトの直接起動だと macOS の TCC（Finder へのオートメーション許可）が安定して紐付かないため、
+# Apple 署名済みの /bin/zsh を起動元にして引数で渡す
+program = "/bin/zsh"
+args = ["{{ env.HOME }}/.local/bin/downloads-to-desktop.sh"]
 run_at_load = true
 keep_alive = true
 environment = { PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
@@ -76,7 +79,10 @@ stderr_path = "/tmp/downloads-to-desktop.log"
 
 [bootstrap.macos.launchd.agents.raycast-backup]
 # Raycast の手動 export を検知し、dotfiles の更新 PR と結果通知を作る
-program = "~/.local/bin/raycast-backup.sh"
+# 無署名スクリプトの直接起動だと macOS の TCC（~/Desktop 読み取り許可）が紐付かず
+# Operation not permitted になるため、Apple 署名済みの /bin/bash を起動元にして引数で渡す
+program = "/bin/bash"
+args = ["{{ env.HOME }}/.local/bin/raycast-backup.sh"]
 run_at_load = true
 keep_alive_on_failure = true
 environment = { PATH = "{{ env.HOME }}/.local/share/mise/shims:{{ env.HOME }}/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
