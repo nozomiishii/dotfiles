@@ -330,35 +330,12 @@ echo '- 📱 Simulator'
 defaults write com.apple.iphonesimulator StartLastDeviceOnLaunch -int 0
 
 # ----------------------------------------------------------------
-# TouchID - Sudo
-# ----------------------------------------------------------------
-echo '- 👆 TouchID'
-if [ "${CI:-false}" = "false" ]; then
-  sed -e 's/^#auth/auth/' /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_local
-fi
-
-# ----------------------------------------------------------------
 # Remote Login
 # ----------------------------------------------------------------
 echo '- 📡 Remote Login'
 sudo launchctl load -w \
   /System/Library/LaunchDaemons/ssh.plist
 sudo launchctl list com.openssh.sshd
-
-# ----------------------------------------------------------------
-# Cursor
-# ----------------------------------------------------------------
-# Ensure the directory exists
-mkdir -p "$HOME/Library/Application Support/Cursor/User/"
-
-ln -sf "$HOME/Library/Application Support/Code/User/keybindings.json" "$HOME/Library/Application Support/Cursor/User/"
-ln -sf "$HOME/Library/Application Support/Code/User/settings.json" "$HOME/Library/Application Support/Cursor/User/"
-
-snippets_dir="$HOME/Library/Application Support/Cursor/User/snippets"
-if [ -d "$snippets_dir" ]; then
-  rm -rf "$snippets_dir"
-fi
-ln -sf "$HOME/Library/Application Support/Code/User/snippets" "$snippets_dir"
 
 # ----------------------------------------------------------------
 # Loginwindow

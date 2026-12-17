@@ -8,10 +8,6 @@ if command -v starship >/dev/null; then
 fi
 
 # Initialize zsh's auto-completion system
-# Enable zsh completions distributed through the Nix profile.
-if [[ -d "$HOME/.nix-profile/share/zsh/site-functions" ]]; then
-  fpath=("$HOME/.nix-profile/share/zsh/site-functions" $fpath)
-fi
 if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
   fpath=("/opt/homebrew/share/zsh/site-functions" $fpath)
 fi
@@ -21,7 +17,7 @@ compinit
 
 # carapace - multi-shell completion engine
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
-export CARAPACE_EXCLUDES='make,devenv'
+export CARAPACE_EXCLUDES='make'
 zstyle ':completion:*:*:make:*' tag-order targets
 if command -v carapace >/dev/null; then
   # shellcheck source=/dev/null

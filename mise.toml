@@ -18,6 +18,10 @@ lockfile = true
 # Codex は個別の SKILL.md ではなく、skill ディレクトリの symlink のみをサポートする。
 # https://developers.openai.com/codex/skills#where-codex-loads-local-skills
 "~/.agents/skills" = { source = "home/.agents/skills", mode = "symlink" }
+# Cursor / Grok Build へ VS Code の設定・スニペットを共有する
+"~/Library/Application Support/Cursor/User" = { source = "home/Library/Application Support/Code/User", mode = "symlink-each", exclude = [
+  ".DS_Store",
+] }
 
 [tasks.packages]
 description = "Install/upgrade mise-managed system packages"
@@ -25,7 +29,11 @@ run = ["mise bootstrap packages apply --yes", "mise bootstrap packages upgrade -
 
 [tasks.macos]
 description = "Configure macOS settings"
-run = ["mise bootstrap macos launchd-agents apply --yes", "bash ./scripts/darwin/macos.sh"]
+run = [
+  "mise bootstrap files apply --yes",
+  "mise bootstrap macos launchd-agents apply --yes",
+  "bash ./scripts/darwin/macos.sh",
+]
 
 [tasks.toolchains]
 description = "Set up language toolchains"

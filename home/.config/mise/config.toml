@@ -54,6 +54,22 @@ jq = "1.8.2"
 # Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
 yt-dlp = "2026.12.12"
 
+# https://mise.jdx.dev/bootstrap/command-line-tools.html
+[bootstrap.macos]
+command_line_tools = true
+
+# Touch ID で sudo を認証する（macOS アップデートでも維持される sudo_local を管理）
+# https://mise.jdx.dev/bootstrap/files.html
+[bootstrap.files."/etc/pam.d/sudo_local"]
+owner = "root"
+group = "wheel"
+mode = "0444"
+content = """
+# sudo_local: local config file which survives system update and is included for sudo
+# uncomment following line to enable Touch ID for sudo
+auth       sufficient     pam_tid.so
+"""
+
 # https://mise.jdx.dev/bootstrap/launchd.html
 [bootstrap.macos.launchd.agents.keymap]
 # CapsLock (0x700000039) と Left Control (0x7000000E0) を入れ替え

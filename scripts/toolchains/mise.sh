@@ -8,8 +8,11 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 echo '👨‍🍳 mise'
 
 # https://mise.jdx.dev/installing-mise.html
-echo '- 👨‍🍳 Install mise'
-curl -fsSL https://mise.run | sh
+# install.sh 経由では事前に導入済みのため、単体復旧時など未導入のときだけ入れる
+if [ ! -x "$HOME/.local/bin/mise" ]; then
+  echo '- 👨‍🍳 Install mise'
+  curl -fsSL https://mise.run | sh
+fi
 
 # インストーラの導入先 ~/.local/bin は非対話 shell の PATH に無い
 export PATH="$HOME/.local/bin:$PATH"

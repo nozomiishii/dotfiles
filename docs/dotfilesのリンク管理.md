@@ -22,6 +22,7 @@ aliases:
 - `mise`（2026.8 以降）ならツール管理と同じ仕組みに寄せられ、`home/` から消したファイルのリンクも次回の適用時に自動で片付く
 - `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force` で上書きする
 - 例外として `~/.agents/skills` のみ、Codex が個別ファイルリンクを読めない制約に合わせてディレクトリ単位（`mode = "symlink"`）でリンクする
+- VS Code の設定を Cursor / Grok Build へ共有するため、`home/Library/Application Support/Code/User` は `~/Library/Application Support/Cursor/User` へも `symlink-each` で展開する
 
 ## `[tasks.link]` 1 箇所にまとめる理由
 
