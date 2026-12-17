@@ -3,10 +3,6 @@
 # 常駐 watcher のため errexit は付けず、1 回の失敗で止めない (PR 作成側は set -Ceu)。
 set -uo pipefail
 
-# launchd (bash -l) は ~/.zprofile を読まず、/etc/paths.d/homebrew も /opt/homebrew/bin のみで
-# $HOME を展開できないため、[tools] の gh (shims) と mise 本体 (.local/bin) をここで PATH に通す
-export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
-
 # export の受け口。処理後に消える一時置き場で、コミット済みの実体は置かない。
 export_dir="${RAYCAST_EXPORT_DIR:-$HOME/Desktop}"
 backup_rel="home/.config/raycast/backup"
@@ -26,7 +22,7 @@ notify() {
   local status="$1" message="$2" url="${3:-}" sound="Basso"
   [ "$status" = success ] && sound="Glass"
 
-  local args=(-group local.raycast-backup -title "Raycast Backup" -message "$message" -sound "$sound")
+  local args=(-group dev.mise.raycast-backup -title "Raycast Backup" -message "$message" -sound "$sound")
   [ -n "$url" ] && args+=(-open "$url")
   terminal-notifier "${args[@]}"
 }

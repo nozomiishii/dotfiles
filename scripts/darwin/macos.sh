@@ -268,36 +268,6 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 81 '<dic
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 82 '<dict><key>enabled</key><false/></dict>'
 
 # ----------------------------------------------------------------
-# Key Remapping
-# ----------------------------------------------------------------
-echo "- 🔄 Key Remapping"
-
-local_keymap_plist="$HOME/Library/LaunchAgents/local.keymap.plist"
-launchctl bootout "gui/$UID" "$local_keymap_plist" 2>/dev/null || true
-launchctl bootstrap "gui/$UID" "$local_keymap_plist"
-
-# ----------------------------------------------------------------
-# Downloads -> Desktop
-# ----------------------------------------------------------------
-# AirDrop の保存先は変更不可のため、~/Downloads にファイルが追加されたら
-# ~/Desktop へ移動する LaunchAgent (fswatch + osascript) を登録する
-echo "- 📥 Downloads -> Desktop"
-
-local_d2d_plist="$HOME/Library/LaunchAgents/local.downloads-to-desktop.plist"
-launchctl bootout "gui/$UID" "$local_d2d_plist" 2>/dev/null || true
-launchctl bootstrap "gui/$UID" "$local_d2d_plist"
-
-# ----------------------------------------------------------------
-# Raycast backup
-# ----------------------------------------------------------------
-# 手動 export を fswatch で検知し、dotfiles 更新 PR と結果通知を作る
-echo "- 💾 Raycast backup"
-
-local_raycast_backup_plist="$HOME/Library/LaunchAgents/local.raycast-backup.plist"
-launchctl bootout "gui/$UID" "$local_raycast_backup_plist" 2>/dev/null || true
-launchctl bootstrap "gui/$UID" "$local_raycast_backup_plist"
-
-# ----------------------------------------------------------------
 # Network
 # ----------------------------------------------------------------
 echo "- 📡 Network"

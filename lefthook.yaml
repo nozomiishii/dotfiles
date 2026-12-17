@@ -30,6 +30,9 @@ post-merge:
             glob: "home/.config/mise/**"
             interactive: true
             run: MISE_TASK_RUN_AUTO_INSTALL=0 mise run packages
+          - name: launchd-agents
+            glob: "home/.config/mise/**"
+            run: '[ "$(uname -s)" != "Darwin" ] || mise bootstrap macos launchd-agents apply --yes'
     - name: skills
       glob: "home/skills-lock.json"
       run: pnpm skills

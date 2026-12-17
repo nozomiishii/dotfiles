@@ -21,15 +21,11 @@ lockfile = true
 
 [tasks.packages]
 description = "Install/upgrade mise-managed system packages"
-run = [
-  "mise bootstrap files apply --yes",
-  "mise bootstrap packages apply --yes",
-  "mise bootstrap packages upgrade --yes",
-]
+run = ["mise bootstrap packages apply --yes", "mise bootstrap packages upgrade --yes"]
 
 [tasks.macos]
 description = "Configure macOS settings"
-run = "bash ./scripts/darwin/macos.sh"
+run = ["mise bootstrap macos launchd-agents apply --yes", "bash ./scripts/darwin/macos.sh"]
 
 [tasks.toolchains]
 description = "Set up language toolchains"
