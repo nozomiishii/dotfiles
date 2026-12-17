@@ -4,37 +4,35 @@
 set -Ceuo pipefail
 
 # ----------------------------------------------------------------
-# macOS setup
+# macOS セットアップ
 # ----------------------------------------------------------------
 echo "💻 Initializing MacOS setup..."
 
 # ----------------------------------------------------------------
-# nvram
+# NVRAM（起動・起動音）
 # ----------------------------------------------------------------
 echo "- 🤖 nvram"
 
-# Disable auto-booting
+# 自動起動の抑制設定（旧 Intel Mac 向けキー。本来の無効化値は %00 で、Apple Silicon macOS 15+ では BootPreference=%00 を使用）
 sudo nvram AutoBoot=%01
 
-# stop startup chime
+# 起動音を消音する（現行 macOS 向け / 旧 Intel Mac 向け）
 sudo nvram StartupMute=%01
 sudo nvram SystemAudioVolume=%80
 
 # ----------------------------------------------------------------
-# Battery
+# バッテリー・省エネルギー（pmset）
 # ----------------------------------------------------------------
 echo "- 🔋 Battery"
-# pmset – manipulate power management settings
-# The settings are saved in /Library/Preferences/com.apple.PowerManagement.plist
+# pmset の設定は /Library/Preferences/SystemConfiguration/com.apple.PowerManagement.plist に保存される
 
-# Do not dim brightness on battery source (-b: battery)
+# バッテリー駆動時に画面を自動で少し暗くしない（-b: バッテリー駆動時）
 sudo pmset -b lessbright 0
 
-# Prevent your mac from sleeping automatically when the display is off
+# 電源アダプタ接続時はディスプレイがオフになっても自動スリープさせない（-c: AC 電源接続時）
 sudo pmset -c sleep 0
 
-# Keep TCP connections alive during display sleep
-# Required for SSH/Claude Code access while screen is locked
+# ディスプレイスリープ中も TCP 接続を維持する（画面ロック中の SSH / Claude Code 接続に必要）
 sudo pmset -c tcpkeepalive 1
 
 # ----------------------------------------------------------------
@@ -42,130 +40,130 @@ sudo pmset -c tcpkeepalive 1
 # ----------------------------------------------------------------
 echo "- 🚢 Dock" # killall Dock
 
-# Set the Dock position
+# Dock を画面の右側に配置する
 defaults write com.apple.dock orientation -string "right"
 
-# Autohides the Dock. You can toggle the Dock using ⌥ + ⌘ +d.
+# Dock を自動で隠す（⌥ + ⌘ + D で切り替え可能）
 defaults write com.apple.dock autohide -bool true
 
-# Change the Dock opening delay.
+# 隠した Dock が表示されるまでの待ち時間を 60 秒にする（誤表示防止）
 defaults write com.apple.Dock autohide-delay -float 60
 
-# Wipe all app icons
+# Dock に固定されているアプリアイコンをすべて消す
 defaults write com.apple.dock persistent-apps -array
 
-# Hide recent apps
+# 最近使ったアプリを Dock に表示しない
 defaults write com.apple.dock show-recents -bool false
 
-# Set the icon size of Dock items in pixels.
+# Dock アイコンの基本サイズを 48px にする
 defaults write com.apple.dock tilesize -int 48
 
-# Magnificate icons
+# ポインタを乗せたときに Dock アイコンを拡大する
 defaults write com.apple.dock magnification -bool true
 
-# Icon size of magnified Dock items
+# Dock アイコン拡大時のサイズを 56px にする
 defaults write com.apple.dock largesize -int 56
 
-# Stage Managerの運用やってみて合わなかったら消す
-# disable Launchpad
+# Stage Manager の運用を試して合わなかったら消す
+# Launchpad のピンチジェスチャを無効にする
 # defaults write com.apple.dock showLaunchpadGestureEnabled -bool false
 
-# disable Stage Manager
+# Stage Manager を無効にする
 # defaults write com.apple.WindowManager GloballyEnabled -bool false
 
-# disable Click wallpaper to reveal desktop
+# 壁紙をクリックしてデスクトップを表示する機能をオフにする
 defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
 
 # ----------------------------------------------------------------
-# Menu bar
+# メニューバー
 # ----------------------------------------------------------------
 echo "- 🕹 Menu bar" # killall SystemUIServer
 
-# Menu bar clock: 曜日 + AM/PM を表示、日付はスペースに余裕がある時だけ
+# メニューバーの時計: 曜日と AM/PM を表示し、日付はスペースに余裕があるときだけ表示する
 # (旧 DateFormat キーは現行 macOS では読まれない)
 defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
 defaults write com.apple.menuextra.clock ShowAMPM -bool true
 defaults write com.apple.menuextra.clock ShowDate -int 0
 
-# Time format 12 hour time: AM/PM
+# 時刻表示を 12 時間表記（AM/PM）にする
 defaults write NSGlobalDomain AppleICUForce12HourTime -bool true
 
-# Show Time Machine in the menu bar
+# Time Machine をメニューバーに表示する
 # (System Settings > Control Center の Show in Menu Bar トグルが書くキー。
 #  旧 menuExtras 配列は現行 macOS では読まれない)
 defaults write com.apple.systemuiserver "NSStatusItem VisibleCC com.apple.menuextra.TimeMachine" -bool true
 
-# Not Share Do Not Disturb status across devicess
+# 集中モード（おやすみモード）の状態をデバイス間で共有しない
 defaults write com.apple.donotdisturbd disableCloudSync -bool true
 
 # ----------------------------------------------------------------
-# Control Center
+# コントロールセンター（メニューバーの表示項目）
 # ----------------------------------------------------------------
 echo "- 🪁 Control Center"
 
-# Hide Spotlight
+# Spotlight アイコンをメニューバーに表示しない
 defaults write com.apple.controlcenter "NSStatusItem Visible Item-0" -bool false
 
-# Hide Do Not Disturb
+# 集中モードをメニューバーに表示しない
 defaults write com.apple.controlcenter "NSStatusItem Visible DoNotDisturb" -bool false
 
-# Hide Screen Mirroring
+# 画面ミラーリングをメニューバーに表示しない
 defaults write com.apple.controlcenter "NSStatusItem Visible ScreenMirroring" -bool false
 
-# Hide Display
+# ディスプレイをメニューバーに表示しない
 defaults write com.apple.controlcenter "NSStatusItem Visible Display" -bool false
 
-# Hide Sound
+# サウンドをメニューバーに表示しない
 defaults write com.apple.controlcenter "NSStatusItem Visible Sound" -bool false
 
-# Hide Now Playing
+# 再生中をメニューバーに表示しない
 defaults write com.apple.controlcenter "NSStatusItem Visible NowPlaying" -bool false
 
 # ----------------------------------------------------------------
-# Screenshot
+# スクリーンショット
 # ----------------------------------------------------------------
 echo "- 📸 Screenshot"
 
-# Choose whether to display a thumbnail after taking a screenshot
+# スクリーンショット撮影後の右下サムネイル表示をオフにする
 defaults write com.apple.screencapture show-thumbnail -bool false
 
 # ----------------------------------------------------------------
-# NSGlobalDomain(General)
+# 全般（NSGlobalDomain）
 # ----------------------------------------------------------------
 echo "- 🐤 NSGlobalDomain(General)"
 
-# Dark Mode
+# 外観をダークモードにする
 defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
 
-# Set double-click a window's title bar to None
+# ウィンドウのタイトルバーをダブルクリックしたときの動作を「何もしない」にする
 defaults write NSGlobalDomain AppleActionOnDoubleClick -string "None"
 
-# Set the accent color to green
+# アクセントカラーをグリーンにする
 # defaults write NSGlobalDomain AppleAccentColor -int 3
 
-# Set the highlight color to green
+# ハイライトカラーをグリーンにする
 # defaults write NSGlobalDomain AppleHighlightColor -string "0.752941 0.964706 0.678431 Green"
 
-# Autohides the Menu bar
+# メニューバーを自動で隠す
 # defaults write NSGlobalDomain _HIHideMenuBar -bool true
-# Show all file extensions in the Finder
+
+# Finder で全ファイルの拡張子を常に表示する
 defaults write NSGlobalDomain AppleShowAllExtensions -bool true
 
-# Turn off alert volume
+# 警告音の音量を 0（消音）にする
 defaults write NSGlobalDomain com.apple.sound.beep.volume -int 0
 
-# Use keyboard navigation to move focus between controls
-# Press the Tab key to move focus forward and Shift Tab to move focus backward
+# キーボードナビゲーションを有効にする（Tab / Shift+Tab でボタンなどのコントロール間を移動）
 defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
 
-# Turn off auto correct spelling
+# スペル自動修正とテキスト予測変換をオフにする
 defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 defaults write NSGlobalDomain NSAutomaticTextCompletionEnabled -bool false
 
-# Turn off auto capitalize
+# 文頭の自動大文字化をオフにする
 defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
 
-# Turn off auto period substitution
+# スペース 2 回押しでのピリオド自動入力をオフにする
 defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 
 # ----------------------------------------------------------------
@@ -173,24 +171,24 @@ defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
 # ----------------------------------------------------------------
 echo "- 🗂 Finder" # killall Finder
 
-# Set the default finder view style to icon view
+# Finder の既定の表示形式をアイコン表示（icnv）にする
 defaults write com.apple.Finder FXPreferredViewStyle -string "icnv"
 
-# Display the status bar
+# Finder の下部ステータスバーを表示する
 defaults write com.apple.finder ShowStatusBar -bool true
 
-# Display the path bar
+# Finder の下部パスバーを表示する
 defaults write com.apple.finder ShowPathbar -bool true
 
-# Set a default folder when opening Finder: Google Drive
-# Target category ex) PfDo: Documents, PfID: iCloud Drive, PfLo: Others
+# 新規 Finder ウィンドウで開くフォルダをホームディレクトリにする
+# 種別例: PfDo = 書類, PfID = iCloud Drive, PfLo = 任意パス
 defaults write com.apple.finder NewWindowTarget -string "PfLo"
 defaults write com.apple.finder NewWindowTargetPath -string "file:///Users/$USER"
 
-# When performing a search, search the current folder by default
+# Finder 検索時の既定の検索範囲を「現在のフォルダ」にする
 defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 
-# Automatically empty bin after 30 days
+# ゴミ箱に入れて 30 日経った項目を自動削除する
 defaults write com.apple.finder "FXRemoveOldTrashItems" -bool "true"
 
 # ----------------------------------------------------------------
@@ -198,139 +196,139 @@ defaults write com.apple.finder "FXRemoveOldTrashItems" -bool "true"
 # ----------------------------------------------------------------
 echo "- 🪧 Mission Control" # killall Dock
 
-# Choose whether to rearrange Spaces automatically.
+# 最新の使用状況に基づいて操作スペースを自動で並べ替えない
 defaults write com.apple.dock mru-spaces -bool false
 
-# Group apps in Mission Control
+# Mission Control でウィンドウをアプリごとにグループ化する
 defaults write com.apple.dock expose-group-apps -bool true
 
 # ----------------------------------------------------------------
-# Security & Privacy
+# セキュリティとプライバシー
 # ----------------------------------------------------------------
 echo "- 👮 Security & Privacy"
 
-# Turn on Firewall
+# ファイアウォールを有効にする
 # (alf plist への直接書き込みは現行 macOS では反映されず、実際には無効のままだった。
 #  socketfilterfw が現行のインターフェース)
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
 
 # ----------------------------------------------------------------
-# Keyboard
+# キーボード・ショートカット
 # ----------------------------------------------------------------
 echo "- ⌨️ Keyboard"
 
-# Set key repeat rate
+# キーのリピート速度をシステム設定上の最速（2）にする
 defaults write NSGlobalDomain KeyRepeat -int 2
 
-# Set delay until repeat
+# キーを押し続けてからリピートが始まるまでの待ち時間を短く（15）する
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 
-# Fn key usage
+# Fn キー単体押しを「何もしない（0）」にする
 defaults write com.apple.HIToolbox AppleFnUsageType -int 0
 
-#  @ = command
-#  ^ = control
-#  ~ = option
-#  $ = shift
-# General Keyboard Shortcut => Paste and Match Style : ⌘ + V => Use Command + Shift + V instead
+# NSUserKeyEquivalents の修飾キー表記:
+#   @ = Command (⌘) / ^ = Control (⌃) / ~ = Option (⌥) / $ = Shift (⇧)
+# 全アプリ共通:「ペーストしてスタイルを合わせる」を ⌘ + V に割り当てる（代わりに ⌘ + ⇧ + V を使うため無効化）
 # defaults write NSGlobalDomain NSUserKeyEquivalents -dict-add "Paste and Match Style" -string "@v"
-# Chrome Keyboard Shortcut => Browsing Data... : ⌃ + ⇧ + ⌘+ ⌥ + D
+
+# Chrome:「閲覧履歴データを削除...」のショートカットを ⌃ + ⇧ + ⌘ + ⌥ + D に変更（誤操作防止）
 defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Clear Browsing Data..." -string "@~^\$d"
 
-# Chrome Keyboard Shortcut => Print... : ⇧ + ⌘ + ⌥ + P
+# Chrome:「プリント...」のショートカットを ⇧ + ⌘ + ⌥ + P に変更（誤操作防止）
 defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Print..." -string "@~\$p"
 
-# Chrome Keyboard Shortcut => Save Page As... : ⇧ + ⌘ + ⌥ + S
+# Chrome:「ページを別名で保存...」のショートカットを ⇧ + ⌘ + ⌥ + S に変更（誤操作防止）
 defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Save Page As..." -string "@~\$s"
 
-# Chrome Keyboard Shortcut => Bookmark This Tab... : ⇧ + ⌘ + ⌥ + D
+# Chrome:「このタブをブックマークに追加...」のショートカットを ⇧ + ⌘ + ⌥ + D に変更（誤操作防止）
 defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Bookmark This Tab..." -string "@~\$d"
 
-# Firefox Developer Edition Keyboard Shortcut => Save Page As... : ⇧ + ⌘ + ⌥ + P
+# Firefox Developer Edition:「プリント...」のショートカットを ⇧ + ⌘ + ⌥ + P に変更（誤操作防止）
 defaults write org.mozilla.firefoxdeveloperedition NSUserKeyEquivalents -dict-add "Print..." -string "@~\$p"
 
-# Disable ⌘ + Space for "Show Spotlight search"
+# Spotlight 検索の表示（⌘ + Space）を無効にする（Raycast 等へ割り当てるため）
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><false/></dict>'
 
-# Disable ⌥ + ⌘ + Space for "Show Finder search window"
+# Finder の検索ウィンドウを表示（⌥ + ⌘ + Space）を無効にする
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 65 '<dict><key>enabled</key><false/></dict>'
 
-# Disable ⌃ + ↑ for "Mission Control"
+# Mission Control（⌃ + ↑）を無効にする
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 32 '<dict><key>enabled</key><false/></dict>'
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 34 '<dict><key>enabled</key><false/></dict>'
 
-# Disable ⌃ + ← for "Mission Control: Move left a space"
+# 左の操作スペースへ移動（⌃ + ←）を無効にする
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 79 '<dict><key>enabled</key><false/></dict>'
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 80 '<dict><key>enabled</key><false/></dict>'
 
-# Disable ⌃ + → for "Mission Control: Move right a space"
+# 右の操作スペースへ移動（⌃ + →）を無効にする
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 81 '<dict><key>enabled</key><false/></dict>'
 defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 82 '<dict><key>enabled</key><false/></dict>'
 
 # ----------------------------------------------------------------
-# Network
+# ネットワーク
 # ----------------------------------------------------------------
 echo "- 📡 Network"
-# 設定確認したい時は次のコマンド`networksetup -getdnsservers "Wi-Fi"`
+# Wi-Fi の DNS を Cloudflare DNS（IPv6 / IPv4）に設定する
+# 確認コマンド: networksetup -getdnsservers "Wi-Fi"
 networksetup -setdnsservers Wi-Fi 2606:4700:4700::1111 2606:4700:4700::1001 1.1.1.1 1.0.0.1 || true
 
 # ----------------------------------------------------------------
-# Trackpad
+# トラックパッド
 # ----------------------------------------------------------------
 echo "- 🖲 Trackpad"
 
-# Haptic feedback => 0: Light 1: Medium 2: Firm
+# クリックの強さ（0: 弱い / 1: 中 / 2: 強い）を「弱い」にする
 defaults write com.apple.AppleMultitouchTrackpad FirstClickThreshold -int 0
 defaults write com.apple.AppleMultitouchTrackpad SecondClickThreshold -int 0
 
-# Tracking Speed => 0: Slow 3: Fast
+# トラックパッドの軌跡の速さ（0: 遅い 〜 3: 速い）を最速にする
 defaults write NSGlobalDomain com.apple.trackpad.scaling -float 3
 
-# Disable swipe between pages
+# スワイプでページ間を移動する機能をオフにする
 defaults write NSGlobalDomain AppleEnableSwipeNavigateWithScrolls -bool false
 
-# Disable Look up & detectors
+# 強めのクリック（調べる＆データ検出）と 3 本指タップをオフにする
 defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
 defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerTapGesture -int 0
 
 # ----------------------------------------------------------------
-# Mouse
+# マウス
 # ----------------------------------------------------------------
 echo "- 🖱 Mouse"
 
-# Tracking Speed => 0: Slow 3: Fast
+# マウスの軌跡の速さ（0: 遅い 〜 3: 速い）を最速にする
 defaults write NSGlobalDomain com.apple.mouse.scaling -float 3
 
 # ----------------------------------------------------------------
-# Display
+# ディスプレイ
 # ----------------------------------------------------------------
 echo "- 🖥 Display"
 
-# Nightshift https://github.com/smudge/nightlight
+# Night Shift を常時オン（7:00〜翌 6:59）にする（https://github.com/smudge/nightlight）
 if [ "${CI:-false}" = "false" ] && command -v nightlight >/dev/null 2>&1; then
   nightlight on
   nightlight schedule 7:00 6:59
 fi
 
-# Sidecar Settings
+# Sidecar の設定（Apple Pencil ダブルタップ有効、Touch Bar・サイドバー非表示）
 defaults write com.apple.sidecar.display doubleTapEnabled -bool true
 defaults write com.apple.sidecar.display showTouchbar -bool false
 defaults write com.apple.sidecar.display sidebarShown -bool false
 
-# Delete Hot Corners
+# 右下のホットコーナー（クイックメモ）を無効にする
 defaults write com.apple.dock wvous-br-corner -int 1
 defaults write com.apple.dock wvous-br-modifier -int 1048576
 
 # ----------------------------------------------------------------
-# Simulator
+# Xcode Simulator
 # ----------------------------------------------------------------
 echo '- 📱 Simulator'
 
-# Simulator lifetime 'When Simulator starts boot the most recently used simulator': off
+# Simulator 起動時に前回使ったシミュレータを自動起動しない
 defaults write com.apple.iphonesimulator StartLastDeviceOnLaunch -int 0
 
 # ----------------------------------------------------------------
-# Remote Login
+# リモートログイン（SSH）
 # ----------------------------------------------------------------
 echo '- 📡 Remote Login'
 sudo launchctl load -w \
@@ -338,24 +336,24 @@ sudo launchctl load -w \
 sudo launchctl list com.openssh.sshd
 
 # ----------------------------------------------------------------
-# Loginwindow
+# ログインウィンドウ
 # ----------------------------------------------------------------
 echo '- 🪟 window'
 
-# Disable relaunch apps on login
+# 再ログイン時に前回のウィンドウを自動で開き直さない
 # (「ウィンドウを再度開く」をオフにしても、バッテリー切れなどで正常に終了しなかった後は前回のアプリが全部起動する。
 #  旧 LoginwindowLaunchesRelaunchApps キーは現行 macOS では読まれない)
 defaults write com.apple.loginwindow TALBlockSavingAndLaunch -bool true
 
 # ----------------------------------------------------------------
-# Killall
+# 設定反映のためのプロセス再起動
 # ----------------------------------------------------------------
 echo "- 👼 Killall..."
 
 killall Dock
 killall Finder
 killall SystemUIServer
-# cfprefsd helps an app or the system to read or write to preference files.
+# cfprefsd は設定ファイルの読み書きをキャッシュするデーモン。
 # killall は対象プロセスが居ないと exit 1 になり set -e で終盤に死ぬため握りつぶす
 sudo killall cfprefsd || true
 sudo killall corebrightnessd || true
