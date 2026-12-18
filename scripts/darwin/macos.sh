@@ -32,38 +32,6 @@ sudo pmset -c sleep 0
 sudo pmset -c tcpkeepalive 1
 
 # ----------------------------------------------------------------
-# Dock
-# ----------------------------------------------------------------
-echo "- 🚢 Dock" # killall Dock
-
-# Dock を画面の右側に配置する
-defaults write com.apple.dock orientation -string "right"
-
-# Dock を自動で隠す（⌥ + ⌘ + D で切り替え可能）
-defaults write com.apple.dock autohide -bool true
-
-# 隠した Dock が表示されるまでの待ち時間を 60 秒にする（誤表示防止）
-defaults write com.apple.Dock autohide-delay -float 60
-
-# Dock に固定されているアプリアイコンをすべて消す
-defaults write com.apple.dock persistent-apps -array
-
-# 最近使ったアプリを Dock に表示しない
-defaults write com.apple.dock show-recents -bool false
-
-# Dock アイコンの基本サイズを 48px にする
-defaults write com.apple.dock tilesize -int 48
-
-# ポインタを乗せたときに Dock アイコンを拡大する
-defaults write com.apple.dock magnification -bool true
-
-# Dock アイコン拡大時のサイズを 56px にする
-defaults write com.apple.dock largesize -int 56
-
-# 壁紙をクリックしてデスクトップを表示する機能をオフにする
-defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool false
-
-# ----------------------------------------------------------------
 # Menu bar
 # ----------------------------------------------------------------
 echo "- 🕹 Menu bar" # killall SystemUIServer
@@ -172,17 +140,6 @@ defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 defaults write com.apple.finder "FXRemoveOldTrashItems" -bool "true"
 
 # ----------------------------------------------------------------
-# Mission Control
-# ----------------------------------------------------------------
-echo "- 🪧 Mission Control" # killall Dock
-
-# 最新の使用状況に基づいて操作スペースを自動で並べ替えない
-defaults write com.apple.dock mru-spaces -bool false
-
-# Mission Control でウィンドウをアプリごとにグループ化する
-defaults write com.apple.dock expose-group-apps -bool true
-
-# ----------------------------------------------------------------
 # Security & Privacy
 # ----------------------------------------------------------------
 echo "- 👮 Security & Privacy"
@@ -289,10 +246,6 @@ fi
 defaults write com.apple.sidecar.display doubleTapEnabled -bool true
 defaults write com.apple.sidecar.display showTouchbar -bool false
 defaults write com.apple.sidecar.display sidebarShown -bool false
-
-# 右下のホットコーナー（クイックメモ）を無効にする
-defaults write com.apple.dock wvous-br-corner -int 1
-defaults write com.apple.dock wvous-br-modifier -int 1048576
 
 # ----------------------------------------------------------------
 # Simulator

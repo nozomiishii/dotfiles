@@ -32,6 +32,7 @@ description = "Configure macOS settings"
 run = [
   "mise bootstrap files apply --yes",
   "mise bootstrap macos launchd-agents apply --yes",
+  "mise bootstrap macos defaults apply --yes",
   "bash ./scripts/darwin/macos.sh",
 ]
 

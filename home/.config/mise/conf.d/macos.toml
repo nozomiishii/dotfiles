@@ -1,0 +1,36 @@
+# https://mise.jdx.dev/bootstrap/macos-defaults.html
+
+# ----------------------------------------------------------------
+# Dock & Mission Control
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.dock]
+# Dock を画面の右側に配置する
+orientation = "right"
+
+# Dock を自動で隠す（⌥ + ⌘ + D で切り替え可能）
+autohide = true
+
+# macOS には Dock を完全無効化する設定がないため、自動非表示の表示待ちを 60 秒にして
+# カーソルが端に触れても実質出てこないようにする（開きたいときだけ ⌥ + ⌘ + D）
+autohide_delay = 60.0
+
+# Dock に固定されているアプリアイコンをすべて消す
+apps = []
+
+# 最近使ったアプリを Dock に表示しない
+show_recents = false
+
+# 最新の使用状況に基づいて操作スペースを自動で並べ替えない
+mru_spaces = false
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+# Mission Control でウィンドウをアプリごとにグループ化する
+expose-group-apps = true
+
+# 右下コーナーのクイックメモ起動を無効にする
+wvous-br-corner = 1
+wvous-br-modifier = 1048576
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+# 壁紙クリックで全ウィンドウが退いてデスクトップが表示される動作を無効にする
+EnableStandardClickToShowDesktop = false

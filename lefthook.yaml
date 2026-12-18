@@ -27,12 +27,15 @@ post-merge:
             files: git diff-tree -r --name-only --no-commit-id --diff-filter=AD ORIG_HEAD HEAD
             run: mise run link
           - name: packages
-            glob: "home/.config/mise/**"
+            glob: "home/.config/mise/config.toml"
             interactive: true
             run: MISE_TASK_RUN_AUTO_INSTALL=0 mise run packages
           - name: launchd-agents
-            glob: "home/.config/mise/**"
+            glob: "home/.config/mise/config.toml"
             run: '[ "$(uname -s)" != "Darwin" ] || mise bootstrap macos launchd-agents apply --yes'
+          - name: macos-defaults
+            glob: "home/.config/mise/conf.d/macos.toml"
+            run: '[ "$(uname -s)" != "Darwin" ] || mise bootstrap macos defaults apply --yes'
     - name: skills
       glob: "home/skills-lock.json"
       run: pnpm skills
