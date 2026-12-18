@@ -27,10 +27,10 @@ mru_spaces = false
 # Mission Control でウィンドウをアプリごとにグループ化する
 expose-group-apps = true
 
-# 既定では右下コーナーにクイックメモが割り当てられているため無効化する
+# 右下コーナーのクイックメモ起動を無効にする
 wvous-br-corner = 1
 wvous-br-modifier = 1048576
 
 [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
-# 既定では壁紙クリックで全ウィンドウが退いてデスクトップが表示されるため無効化する
+# 壁紙クリックで全ウィンドウが退いてデスクトップが表示される動作を無効にする
 EnableStandardClickToShowDesktop = false
