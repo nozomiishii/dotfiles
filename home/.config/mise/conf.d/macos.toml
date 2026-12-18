@@ -31,6 +31,6 @@ expose-group-apps = true
 wvous-br-corner = 1
 wvous-br-modifier = 1048576
 
-# 壁紙をクリックしてデスクトップを表示する機能をオフにする（通常設定で様子見中）
-# [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
-# EnableStandardClickToShowDesktop = false
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+# 既定では壁紙クリックで全ウィンドウが退いてデスクトップが表示されるため無効化する
+EnableStandardClickToShowDesktop = false
