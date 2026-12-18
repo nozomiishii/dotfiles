@@ -186,20 +186,20 @@ importers:
   .:
     devDependencies:
       '@nozomiishii/commitlint-config':
-        specifier: 2.10.0
-        version: 2.10.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
+        specifier: 2.11.0
+        version: 2.11.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       '@nozomiishii/eslint-config':
         specifier: 2.11.0
         version: 2.11.0(@swc/core@1.16.30)(@swc/types@0.1.28)(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(@typescript-eslint/utils@8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3))(crossws@0.4.17(srvx@1.0.10))(eslint@10.17.0(jiti@2.7.0))(srvx@1.0.10)(typescript@6.0.3)
       '@nozomiishii/lefthook-config':
-        specifier: 2.10.0
-        version: 2.10.0(lefthook@2.3.3)
+        specifier: 2.11.0
+        version: 2.11.0(lefthook@2.3.3)
       '@nozomiishii/oxfmt-config':
-        specifier: 2.10.0
-        version: 2.10.0(oxfmt@0.83.0)
+        specifier: 2.11.0
+        version: 2.11.0(oxfmt@0.83.0)
       '@nozomiishii/postinstall':
-        specifier: 2.10.0
-        version: 2.10.0
+        specifier: 2.11.0
+        version: 2.11.0
       '@nozomiishii/tsconfig':
         specifier: 2.11.0
         version: 2.11.0
@@ -741,8 +741,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@nozomiishii/commitlint-config@2.10.0':
-    resolution: {integrity: sha512-02cQDOPss5kuwKUM0AIOAuQHY5fwmnwec/wvtXycWKXP8+/zAPwE+AQJ7cpsUHiZZVDBXT9PX49EKjrq6O1sAQ==}
+  '@nozomiishii/commitlint-config@2.11.0':
+    resolution: {integrity: sha512-chzUMUkHUKMYwYWPXK1fUxjXeZP5rSuP0OPWIFvoJlkgi5aTuTV+Vx0ygZ30LCPx5O8l1eFBSZLV8hn0hhCtZw==}
     hasBin: true
 
   '@nozomiishii/eslint-config@2.11.0':
@@ -752,20 +752,20 @@ packages:
       eslint: 10.17.0
       typescript: 6.0.3
 
-  '@nozomiishii/lefthook-config@2.10.0':
-    resolution: {integrity: sha512-6Pez5QV82zNrskgX/kc2Y0hWlqM8ebloM5H6isf/b2TXS+R8Q2yintzQFvBuODeyqA4Dy43jfNHhOC6jfqWiXQ==}
+  '@nozomiishii/lefthook-config@2.11.0':
+    resolution: {integrity: sha512-5zSt4WtZx7IXkE9IgsvRLubNRCbver3c/A7nt5q2uCE6oiH82tS96O/XiBcuvWKDc87XUNvRGxkm13o67gOzvA==}
     hasBin: true
     peerDependencies:
-      lefthook: 2.3.2
+      lefthook: 2.3.3
 
-  '@nozomiishii/oxfmt-config@2.10.0':
-    resolution: {integrity: sha512-77oNn9UiqnhiKHD/t8tbpAuY9LohRWjDfQE8q/E6qQgiP0JdaYaf3fTC1snyZg82yt3jLRVZF+o0iV4ZlpmEgg==}
+  '@nozomiishii/oxfmt-config@2.11.0':
+    resolution: {integrity: sha512-OBfrFGmPAqv98i47Q5WskqHFKVSYJhSfDm9E63CEy6uB3I4MAA2iKuuxhhMmbKpIc1WYUHE+HB+BaFYa0eOXpw==}
     hasBin: true
     peerDependencies:
-      oxfmt: 0.82.0
+      oxfmt: 0.83.0
 
-  '@nozomiishii/postinstall@2.10.0':
-    resolution: {integrity: sha512-AWKp0OI/YTLFfQRV8F6morvPJHAQD4X205RbbiZyOecWHIYqYc28oZe/bv6YSAOI9KhzfEBNLdJ0Cik5fG1ZhA==}
+  '@nozomiishii/postinstall@2.11.0':
+    resolution: {integrity: sha512-3alJ/X5crEQqW4/xN4G0qP23HAPOW6y7nO7d3HzYPSHUvd2tOBlndN18RiMkYkqvKLWJ1fr+RJI+2Kb3uNFfRw==}
     hasBin: true
 
   '@nozomiishii/tsconfig@2.11.0':
@@ -3484,7 +3484,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@nozomiishii/commitlint-config@2.10.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)':
+  '@nozomiishii/commitlint-config@2.11.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)':
     dependencies:
       '@commitlint/cli': 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       '@commitlint/config-conventional': 21.3.0
@@ -3552,16 +3552,16 @@ snapshots:
       - tsrs
       - vitest
 
-  '@nozomiishii/lefthook-config@2.10.0(lefthook@2.3.3)':
+  '@nozomiishii/lefthook-config@2.11.0(lefthook@2.3.3)':
     dependencies:
       git-harvest: 0.3.7
       lefthook: 2.3.3
 
-  '@nozomiishii/oxfmt-config@2.10.0(oxfmt@0.83.0)':
+  '@nozomiishii/oxfmt-config@2.11.0(oxfmt@0.83.0)':
     dependencies:
       oxfmt: 0.83.0
 
-  '@nozomiishii/postinstall@2.10.0':
+  '@nozomiishii/postinstall@2.11.0':
     dependencies:
       figlet: 1.13.0
       zx: 8.8.5
