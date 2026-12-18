@@ -32,51 +32,6 @@ sudo pmset -c sleep 0
 sudo pmset -c tcpkeepalive 1
 
 # ----------------------------------------------------------------
-# Menu bar
-# ----------------------------------------------------------------
-echo "- 🕹 Menu bar" # killall SystemUIServer
-
-# メニューバーの時計: 曜日と AM/PM を表示し、日付はスペースに余裕があるときだけ表示する
-# (旧 DateFormat キーは現行 macOS では読まれない)
-defaults write com.apple.menuextra.clock ShowDayOfWeek -bool true
-defaults write com.apple.menuextra.clock ShowAMPM -bool true
-defaults write com.apple.menuextra.clock ShowDate -int 0
-
-# 時刻表示を 12 時間表記（AM/PM）にする
-defaults write NSGlobalDomain AppleICUForce12HourTime -bool true
-
-# Time Machine をメニューバーに表示する
-# (System Settings > Control Center の Show in Menu Bar トグルが書くキー。
-#  旧 menuExtras 配列は現行 macOS では読まれない)
-defaults write com.apple.systemuiserver "NSStatusItem VisibleCC com.apple.menuextra.TimeMachine" -bool true
-
-# 集中モード（おやすみモード）の状態をデバイス間で共有しない
-defaults write com.apple.donotdisturbd disableCloudSync -bool true
-
-# ----------------------------------------------------------------
-# Control Center
-# ----------------------------------------------------------------
-echo "- 🪁 Control Center"
-
-# Spotlight アイコンをメニューバーに表示しない
-defaults write com.apple.controlcenter "NSStatusItem Visible Item-0" -bool false
-
-# 集中モードをメニューバーに表示しない
-defaults write com.apple.controlcenter "NSStatusItem Visible DoNotDisturb" -bool false
-
-# 画面ミラーリングをメニューバーに表示しない
-defaults write com.apple.controlcenter "NSStatusItem Visible ScreenMirroring" -bool false
-
-# ディスプレイをメニューバーに表示しない
-defaults write com.apple.controlcenter "NSStatusItem Visible Display" -bool false
-
-# サウンドをメニューバーに表示しない
-defaults write com.apple.controlcenter "NSStatusItem Visible Sound" -bool false
-
-# 再生中をメニューバーに表示しない
-defaults write com.apple.controlcenter "NSStatusItem Visible NowPlaying" -bool false
-
-# ----------------------------------------------------------------
 # Screenshot
 # ----------------------------------------------------------------
 echo "- 📸 Screenshot"
@@ -281,6 +236,7 @@ echo "- 👼 Killall..."
 killall Dock
 killall Finder
 killall SystemUIServer
+killall ControlCenter || true
 # cfprefsd は設定ファイルの読み書きをキャッシュするデーモン。
 # killall は対象プロセスが居ないと exit 1 になり set -e で終盤に死ぬため握りつぶす
 sudo killall cfprefsd || true

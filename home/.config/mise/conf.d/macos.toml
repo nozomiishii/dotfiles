@@ -34,3 +34,65 @@ wvous-br-modifier = 1048576
 [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
 # 壁紙クリックで全ウィンドウが退いてデスクトップが表示される動作を無効にする
 EnableStandardClickToShowDesktop = false
+
+# ----------------------------------------------------------------
+# Menu bar
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+# 時刻表示を 12 時間表記（AM/PM）にする
+AppleICUForce12HourTime = true
+
+[bootstrap.settings.macos.defaults."com.apple.systemuiserver"]
+# Time Machine をメニューバーに表示する
+"NSStatusItem VisibleCC com.apple.menuextra.TimeMachine" = true
+
+[bootstrap.settings.macos.defaults."com.apple.donotdisturbd"]
+# 集中モード（おやすみモード）の状態をデバイス間で共有しない
+disableCloudSync = true
+
+# ----------------------------------------------------------------
+# Control Center
+# ----------------------------------------------------------------
+# Spotlight アイコンをメニューバーに表示しない
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.Spotlight"
+key = "MenuItemHidden"
+host = "current"
+value = true
+
+# Control Center 項目の値: 8 = メニューバーに表示しない
+
+# 集中モードをメニューバーに表示しない
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "FocusModes"
+host = "current"
+value = 8
+
+# 画面ミラーリングをメニューバーに表示しない
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "ScreenMirroring"
+host = "current"
+value = 8
+
+# ディスプレイをメニューバーに表示しない
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "Display"
+host = "current"
+value = 8
+
+# サウンドをメニューバーに表示しない
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "Sound"
+host = "current"
+value = 8
+
+# 再生中をメニューバーに表示しない
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "NowPlaying"
+host = "current"
+value = 8
