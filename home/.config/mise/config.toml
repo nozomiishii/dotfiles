@@ -13,7 +13,7 @@ go = "1.27.5"
 usage = "7.6.0"
 
 # Antigravity CLI
-agy = "1.5.31"
+agy = "1.5.32"
 
 # Google Workspace CLI https://github.com/googleworkspace/cli
 "github:googleworkspace/cli" = "0.22.5"
