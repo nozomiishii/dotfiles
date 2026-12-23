@@ -21,4 +21,4 @@ jobs:
       contents: read # required by actions/checkout
       pull-requests: write # write: format revert PR titles, read: validate PR titles / list PR files (dorny/paths-filter)
       actions: read # required by zizmor persona audits and referenced_workflows resolution
-    uses: nozomiishii/workflows/.github/workflows/recommended.yaml@bf19a8e4ee241b830e947544bddc2206fe8f7d88 # v4.7.0
+    uses: nozomiishii/workflows/.github/workflows/recommended.yaml@15d62a2814e6d9d9a48e1b78abf35bb3fcb9867f # v4.8.0
