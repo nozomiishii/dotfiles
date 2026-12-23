@@ -1,11 +1,10 @@
-# official docs
+# 公式ドキュメント
 # https://ghostty.org/docs/config
 #
-# playground
+# 設定プレイグラウンド
 # https://ghostty.zerebos.com/
 #
-# Run `ghostty +show-config --default --docs` to view a list of
-# all available config options and their default values.
+# 利用可能な設定項目と既定値の一覧は `ghostty +show-config --default --docs` で確認できる
 
 # macOS
 # https://zenn.dev/kawarimidoll/articles/5f219b4409424b
@@ -14,7 +13,7 @@ macos-option-as-alt = true
 macos-titlebar-style = tabs
 
 # Theme
-# Run `ghostty +list-themes` to view a list of themes
+# テーマ一覧は `ghostty +list-themes` で確認できる
 #
 # Gitlab-Dark
 # `/Applications/Ghostty.app/Contents/Resources/ghostty/themes/GitLab Dark`
@@ -25,23 +24,23 @@ font-size = 13
 font-family = "UDEV Gothic"
 # font-family = "PlemolJP Console NF"
 
-# turn off ligature https://ghostty.org/docs/config/reference#font-feature
+# 合字（リガチャ）を無効にする https://ghostty.org/docs/config/reference#font-feature
 font-feature = -calt, -liga, -dlig
 
-# Show "Quit Ghostty?" dialog
+# "Quit Ghostty?" ダイアログを既定どおり表示する（無効にする場合のみ下を有効化）
 # confirm-close-surface = false
 
-# Start Ghostty windows maximized
+# ウィンドウを最大化して起動する
 maximize = true
 
-# Restore window state (size, position, tabs) from the previous session
+# 前回セッションのウィンドウ状態（サイズ・位置・タブ）を復元する
 window-save-state = always
 
-# New windows/tabs open in the same directory as the current terminal
+# 新規ウィンドウ・タブを現在のディレクトリで開く
 window-inherit-working-directory = true
 
 # keybindings
-# shift + enter: claude codeのinputを改行
+# shift + enter: Claude Code の入力を改行する
 keybind = shift+enter=text:\n
 # keybind = super+\=new_split:right
 # keybind = super+shift+\=new_split:down
@@ -49,6 +48,6 @@ keybind = shift+enter=text:\n
 # undo
 keybind = super+z=text:\x1f
 
-# Disable OSC 9;4 progress bar (the blue bar at the top during long-running commands)
+# 長時間コマンド実行中に上部へ出る OSC 9;4 の青いプログレスバーを無効にする
 # https://ghostty.org/docs/config/reference#progress-style
 progress-style = false

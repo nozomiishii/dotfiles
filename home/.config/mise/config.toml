@@ -27,9 +27,6 @@ carapace = "1.8.6"
 # シェル共通の高速プロンプト https://starship.rs
 starship = "1.28.1"
 
-# プラグイン拡張できるターミナルマルチプレクサ https://zellij.dev/
-zellij = "0.46.1"
-
 # ターミナル上で動くエージェントマルチプレクサ https://herdr.dev
 herdr = "0.9.5"
 
