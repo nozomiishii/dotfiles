@@ -36,8 +36,8 @@ description: >-
 
 初回に取り込むコミットには次を揃える。初回取り込み後の変更は PR にする。
 
-- configs 一式: `@nozomiishii/commitlint-config` `eslint-config` `lefthook-config` `oxfmt-config` `postinstall` `tsconfig` と各設定ファイル。`cspell-config` と `markdownlint-cli2-config` は非推奨のため導入しない。
-- 標準 workflow: configs と同じ `_recommended.yaml`。実体は [nozomiishii/workflows](https://github.com/nozomiishii/workflows) の reusable workflow を SHA pin で呼ぶ薄い caller。main の必須チェックが要求するため、無いと PR をマージできない。
+- [@nozomiishii/config](https://github.com/nozomiishii/config): 構成に合うツールの peer 依存と設定ファイルを入れる（手順は [nozomiishii-config-setup](https://github.com/nozomiishii/config/blob/main/skills/nozomiishii-config-setup/SKILL.md) に従う）。
+- 標準 workflow: [dotfiles の `_recommended.yaml`](https://github.com/nozomiishii/dotfiles/blob/main/.github/workflows/_recommended.yaml) と同じ構成。実体は [nozomiishii/workflows](https://github.com/nozomiishii/workflows) の reusable workflow を最新リリースの SHA pin で呼ぶ薄い caller。main の必須チェックが要求するため、無いと PR をマージできない。
   - private では無料枠に収めるため、`_recommended.yaml` は `with: runs-on: self-hosted` を渡す。repo 固有の workflow も `runs-on: self-hosted` にする。
 - `.github/renovate.json`: `{ "extends": ["github>nozomiishii/renovate"] }`
 - SessionStart hook: Claude Code 用の `.claude/settings.json` と Codex 用の `.codex/hooks.json` が `.hooks/setup.sh` を呼ぶ。3 つとも [dotfiles](https://github.com/nozomiishii/dotfiles) の同じパスのファイルと同じ内容にする。
@@ -49,7 +49,7 @@ description: >-
 
 ## リリースフロー
 
-- npm 配布するリポジトリは configs と同型の release-please 構成 (`.github/.release-please-config.json` + release.yaml) を後続 PR で入れる。
+- npm 配布するリポジトリは [nozomiishii/config](https://github.com/nozomiishii/config) と同型の release-please 構成（`.github/.release-please-config.json`・`.github/.release-please-manifest.json`・`.github/workflows/release.yaml`、詳細は [リリース運用](https://github.com/nozomiishii/config/blob/main/docs/%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9%E9%81%8B%E7%94%A8.md)）を後続 PR で入れる。
 
 ## スタイリング
 
