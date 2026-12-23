@@ -32,24 +32,6 @@ sudo pmset -c sleep 0
 sudo pmset -c tcpkeepalive 1
 
 # ----------------------------------------------------------------
-# Security & Privacy
-# ----------------------------------------------------------------
-echo "- 👮 Security & Privacy"
-
-# ファイアウォールを有効にする
-# (alf plist への直接書き込みは現行 macOS では反映されず、実際には無効のままだった。
-#  socketfilterfw が現行のインターフェース)
-sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
-
-# ----------------------------------------------------------------
-# Network
-# ----------------------------------------------------------------
-echo "- 📡 Network"
-# Wi-Fi の DNS を Cloudflare DNS（IPv6 / IPv4）に設定する
-# 確認コマンド: networksetup -getdnsservers "Wi-Fi"
-networksetup -setdnsservers Wi-Fi 2606:4700:4700::1111 2606:4700:4700::1001 1.1.1.1 1.0.0.1 || true
-
-# ----------------------------------------------------------------
 # Display
 # ----------------------------------------------------------------
 echo "- 🖥 Display"
@@ -59,22 +41,6 @@ if [ "${CI:-false}" = "false" ] && command -v nightlight >/dev/null 2>&1; then
   nightlight on
   nightlight schedule 7:00 6:59
 fi
-
-# ----------------------------------------------------------------
-# Simulator
-# ----------------------------------------------------------------
-echo '- 📱 Simulator'
-
-# Simulator 起動時に前回使ったシミュレータを自動起動しない
-defaults write com.apple.iphonesimulator StartLastDeviceOnLaunch -int 0
-
-# ----------------------------------------------------------------
-# Remote Login
-# ----------------------------------------------------------------
-echo '- 📡 Remote Login'
-sudo launchctl load -w \
-  /System/Library/LaunchDaemons/ssh.plist
-sudo launchctl list com.openssh.sshd
 
 # ----------------------------------------------------------------
 # Killall

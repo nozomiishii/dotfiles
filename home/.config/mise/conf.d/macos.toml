@@ -224,3 +224,18 @@ sidebarShown = false
 [bootstrap.settings.macos.defaults."com.apple.loginwindow"]
 # 再ログイン時に前回のウィンドウを自動で開き直さない
 TALBlockSavingAndLaunch = true
+
+# ----------------------------------------------------------------
+# Security & Privacy
+# ----------------------------------------------------------------
+# https://mise.jdx.dev/bootstrap/firewall.html#macos
+[bootstrap.macos.firewall]
+# ファイアウォールを有効にする
+state = "enabled"
+
+# ----------------------------------------------------------------
+# Simulator
+# ----------------------------------------------------------------
+# Simulator 起動時に前回使ったシミュレータを自動起動しない（通常動作を試しているため一時コメントアウト）
+# [bootstrap.settings.macos.defaults."com.apple.iphonesimulator"]
+# StartLastDeviceOnLaunch = 0
