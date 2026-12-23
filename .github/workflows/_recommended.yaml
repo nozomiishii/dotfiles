@@ -9,7 +9,7 @@ on:
     types: [opened, edited, reopened, synchronize]
 
 concurrency:
-  # split by action so edited and synchronize runs on the same commit do not cancel each other
+  # 同一コミットの edited と synchronize が互いをキャンセルしないよう action ごとに分ける
   group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event.action }}
   cancel-in-progress: true
 
@@ -18,7 +18,7 @@ permissions: {}
 jobs:
   recommended:
     permissions:
-      contents: read # required by actions/checkout
-      pull-requests: write # write: format revert PR titles, read: validate PR titles / list PR files (dorny/paths-filter)
-      actions: read # required by zizmor persona audits and referenced_workflows resolution
+      contents: read # actions/checkout でリポジトリを取得するため
+      pull-requests: write # write: revert PR タイトル整形 / read: PR タイトル検証・変更ファイル取得（dorny/paths-filter）
+      actions: read # zizmor の persona 監査と referenced_workflows 解決のため
     uses: nozomiishii/workflows/.github/workflows/recommended.yaml@15d62a2814e6d9d9a48e1b78abf35bb3fcb9867f # v4.8.0

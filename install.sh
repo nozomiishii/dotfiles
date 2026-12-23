@@ -8,7 +8,7 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
   exit 1
 fi
 
-# Ensure UTF-8 encoding for special characters
+# 絵文字や日本語を正しく扱うため UTF-8 を指定する
 export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
 
@@ -21,9 +21,8 @@ DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Code/nozomiishii/dotfiles}"
 yellow='\033[1;33m'
 reset='\033[0m'
 
-# request_admin_privileges is kept in this file (not extracted to a script)
-# because it manages main-process state: it sets an EXIT trap. Running it in
-# a subshell would not affect the current process, so it must remain here.
+# request_admin_privileges は EXIT trap でメインプロセスの終了時処理を設定するため、
+# 別スクリプトへ切り出さずここに置く（サブシェル実行ではメインプロセスに効かない）。
 #
 # timestamp_timeout + keepalive (sudo -n true) の延命方式は使わない。
 # CLT 導入・.pkg 形式の cask 導入・
@@ -63,7 +62,7 @@ ensure_mise() {
   echo "- 👨‍🍳 mise $(mise --version)"
 }
 
-# @See https://mise.jdx.dev/bootstrap/command-line-tools.html
+# https://mise.jdx.dev/bootstrap/command-line-tools.html
 ensure_xcode_clt() {
   echo "- 👨🏻‍🚀 Checking Xcode CLI tools..."
 
