@@ -44,7 +44,7 @@ jobs:
               - "install.sh"
               - "mise.toml"
               - "scripts/**"
-              - "home/.config/mise/**"
+              - "config/mise/**"
               - "home/skills-lock.json"
               - "package.json"
               - "pnpm-lock.yaml"
@@ -110,7 +110,11 @@ jobs:
 
       - name: Run install
         if: github.event_name == 'pull_request'
-        run: bash ./install.sh
+        run: |
+          DOTFILES_REPO="$(git config --get remote.origin.url)"
+          DOTFILES_DIR="$PWD"
+          export DOTFILES_REPO DOTFILES_DIR
+          bash ./install.sh
 
   required:
     # name 変更時は infra 側の required_status_checks も更新する

@@ -12,7 +12,8 @@ fi
 export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
 
-DOTFILES_REPO="https://github.com/nozomiishii/dotfiles.git"
+# 初回インストール専用。CI でチェックアウト済み PR を検証するときだけ環境変数で上書きする
+DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/nozomiishii/dotfiles.git}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Code/nozomiishii/dotfiles}"
 
 # ----------------------------------------------------------------
@@ -87,18 +88,6 @@ ensure_xcode_clt() {
   exit 1
 }
 
-resolve_dotfiles_source() {
-  if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
-    DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  fi
-
-  if [[ -d "$DOTFILES_DIR/.git" ]]; then
-    # mise --from は git config --get remote.origin.url と完全一致で比較するため、
-    # 既存 checkout がある場合はその値をそのまま使う（insteadOf の書き換えも避ける）
-    DOTFILES_REPO="$(git -C "$DOTFILES_DIR" config --get remote.origin.url)"
-  fi
-}
-
 # ----------------------------------------------------------------
 # Install
 # ----------------------------------------------------------------
@@ -122,28 +111,17 @@ echo -e "${reset}"
 request_admin_privileges
 ensure_mise
 ensure_xcode_clt
-resolve_dotfiles_source
-# 既存 checkout がある場合は、途中失敗後の再実行（mise run packages 等）でも困らないよう先に trust しておく
-if [[ -f "$DOTFILES_DIR/mise.toml" ]]; then
-  mise trust "$DOTFILES_DIR/mise.toml"
-fi
 # shims と /opt/homebrew を含めて後続タスクへ通す
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 # clone・~/.config/mise リンク・dotfiles 展開・パッケージ・macOS 設定・ツール導入を 1 コマンドで実行する
 # https://mise.jdx.dev/bootstrap/from-repository.html#global-config-elsewhere
-bootstrap_args=(
-  --from "$DOTFILES_REPO"
-  --from-dir "$DOTFILES_DIR"
-  --config-dir home/.config/mise
-  --yes
+mise bootstrap \
+  --from "$DOTFILES_REPO" \
+  --from-dir "$DOTFILES_DIR" \
+  --config-dir config/mise \
+  --yes \
   --force-dotfiles
-)
-# curl | bash 経路で既存 checkout があるときは最新を取り込んでから適用する
-if [[ -z "${BASH_SOURCE[0]:-}" && -d "$DOTFILES_DIR/.git" ]]; then
-  bootstrap_args+=(--update)
-fi
-mise bootstrap "${bootstrap_args[@]}"
-# 新規 clone 時も含め、以降の mise run / lefthook 用に trust を永続化する
+# 以降の mise run / lefthook 用に trust を永続化する
 mise trust "$DOTFILES_DIR/mise.toml"
 # 初期セットアップ時だけ設定対象アプリを開く（再実行される [tasks.bootstrap] には含めない）
 bash "$DOTFILES_DIR/scripts/darwin/open_config_apps.sh"

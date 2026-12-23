@@ -49,7 +49,7 @@ flowchart LR
 
 ## 運用上の注意点
 
-認証設定は [home/.gitconfig](../home/.gitconfig) と [home/.config/mise/config.toml](../home/.config/mise/config.toml) の組み合わせで成り立っており、運用時は次の点を守る。
+認証設定は [home/.gitconfig](../home/.gitconfig) と [config/mise/config.toml](../config/mise/config.toml) の組み合わせで成り立っており、運用時は次の点を守る。
 
 - `mise run gh-login` は [home/.gitconfig](../home/.gitconfig) をリンクした状態で実行する
   - リンク済みであれば `gh` が既存の `credential.helper` を検知して `~/.gitconfig` を書き換えない

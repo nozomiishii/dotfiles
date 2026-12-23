@@ -11,14 +11,13 @@ lockfile = true
 "~" = { source = "home", mode = "symlink-each", exclude = [
   ".DS_Store",
   ".agents/skills",
-  ".config/mise",
   "skills-lock.json",
 ] }
 # Codex は個別の SKILL.md ではなく、skill ディレクトリの symlink のみをサポートする。
 # https://developers.openai.com/codex/skills#where-codex-loads-local-skills
 "~/.agents/skills" = { source = "home/.agents/skills", mode = "symlink" }
-# mise bootstrap --config-dir と同じディレクトリ単位リンクに揃える
-"~/.config/mise" = { source = "home/.config/mise", mode = "symlink" }
+# mise bootstrap --config-dir と同じディレクトリ単位リンクに揃える（home/ 外に置いて symlink-each の掃除対象から外す）
+"~/.config/mise" = { source = "config/mise", mode = "symlink" }
 # Cursor / Grok Build へ VS Code の設定・スニペットを共有する
 "~/Library/Application Support/Cursor/User" = { source = "home/Library/Application Support/Code/User", mode = "symlink-each", exclude = [
   ".DS_Store",
