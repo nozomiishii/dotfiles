@@ -42,53 +42,6 @@ echo "- 👮 Security & Privacy"
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
 
 # ----------------------------------------------------------------
-# Keyboard
-# ----------------------------------------------------------------
-echo "- ⌨️ Keyboard"
-
-# キーのリピート速度をシステム設定上の最速（2）にする
-defaults write NSGlobalDomain KeyRepeat -int 2
-
-# キーを押し続けてからリピートが始まるまでの待ち時間を短く（15）する
-defaults write NSGlobalDomain InitialKeyRepeat -int 15
-
-# Fn キー単体押しを「何もしない（0）」にする
-defaults write com.apple.HIToolbox AppleFnUsageType -int 0
-
-# NSUserKeyEquivalents の修飾キー表記:
-#   @ = Command (⌘) / ^ = Control (⌃) / ~ = Option (⌥) / $ = Shift (⇧)
-
-# Chrome:「閲覧履歴データを削除...」のショートカットを ⌃ + ⇧ + ⌘ + ⌥ + D に変更（誤操作防止）
-defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Clear Browsing Data..." -string "@~^\$d"
-
-# Chrome:「プリント...」のショートカットを ⇧ + ⌘ + ⌥ + P に変更（誤操作防止）
-defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Print..." -string "@~\$p"
-
-# Chrome:「ページを別名で保存...」のショートカットを ⇧ + ⌘ + ⌥ + S に変更（誤操作防止）
-defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Save Page As..." -string "@~\$s"
-
-# Chrome:「このタブをブックマークに追加...」のショートカットを ⇧ + ⌘ + ⌥ + D に変更（誤操作防止）
-defaults write com.google.Chrome NSUserKeyEquivalents -dict-add "Bookmark This Tab..." -string "@~\$d"
-
-# Spotlight 検索の表示（⌘ + Space）を無効にする（Raycast 等へ割り当てるため）
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 '<dict><key>enabled</key><false/></dict>'
-
-# Finder の検索ウィンドウを表示（⌥ + ⌘ + Space）を無効にする
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 65 '<dict><key>enabled</key><false/></dict>'
-
-# Mission Control（⌃ + ↑）を無効にする
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 32 '<dict><key>enabled</key><false/></dict>'
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 34 '<dict><key>enabled</key><false/></dict>'
-
-# 左の操作スペースへ移動（⌃ + ←）を無効にする
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 79 '<dict><key>enabled</key><false/></dict>'
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 80 '<dict><key>enabled</key><false/></dict>'
-
-# 右の操作スペースへ移動（⌃ + →）を無効にする
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 81 '<dict><key>enabled</key><false/></dict>'
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 82 '<dict><key>enabled</key><false/></dict>'
-
-# ----------------------------------------------------------------
 # Network
 # ----------------------------------------------------------------
 echo "- 📡 Network"

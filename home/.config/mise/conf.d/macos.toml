@@ -133,12 +133,36 @@ AppleKeyboardUIMode = 2
 # ----------------------------------------------------------------
 # Keyboard
 # ----------------------------------------------------------------
-# [bootstrap.settings.macos.keyboard]
+[bootstrap.settings.macos.keyboard]
+# キーのリピート速度をシステム設定上の最速（2）にする
+key_repeat = 2
+
+# キーを押し続けてからリピートが始まるまでの待ち時間を短く（15）する
+initial_key_repeat = 15
+
 # スペル自動修正をオフにする（音声入力中心のため様子見でコメントアウト）
 # automatic_spelling_correction = false
 
 # 文頭の自動大文字化をオフにする（音声入力中心のため様子見でコメントアウト）
 # automatic_capitalization = false
+
+[bootstrap.settings.macos.defaults."com.apple.HIToolbox"]
+# Fn（🌐）キー単体押しを「何もしない（0）」にする（音声入力アプリ切替時に絵文字ピッカー等が誤起動しないようにする）
+AppleFnUsageType = 0
+
+# Spotlight 検索の表示（⌘ + Space）を無効にする（Raycast へ割り当てるため）
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["64", "enabled"]
+value = false
+
+# Finder の検索ウィンドウを表示（⌥ + ⌘ + Space）を無効にする（Raycast へ割り当てるため）
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["65", "enabled"]
+value = false
 
 # ----------------------------------------------------------------
 # Finder
