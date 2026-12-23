@@ -206,7 +206,7 @@ SecondClickThreshold = 0
 TrackpadThreeFingerTapGesture = 0
 
 # ----------------------------------------------------------------
-# Display
+# Sidecar
 # ----------------------------------------------------------------
 [bootstrap.settings.macos.defaults."com.apple.sidecar.display"]
 # Sidecar で Apple Pencil のダブルタップを有効にする
