@@ -23,6 +23,10 @@ lockfile = true
   ".DS_Store",
 ] }
 
+[tasks.bootstrap]
+description = "Run imperative setup steps after mise bootstrap"
+run = ["bash ./scripts/darwin/macos.sh", "mise run toolchains", "bash ./scripts/default_apps.sh"]
+
 [tasks.packages]
 description = "Install/upgrade mise-managed system packages"
 run = ["mise bootstrap packages apply --yes", "mise bootstrap packages upgrade --yes"]
@@ -30,10 +34,7 @@ run = ["mise bootstrap packages apply --yes", "mise bootstrap packages upgrade -
 [tasks.macos]
 description = "Configure macOS settings"
 run = [
-  "mise bootstrap files apply --yes",
-  "mise bootstrap firewall apply --yes",
-  "mise bootstrap macos launchd-agents apply --yes",
-  "mise bootstrap macos defaults apply --yes",
+  "mise bootstrap --only files,firewall,macos-defaults,macos-launchd-agents --yes",
   "bash ./scripts/darwin/macos.sh",
 ]
 

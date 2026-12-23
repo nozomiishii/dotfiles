@@ -37,18 +37,4 @@ if [ "${CI:-false}" = "false" ] && command -v nightlight >/dev/null 2>&1; then
   nightlight schedule 7:00 6:59
 fi
 
-# ----------------------------------------------------------------
-# Killall
-# ----------------------------------------------------------------
-echo "- 👼 Killall..."
-
-killall Dock
-killall Finder
-killall SystemUIServer
-killall ControlCenter || true
-# cfprefsd は設定ファイルの読み書きをキャッシュするデーモン。
-# killall は対象プロセスが居ないと exit 1 になり set -e で終盤に死ぬため握りつぶす
-sudo killall cfprefsd || true
-sudo killall corebrightnessd || true
-
 echo "💻 MacOS setup is complete 🎉"

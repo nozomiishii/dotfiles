@@ -239,3 +239,11 @@ state = "enabled"
 # Simulator 起動時に前回使ったシミュレータを自動起動しない（通常動作を試しているため一時コメントアウト）
 # [bootstrap.settings.macos.defaults."com.apple.iphonesimulator"]
 # StartLastDeviceOnLaunch = 0
+
+# ----------------------------------------------------------------
+# Hooks
+# ----------------------------------------------------------------
+# https://mise.jdx.dev/bootstrap/macos-defaults.html#app-restarts
+[bootstrap.hooks]
+# macOS defaults の変更を即時反映するため、対象プロセスを再起動する
+post-defaults = "killall Dock Finder SystemUIServer ControlCenter || true"

@@ -128,17 +128,14 @@ request_admin_privileges
 ensure_mise
 ensure_xcode_clt
 clone_dotfiles_repo
+# mise.sh で ~/.config/mise/ を先にリンクしてから bootstrap 全体を実行する。
+# packages・files・firewall は dotfiles より前のステップで走るため先行リンクが必要。
+# リンク適用は [tasks.link] 1 箇所へ集約する方針のため dotfiles ステップはスキップする。
 bash "$SCRIPT_DIR/scripts/toolchains/mise.sh"
 # shims と /opt/homebrew を含めて後続タスクへ通す
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$SCRIPT_DIR" run packages
-if [ "${CI:-false}" = "false" ]; then
-  mise -C "$SCRIPT_DIR" install "github:smudge/nightlight"
-fi
-# ツールの取得失敗で macOS 設定を巻き添えにしないよう、toolchains より先に macos タスクを走らせる
-MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$SCRIPT_DIR" run macos
-mise -C "$SCRIPT_DIR" run toolchains
-bash "$SCRIPT_DIR/scripts/default_apps.sh"
+mise -C "$SCRIPT_DIR" bootstrap --yes --skip dotfiles
+# 初期セットアップ時だけ設定対象アプリを開く（再実行される [tasks.bootstrap] には含めない）
 bash "$SCRIPT_DIR/scripts/darwin/open_config_apps.sh"
 
 echo -e "${yellow}"
