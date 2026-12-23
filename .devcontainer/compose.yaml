@@ -1,7 +1,7 @@
 services:
   app:
     image: ghcr.io/nozomiishii/dotfiles-devcontainer:latest
-    # fallback
+    # イメージを取得できない場合のローカルビルド用フォールバック
     build:
       # mise.toml / mise.lock を COPY するので context は repo root
       context: ..

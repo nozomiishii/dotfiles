@@ -6,17 +6,16 @@
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
-  // Features to add to the dev container. More info: https://containers.dev/features.
+  // コンテナに追加する Dev Container Features（https://containers.dev/features）
   "features": {},
 
-  // Use 'forwardPorts' to make a list of ports inside the container available locally.
+  // コンテナ内のポートをローカルへ転送する場合に指定する
   // "forwardPorts": [],
 
-  // Use 'postCreateCommand' to run commands after the container is created.
   // イメージに焼いた mise.toml より workspace 側が新しいときはここで入れ直す
   "postCreateCommand": "mise install && yes | pnpm install",
 
-  // Configure tool-specific properties.
+  // エディタ・ツール固有の設定
   "customizations": {
     "vscode": {
       "extensions": [
