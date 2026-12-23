@@ -34,4 +34,5 @@ home/.agents/skills/write-stories/
 *.log
 *.log.*
 
+# Worktree
 .worktrees/
