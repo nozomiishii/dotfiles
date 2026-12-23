@@ -1,6 +1,6 @@
 # https://starship.rs/config/
 
-# Get editor completions based on the config schema
+# スキーマに基づくエディタ補完を有効にする
 "$schema" = 'https://starship.rs/config-schema.json'
 
 add_newline = false

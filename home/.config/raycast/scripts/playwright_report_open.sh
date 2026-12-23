@@ -26,28 +26,11 @@ DOWNLOAD_PATH="$HOME/Desktop"
 # ----------------------------------------------------------------
 # Node.js Version Manager
 # ----------------------------------------------------------------
-# This block is a placeholder for setting up the PATH to include
-# your preferred Node.js version manager (e.g., Volta, nvm, asdf, n).
-# Modify the code below to configure the PATH for the version
-# manager you are using.
-
-# Example for Volta:
+# Node.js バージョンマネージャの PATH 設定（Volta を利用している場合）
 if [ -d "$HOME/.volta" ]; then
   export VOLTA_HOME="$HOME/.volta"
   export PATH="$VOLTA_HOME/bin:$PATH"
 fi
-# Add your Node.js version manager configuration below:
-#
-# -----------------------------------------------
-# START OF YOUR NODE JS VERSION MANAGER CONFIGURATION
-#
-# Please add your Node.js version manager configuration here.
-# Refer to your version manager's documentation for the correct
-# configuration settings.
-#
-# -----------------------------------------------
-# END OF YOUR NODE JS VERSION MANAGER CONFIGURATION
-#
 
 # ----------------------------------------------------------------
 # Functions
@@ -64,17 +47,7 @@ select_report_zip() {
   local cyan=$'\e[36m'
   local reset=$'\e[0m'
 
-  # Find all files in the download directory
-  # -maxdepth 1 : Search only in the download directory, not in subdirectories
-  # -name       : Match filenames with the specified pattern
-  # -type f     : Search for files only, not directories
-  # -exec       : Execute the 'stat' command on each matched file
-  #
-  # Use 'stat' to get the modification timestamp and filename for each file
-  # -f "%m %N"  : Format the output with the modification timestamp (%m) and filename (%N)
-  #
-  # | sort -nr   : Sort the output numerically (-n) and in reverse order (-r)
-  # | awk '{print $2}' : Extract the filename (second field) from the first line
+  # ダウンロード先の直下から対象 zip を更新日時が新しい順に取得する
   local report_files
   report_files=$(find "$DOWNLOAD_PATH" -maxdepth 1 -name "${REPORT_ZIP_PREFIX}*.zip" -type f -exec stat -f "%m %N" {} \; | sort -nr | awk '{print $2}')
 
@@ -124,20 +97,14 @@ main() {
   local output_file
   output_file=$(mktemp)
 
-  # http-server
+  # http-server をキャッシュ無効（-c-1）・空きポート自動割り当て（--port 0）で起動する
   # https://www.npmjs.com/package/http-server
-  #
-  # --port 0  : Use --port 0 to look for an open port, starting at 8080.
-  # -c-1      : Set cache time (in seconds) for cache-control max-age header,
-  #             e.g. -c10 for 10 seconds. To disable caching, use -c-1
   npx -y http-server -c-1 --port 0 "$report_directory" 2>&1 | tee "$output_file" &
-  # Get the PID of the server process
   server_pid=$!
 
-  # Initialize variables for the loop
+  # サーバー起動ログに URL が出るまで待機する
   local max_attempts=50
   local attempts=0
-  # Wait for the http-server output to be available
   while ! grep -m1 -o -E "http:\/\/127\.0\.0\.1:([0-9]+)" "$output_file"; do
     sleep 0.1
     attempts=$((attempts + 1))
@@ -148,13 +115,7 @@ main() {
     fi
   done
 
-  # Extract the port number from the output file
-  # awk
-  # -F:         : Use colon (:) as the field separator
-  # {print $NF} : Print the last field (port number) of each record
-  #
-  # Remove escape sequences (color codes, styles, etc.) from the output.
-  # sed $'s/\x1B\\[[0-9;]*[a-zA-Z]//g'
+  # 出力から ANSI エスケープを除去して割り当てポート番号を取り出す
   local assigned_port
   assigned_port=$(grep -m1 -o -E "http:\/\/127\.0\.0\.1:([0-9]+)" "$output_file" | awk -F: '{print $NF}' | sed $'s/\x1B\\[[0-9;]*[a-zA-Z]//g')
   rm -f "$output_file"
@@ -165,7 +126,7 @@ main() {
   fi
 
   open "http://localhost:${assigned_port}"
-  # Bring the server process to the foreground and wait for it to finish
+  # サーバープロセスの終了まで待機する
   wait $server_pid
 }
 main

@@ -1,12 +1,12 @@
-// Use a simplified UI without special fonts (arrow glyphs)
+// 特殊フォント（矢印グリフ）を使わないシンプルな UI にする
 simplified_ui true
 
-// Choose the theme that is specified in the themes section.
+// テーマを指定する
 // https://zellij.dev/documentation/theme-list.html
 theme "ao"
 
-// Whether to show tips on startup
+// 起動時のヒント表示をオフにする
 show_startup_tips false
 
-// Default mode
+// 起動時の既定モード
 default_mode "locked"

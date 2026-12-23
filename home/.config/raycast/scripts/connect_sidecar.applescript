@@ -14,13 +14,11 @@
 # @raycast.author Nozomi Ishii
 
 
-# Raycast Example
-# https://github.com/ijoseph/connect-sidecar/blob/main/Connect%20Sidecar%20-%20Ventura.applescript
+# 参考: [Connect Sidecar - Ventura.applescript](https://github.com/ijoseph/connect-sidecar/blob/main/Connect%20Sidecar%20-%20Ventura.applescript)
 
 set IPAD_NAME to  "Nozomi’s iPad"
-# Change the above line to the name of your iPad.
-# Note the likelihood of the right single quotation mark, (Unicode Codepoint 2019) character being used for possession,
-# which you might want to copy and paste, as it's not the same as the non-slanted one on the keyboard (Unicode Codepoint 27).
+# 接続先の iPad 名に合わせる。所有格のアポストロフィはキーボードの ' (U+0027) ではなく
+# 右シングルクォーテーション ’ (U+2019) の場合が多いため、必要なら実機名からコピーする
 
 
 on sidecar_connection(ipad_name)
