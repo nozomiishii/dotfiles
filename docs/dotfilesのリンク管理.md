@@ -26,7 +26,7 @@ aliases:
 
 ## `[tasks.link]` 1 箇所にまとめる理由
 
-複数箇所に別コマンドが残って片方だけ直す事故を防ぐため、`scripts/toolchains/mise.sh` も `lefthook` の `post-merge` も `[tasks.link]` を呼ぶ。
+複数箇所に別コマンドが残って片方だけ直す事故を防ぐため、[install.sh](../install.sh) も `lefthook` の `post-merge` も `[tasks.link]` を呼ぶ。
 
 - worktree を消したときに `~` のリンクが切れないよう、`git rev-parse --git-common-dir` で本体のリポジトリを見つけて `-C` で渡す
   - `mise` の `dotfiles.root` は `source = "home"` を明示している構成では無視されるため使えない
@@ -35,14 +35,13 @@ aliases:
 
 ツール更新のつもりで `mise run toolchains` を実行したときに、リンクを張り直さないようにするため。
 
-- `[tasks.toolchains]` に `mise.sh` を入れると、毎回 `--force` で `~` の実ファイルが確認なしに上書きされてしまう
-- `mise` 本体の更新は [home/.config/mise/config.toml](../home/.config/mise/config.toml) の `auto_update = true` に任せているため、`mise.sh` は `install.sh` 専用とする
+- `[tasks.toolchains]` に `[tasks.link]` を入れると、毎回 `--force` で `~` の実ファイルが確認なしに上書きされてしまう
 
 ## 注意点
 
 - worktree で編集中の `home/` を手元で試したいときは、merge するか `mise -C <worktree> bootstrap dotfiles apply --force` を直接実行する（`--force` なしだと本体への既存リンクと衝突する）
   - 一時適用したまま worktree を消すと `~` のリンクが切れるため、確認が終わったら `mise run link` で本体の `home/` へ戻す
-- `mise` が入っていない環境でリンクを復旧したいときは `bash scripts/toolchains/mise.sh` を実行する
+- `mise` が入っていない環境でリンクを復旧したいときは [公式手順](https://mise.jdx.dev/installing-mise.html) で `mise` を導入し、`mise trust` してから `mise run link` を実行する
 - リンクの記録は各マシンの `~/.local/state/mise/dotfiles` に保存される
   - 記録が壊れたときはこのファイルを消して `mise run link` をやり直すと復旧できるが、管理外になった古いリンクは `~` に残るため手動で消す
 - `lefthook` の `post-merge` から呼ぶ `mise run link` は、`mise` の `auto_install` がリポジトリの `mise.toml` にある `node` と `pnpm` を入れようとするため、オフライン環境では失敗することがある

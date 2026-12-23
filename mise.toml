@@ -38,7 +38,7 @@ run = [
 
 [tasks.toolchains]
 description = "Set up language toolchains"
-# mise.sh は install.sh 専用。理由は
+# リンク張り直しは mise run link で別実行する。理由は
 # docs/dotfilesのリンク管理.md#taskstoolchains-と分けている理由
 run = [
   "mise install",

@@ -127,10 +127,11 @@ request_admin_privileges
 ensure_mise
 ensure_xcode_clt
 clone_dotfiles_repo
-# mise.sh で ~/.config/mise/ を先にリンクしてから bootstrap 全体を実行する。
+# ~/.config/mise/ を先にリンクしてから bootstrap 全体を実行する。
 # packages・files・firewall は dotfiles より前のステップで走るため先行リンクが必要。
 # リンク適用は [tasks.link] 1 箇所へ集約する方針のため dotfiles ステップはスキップする。
-bash "$SCRIPT_DIR/scripts/toolchains/mise.sh"
+mise trust "$SCRIPT_DIR/mise.toml"
+MISE_TASK_RUN_AUTO_INSTALL=0 mise -C "$SCRIPT_DIR" run link
 # shims と /opt/homebrew を含めて後続タスクへ通す
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 mise -C "$SCRIPT_DIR" bootstrap --yes --skip dotfiles
