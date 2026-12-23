@@ -5,8 +5,8 @@ macOS の開発環境セットアップを自動化する dotfiles リポジト�
 ## 設定の更新
 
 - `~/` 配下のファイルを新規作成・編集する前に、まず `home/` または `config/mise/` に対応するソースがないか確認し、あればそちらを編集する。
-  - `mise run link` でシンボリックリンクを更新する。
-  - worktree から叩いても張られるのは本体の `home/`。worktree で追加したファイルは merge するまで `~` に現れない。
+  - 普段の更新・シンボリックリンク反映は本体リポジトリで `mise run update`（`mise bootstrap --update`）を実行する（作業ツリーが汚れている状態でリンクだけ反映したいときは `mise bootstrap dotfiles apply --yes --force` を使う）。
+  - worktree から叩くと worktree の `home/`・`config/mise/` が張られて削除時にリンクが切れるため、通常は本体リポジトリで実行する（worktree の変更は merge 後に反映する）。
 
 ## ポータビリティ
 
