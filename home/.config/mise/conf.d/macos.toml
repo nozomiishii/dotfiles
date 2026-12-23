@@ -127,18 +127,18 @@ AppleKeyboardUIMode = 2
 # テキスト予測変換をオフにする（音声入力中心のため様子見でコメントアウト）
 # NSAutomaticTextCompletionEnabled = false
 
-# スペース 2 回押しでのピリオド自動入力をオフにする
-NSAutomaticPeriodSubstitutionEnabled = false
+# スペース 2 回押しでのピリオド自動入力をオフにする（音声入力中心のため様子見でコメントアウト）
+# NSAutomaticPeriodSubstitutionEnabled = false
 
 # ----------------------------------------------------------------
 # Keyboard
 # ----------------------------------------------------------------
-[bootstrap.settings.macos.keyboard]
+# [bootstrap.settings.macos.keyboard]
 # スペル自動修正をオフにする（音声入力中心のため様子見でコメントアウト）
 # automatic_spelling_correction = false
 
-# 文頭の自動大文字化をオフにする
-automatic_capitalization = false
+# 文頭の自動大文字化をオフにする（音声入力中心のため様子見でコメントアウト）
+# automatic_capitalization = false
 
 # ----------------------------------------------------------------
 # Finder
