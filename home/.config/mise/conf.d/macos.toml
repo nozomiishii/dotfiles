@@ -157,7 +157,7 @@ key = "AppleSymbolicHotKeys"
 path = ["64", "enabled"]
 value = false
 
-# Finder の検索ウィンドウを表示（⌥ + ⌘ + Space）を無効にする（Raycast へ割り当てるため）
+# Finder の検索ウィンドウを表示（⌥ + ⌘ + Space）を無効にする（他アプリのショートカット用に空けるため）
 [[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
