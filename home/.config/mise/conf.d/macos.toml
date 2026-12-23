@@ -130,6 +130,15 @@ AppleKeyboardUIMode = 2
 # スペース 2 回押しでのピリオド自動入力をオフにする（音声入力中心のため様子見でコメントアウト）
 # NSAutomaticPeriodSubstitutionEnabled = false
 
+# トラックパッドの軌跡の速さ（0: 遅い 〜 3: 速い）を最速にする
+"com.apple.trackpad.scaling" = 3.0
+
+# 2 本指スワイプでページ間を移動する機能をオフにする（通常動作を試しているため一時コメントアウト）
+# AppleEnableSwipeNavigateWithScrolls = false
+
+# トラックパッドの強めのクリック（調べる＆データ検出）をオフにする
+"com.apple.trackpad.forceClick" = false
+
 # ----------------------------------------------------------------
 # Keyboard
 # ----------------------------------------------------------------
@@ -184,6 +193,30 @@ FXDefaultSearchScope = "SCcf"
 
 # ゴミ箱に入れて 30 日経った項目を自動削除する
 FXRemoveOldTrashItems = true
+
+# ----------------------------------------------------------------
+# Trackpad
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.defaults."com.apple.AppleMultitouchTrackpad"]
+# クリックの強さ（0: 弱い / 1: 中 / 2: 強い）を「弱い」にする
+FirstClickThreshold = 0
+SecondClickThreshold = 0
+
+# 3 本指タップ（調べる＆データ検出）をオフにする
+TrackpadThreeFingerTapGesture = 0
+
+# ----------------------------------------------------------------
+# Display
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.defaults."com.apple.sidecar.display"]
+# Sidecar で Apple Pencil のダブルタップを有効にする
+doubleTapEnabled = true
+
+# Sidecar の Touch Bar を非表示にする
+showTouchbar = false
+
+# Sidecar のサイドバーを非表示にする
+sidebarShown = false
 
 # ----------------------------------------------------------------
 # Loginwindow

@@ -50,33 +50,6 @@ echo "- 📡 Network"
 networksetup -setdnsservers Wi-Fi 2606:4700:4700::1111 2606:4700:4700::1001 1.1.1.1 1.0.0.1 || true
 
 # ----------------------------------------------------------------
-# Trackpad
-# ----------------------------------------------------------------
-echo "- 🖲 Trackpad"
-
-# クリックの強さ（0: 弱い / 1: 中 / 2: 強い）を「弱い」にする
-defaults write com.apple.AppleMultitouchTrackpad FirstClickThreshold -int 0
-defaults write com.apple.AppleMultitouchTrackpad SecondClickThreshold -int 0
-
-# トラックパッドの軌跡の速さ（0: 遅い 〜 3: 速い）を最速にする
-defaults write NSGlobalDomain com.apple.trackpad.scaling -float 3
-
-# スワイプでページ間を移動する機能をオフにする
-defaults write NSGlobalDomain AppleEnableSwipeNavigateWithScrolls -bool false
-
-# 強めのクリック（調べる＆データ検出）と 3 本指タップをオフにする
-defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool false
-defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerTapGesture -int 0
-
-# ----------------------------------------------------------------
-# Mouse
-# ----------------------------------------------------------------
-echo "- 🖱 Mouse"
-
-# マウスの軌跡の速さ（0: 遅い 〜 3: 速い）を最速にする
-defaults write NSGlobalDomain com.apple.mouse.scaling -float 3
-
-# ----------------------------------------------------------------
 # Display
 # ----------------------------------------------------------------
 echo "- 🖥 Display"
@@ -86,11 +59,6 @@ if [ "${CI:-false}" = "false" ] && command -v nightlight >/dev/null 2>&1; then
   nightlight on
   nightlight schedule 7:00 6:59
 fi
-
-# Sidecar の設定（Apple Pencil ダブルタップ有効、Touch Bar・サイドバー非表示）
-defaults write com.apple.sidecar.display doubleTapEnabled -bool true
-defaults write com.apple.sidecar.display showTouchbar -bool false
-defaults write com.apple.sidecar.display sidebarShown -bool false
 
 # ----------------------------------------------------------------
 # Simulator
