@@ -7,7 +7,6 @@
 #   pnpx lefthook run --verbose pre-commit
 #   pnpx lefthook run --verbose commit-msg
 #   pnpx lefthook run --verbose post-merge
-#   pnpx lefthook run --verbose pre-push
 extends:
   - ./node_modules/@nozomiishii/lefthook-config/recommended.yaml
 
@@ -39,12 +38,6 @@ post-merge:
     - name: skills
       glob: "home/skills-lock.json"
       run: pnpm skills
-
-pre-push:
-  parallel: true
-  jobs:
-    - name: check-pr-not-merged
-      run: bash scripts/check-pr-not-merged.sh
 
 pre-commit:
   parallel: true
