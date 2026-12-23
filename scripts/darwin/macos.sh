@@ -20,16 +20,11 @@ sudo nvram StartupMute=%01
 # Battery
 # ----------------------------------------------------------------
 echo "- 🔋 Battery"
-# pmset の設定は /Library/Preferences/SystemConfiguration/com.apple.PowerManagement.plist に保存される
-
-# バッテリー駆動時に画面を自動で少し暗くしない（-b: バッテリー駆動時）
-sudo pmset -b lessbright 0
-
-# 電源アダプタ接続時はディスプレイがオフになっても自動スリープさせない（-c: AC 電源接続時）
-sudo pmset -c sleep 0
-
-# ディスプレイスリープ中も TCP 接続を維持する（画面ロック中の SSH / Claude Code 接続に必要）
-sudo pmset -c tcpkeepalive 1
+# バッテリー非搭載の Mac（Mac mini 等）や CI VM では対象外のため、内蔵バッテリーがある場合のみ適用する
+if [[ "$(pmset -g batt 2>/dev/null || true)" == *InternalBattery* ]]; then
+  # バッテリー駆動時に画面を自動で少し暗くしない（-b: バッテリー駆動時）
+  sudo pmset -b lessbright 0
+fi
 
 # ----------------------------------------------------------------
 # Display
