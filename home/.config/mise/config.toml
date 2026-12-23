@@ -181,6 +181,9 @@ stderr_path = "/tmp/raycast-backup.log"
 # AI コーディングエージェント向けの軽量 GUI https://t3.codes/
 "brew-cask:t3-code" = "latest"
 
+# Nous Research のオープンソース AI エージェントデスクトップアプリ https://hermesagent.com/desktop
+"brew-cask:hermes-desktop" = "latest"
+
 # Docker Desktop 代替の軽量コンテナ・Linux 実行環境 https://orbstack.dev/
 "brew-cask:orbstack" = "latest"
 
