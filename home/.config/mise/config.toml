@@ -37,7 +37,7 @@ herdr = "0.9.5"
 fzf = "0.76.0"
 
 # GitHub command-line tool. https://github.com/cli/cli
-gh = "2.107.0"
+gh = "2.108.0"
 
 # Cat(1) clone with syntax highlighting and Git integration. https://github.com/sharkdp/bat
 bat = "0.27.0"
