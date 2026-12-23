@@ -12,26 +12,41 @@ aliases:
 
 # dotfiles のリンク管理
 
-`home/` から `~` へのシンボリックリンクは [mise の dotfiles 機能](https://mise.jdx.dev/dotfiles.html)（`symlink-each`）で管理し、初期セットアップは [install.sh](../install.sh) の `mise bootstrap --from ... --config-dir home/.config/mise --force-dotfiles`、日常の再適用は [mise.toml](../mise.toml) の `[tasks.link]` で行う（基本ルールは [AGENTS.md](../AGENTS.md) を参照）。
+`home/` から `~` へのシンボリックリンクは [mise の dotfiles 機能](https://mise.jdx.dev/dotfiles.html)（[mise.toml](../mise.toml) の `[dotfiles]`）で管理する（編集時の基本ルールは [AGENTS.md](../AGENTS.md) を参照）。
+
+## リンク構成
+
+基本はファイル単位（`symlink-each`）で展開し、制約がある 2 箇所だけディレクトリ単位（`symlink`）でリンクする。
+
+| 対象 | リンク方式 | 理由 |
+| --- | --- | --- |
+| `home/` → `~`（既定） | `symlink-each`（ファイル単位） | 外部ツールがディレクトリ内へ書き込んだファイルがリポジトリへ混ざるのを防ぐ |
+| `~/.agents/skills` | `symlink`（ディレクトリ単位） | Codex が個別ファイルリンクを読めない制約に合わせる |
+| `~/.config/mise` | `symlink`（ディレクトリ単位） | `install.sh` の `--config-dir home/.config/mise` と揃え、`mise bootstrap --update` をそのまま使えるようにする |
+| `~/Library/Application Support/Cursor/User` | `symlink-each`（ファイル単位） | `home/Library/Application Support/Code/User` を Cursor / Grok Build へ共有する |
+
+- `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force`（`bootstrap` 実行時は `--force-dotfiles`）で上書きする
 
 ## GNU Stow ではなく mise を使う理由
 
-`symlink-each` はディレクトリをそのまま作り、ファイルだけをリンクする。
+ツール管理と同じ仕組みに寄せられ、ディレクトリ内へのファイル混入とリンク切れ掃除の両方を自動処理できるため。
 
-- GNU Stow はディレクトリごと 1 本のリンクにまとめるため、外部ツールが書き込んだファイルがリポジトリへ混ざりやすく、事前の `mkdir` や `git restore` による保護が要る
-- `mise`（2026.8 以降）ならツール管理と同じ仕組みに寄せられ、`home/` から消したファイルのリンクも次回の適用時に自動で片付く
-- `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force` で上書きする
-- 例外として、次の 2 箇所はディレクトリ単位（`mode = "symlink"`）でリンクする
-  - `~/.agents/skills`: Codex が個別ファイルリンクを読めない制約に合わせるため
-  - `~/.config/mise`: `mise bootstrap --from ... --config-dir home/.config/mise` が作るディレクトリリンクと揃え、`mise bootstrap --update` をそのまま使えるようにするため
-- VS Code の設定を Cursor / Grok Build へ共有するため、`home/Library/Application Support/Code/User` は `~/Library/Application Support/Cursor/User` へも `symlink-each` で展開する
+| 選択肢 | メリット | トレードオフ |
+| --- | --- | --- |
+| `mise`（`symlink-each`・採用） | ツール管理と統一できる。`home/` から消したファイルのリンクも次回適用時に自動で片付く | 状態ファイル（`~/.local/state/mise/dotfiles`）の管理が必要 |
+| GNU Stow（不採用） | 仕組みが単純 | ディレクトリごと 1 本のリンクになりやすく、外部ツールの書き込み混入を防ぐ事前 `mkdir` や `git restore` が要る |
 
-## 日常の再適用を `[tasks.link]` にまとめる理由
+## 実行方法の使い分け
 
-worktree から実行したときに `~` のリンクが worktree へ向いてしまうのを防ぐため、`lefthook` の `post-merge` や手動の再適用は `[tasks.link]` 経由で行う。
+初期セットアップは `install.sh`、日常の再適用は `[tasks.link]`、worktree の一時確認は `dotfiles apply` を使い分ける。
 
-- worktree を消したときに `~` のリンクが切れないよう、`git rev-parse --git-common-dir` で本体のリポジトリを見つけて `-C` で渡す
-  - `mise` の `dotfiles.root` は `source = "home"` を明示している構成では無視されるため使えない
+| 場面 | コマンド | 挙動 |
+| --- | --- | --- |
+| 初期セットアップ | [install.sh](../install.sh) | `mise bootstrap --from ... --config-dir home/.config/mise --force-dotfiles` で `~/.config/mise` と `home/` をまとめて展開 |
+| 日常の再適用・`lefthook` `post-merge` | `mise run link` | `git rev-parse --git-common-dir` で本体リポジトリを特定し、worktree から実行しても本体の `home/` を張る |
+| worktree の変更を一時確認 | `mise -C <worktree> bootstrap dotfiles apply --force` | 対象 worktree の `home/` へ一時的に切り替える（確認後は `mise run link` で本体へ戻す） |
+
+- `mise` の `dotfiles.root` は `source = "home"` を明示する構成では無視されるため、`[tasks.link]` で本体パスを `-C` に渡している
 
 ## `[tasks.toolchains]` と分けている理由
 
@@ -41,11 +56,11 @@ worktree から実行したときに `~` のリンクが worktree へ向いて�
 
 ## 注意点
 
-- worktree で編集中の `home/` を手元で試したいときは、merge するか `mise -C <worktree> bootstrap dotfiles apply --force` を直接実行する（`--force` なしだと本体への既存リンクと衝突する）
-  - 一時適用したまま worktree を消すと `~` のリンクが切れるため、確認が終わったら `mise run link` で本体の `home/` へ戻す
-- `mise` が入っていない環境でリンクを復旧したいときは [公式手順](https://mise.jdx.dev/installing-mise.html) で `mise` を導入し、`mise trust` してから `mise run link` を実行する
-- リンクの記録は各マシンの `~/.local/state/mise/dotfiles` に保存される
-  - 記録が壊れたときはこのファイルを消して `mise run link` をやり直すと復旧できるが、管理外になった古いリンクは `~` に残るため手動で消す
-- `--config-dir home/.config/mise` は `~/.config/mise` が未作成・空ディレクトリ・同一リンク先のいずれかである必要があるため、既存の実ディレクトリがある環境では先に `mise run link` でディレクトリリンクへ切り替える（worktree からの `install.sh` 実行もリンク先衝突で失敗する）
-- `~/.config/mise` がディレクトリリンクのため、マシン固有ファイル（`*.local.toml` 等）を置くと `home/.config/mise/` に現れる（運用上必要になったら `.gitignore` で除外する）
-- `lefthook` の `post-merge` から呼ぶ `mise run link` は、`mise` の `auto_install` がリポジトリの `mise.toml` にある `node` と `pnpm` を入れようとするため、オフライン環境では失敗することがある
+- **worktree の削除**: worktree を一時適用したまま消すと `~` のリンクが切れるため、確認後は `mise run link` で本体の `home/` へ戻す
+- **`~/.config/mise` の切り替え**: `--config-dir home/.config/mise` は `~/.config/mise` が未作成・空ディレクトリ・同一リンク先のいずれかである必要がある
+  - 既存の実ディレクトリがある環境では先に `mise run link` でディレクトリリンクへ切り替える（worktree からの `install.sh` 実行もリンク先衝突で失敗する）
+- **マシン固有設定の置き場**: `~/.config/mise` がディレクトリリンクのため、`*.local.toml` 等を置くと `home/.config/mise/` に現れる（必要になったら `.gitignore` で除外する）
+- **オフライン環境での `post-merge`**: `lefthook` から呼ぶ `mise run link` は、`mise` の `auto_install` が `mise.toml` の `node`・`pnpm` を入れようとするため失敗することがある
+- **復旧手順**:
+  - `mise` 未導入の環境: [公式手順](https://mise.jdx.dev/installing-mise.html) で `mise` を入れ、`mise trust` 後に `mise run link` を実行する
+  - 状態ファイル（`~/.local/state/mise/dotfiles`）が壊れたとき: 削除して `mise run link` をやり直す（管理外になった古いリンクは手動で消す）
