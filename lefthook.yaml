@@ -36,6 +36,9 @@ post-merge:
           - name: macos-defaults
             glob: "home/.config/mise/conf.d/macos.toml"
             run: '[ "$(uname -s)" != "Darwin" ] || mise bootstrap macos defaults apply --yes'
+          - name: grok-build-ide-app
+            glob: "scripts/darwin/grok_build_ide_app.sh"
+            run: '[ "$(uname -s)" != "Darwin" ] || bash ./scripts/darwin/grok_build_ide_app.sh'
     - name: skills
       glob: "home/skills-lock.json"
       run: pnpm skills

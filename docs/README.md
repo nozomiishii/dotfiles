@@ -16,6 +16,7 @@ aliases:
 - [Git の HTTPS 認証](GitのHTTPS認証.md): リモート通信を HTTPS（`gh`）に統一する理由と、`gh-login`・コミット署名との運用上の注意点
 - [mise によるパッケージ管理](miseによるパッケージ管理.md): `mise` への集約方針、1 ファイルにまとめる理由、運用上の注意点
 - [Raycast 設定の自動バックアップ](Raycast設定の自動バックアップ.md): `~/Desktop` を監視先にして自動 PR を作る仕組みと注意点
+- [Grok Build を常に IDE View で開く](<Grok Build を常に IDE View で開く.md>): Raycast の Project Manager 拡張から `--classic` で開くためのラッパー `.app` の仕組みと方針
 
 ## エージェント
 
