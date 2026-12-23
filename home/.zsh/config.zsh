@@ -1,20 +1,20 @@
-# Change Directory
+# ディレクトリ名だけで cd できるようにする
 setopt autocd
 
-# Change Directory history
+# cd の移動履歴をディレクトリスタックに記録する
 DIRSTACKSIZE=8
 setopt autopushd
 
-# Command history
+# コマンド履歴の保存先と件数
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 
-# Do not save duplicate history
+# 重複するコマンド履歴を保存しない
 setopt hist_ignore_all_dups
 
-# No history when starting command with space
+# 先頭がスペースのコマンドは履歴に残さない
 setopt hist_ignore_space
 
-# Share history between terminals
+# 複数のターミナル間でコマンド履歴を共有する
 setopt share_history

@@ -7,7 +7,7 @@ if command -v starship >/dev/null; then
   eval "$(starship init zsh)"
 fi
 
-# Initialize zsh's auto-completion system
+# zsh の補完システムを初期化する
 if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
   fpath=("/opt/homebrew/share/zsh/site-functions" $fpath)
 fi
@@ -15,7 +15,7 @@ autoload -Uz compinit
 zmodload -i zsh/complist
 compinit
 
-# carapace - multi-shell completion engine
+# carapace（複数シェル対応の補完エンジン）
 export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
 export CARAPACE_EXCLUDES='make'
 zstyle ':completion:*:*:make:*' tag-order targets
@@ -24,8 +24,8 @@ if command -v carapace >/dev/null; then
   source <(carapace _carapace zsh)
 fi
 
-# fzf-tab - replace zsh tab completion with fzf preview menu
-# Must be sourced after compinit and before zsh-syntax-highlighting.
+# fzf-tab（zsh のタブ補完を fzf プレビュー付きメニューに置き換える）
+# compinit の後、zsh-syntax-highlighting より前に読み込む必要がある
 brew_prefix="/opt/homebrew"
 if [[ -d "$brew_prefix" ]]; then
   fzf_tab_path="$brew_prefix/share/fzf-tab/fzf-tab.zsh"
@@ -38,13 +38,13 @@ if [[ -d "$brew_prefix" ]]; then
   fi
 fi
 
-# Set up fzf key bindings and fuzzy completion
+# fzf のキーバインドとファジー補完を有効にする
 if command -v fzf >/dev/null; then
   # shellcheck source=/dev/null
   source <(fzf --zsh)
 fi
 
-# Syntax Highlighting (must be sourced last)
+# シンタックスハイライト（他の補完プラグインより後に読み込む）
 if [[ -n "$brew_prefix" ]]; then
   zsh_syntax_highlighting_path="$brew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
   if [[ -r "$zsh_syntax_highlighting_path" ]]; then
@@ -63,7 +63,7 @@ source "$HOME/.zsh/alias/index.zsh"
 # Functions
 source "$HOME/.zsh/functions.zsh"
 
-# Ghostty shell integration
+# Ghostty シェル統合
 if [[ -n "$GHOSTTY_RESOURCES_DIR" ]]; then
   builtin source "/Applications/Ghostty.app/Contents/Resources/ghostty/shell-integration/zsh/ghostty-integration"
 fi

@@ -1,9 +1,9 @@
-# Create a directory and move it there
+# ディレクトリを作成してそのまま移動する
 mkcd() {
   mkdir -p "$@" && cd "$_"
 }
 
-# Copy current directory as `cd <path>` to clipboard
+# カレントディレクトリへの `cd <path>` をクリップボードにコピーする
 jf() {
   local payload="cd $(printf '%q' "$PWD")"
   printf '%s' "$payload" | pbcopy
