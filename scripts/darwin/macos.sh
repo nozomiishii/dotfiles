@@ -32,69 +32,6 @@ sudo pmset -c sleep 0
 sudo pmset -c tcpkeepalive 1
 
 # ----------------------------------------------------------------
-# Screenshot
-# ----------------------------------------------------------------
-echo "- 📸 Screenshot"
-
-# スクリーンショット撮影後の右下サムネイル表示をオフにする
-defaults write com.apple.screencapture show-thumbnail -bool false
-
-# ----------------------------------------------------------------
-# NSGlobalDomain(General)
-# ----------------------------------------------------------------
-echo "- 🐤 NSGlobalDomain(General)"
-
-# 外観をダークモードにする
-defaults write NSGlobalDomain AppleInterfaceStyle -string "Dark"
-
-# ウィンドウのタイトルバーをダブルクリックしたときの動作を「何もしない」にする
-defaults write NSGlobalDomain AppleActionOnDoubleClick -string "None"
-
-# Finder で全ファイルの拡張子を常に表示する
-defaults write NSGlobalDomain AppleShowAllExtensions -bool true
-
-# 警告音の音量を 0（消音）にする
-defaults write NSGlobalDomain com.apple.sound.beep.volume -int 0
-
-# キーボードナビゲーションを有効にする（Tab / Shift+Tab でボタンなどのコントロール間を移動）
-defaults write NSGlobalDomain AppleKeyboardUIMode -int 2
-
-# スペル自動修正とテキスト予測変換をオフにする
-defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
-defaults write NSGlobalDomain NSAutomaticTextCompletionEnabled -bool false
-
-# 文頭の自動大文字化をオフにする
-defaults write NSGlobalDomain NSAutomaticCapitalizationEnabled -bool false
-
-# スペース 2 回押しでのピリオド自動入力をオフにする
-defaults write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled -bool false
-
-# ----------------------------------------------------------------
-# Finder
-# ----------------------------------------------------------------
-echo "- 🗂 Finder" # killall Finder
-
-# Finder の既定の表示形式をアイコン表示（icnv）にする
-defaults write com.apple.Finder FXPreferredViewStyle -string "icnv"
-
-# Finder の下部ステータスバーを表示する
-defaults write com.apple.finder ShowStatusBar -bool true
-
-# Finder の下部パスバーを表示する
-defaults write com.apple.finder ShowPathbar -bool true
-
-# 新規 Finder ウィンドウで開くフォルダをホームディレクトリにする
-# 種別例: PfDo = 書類, PfID = iCloud Drive, PfLo = 任意パス
-defaults write com.apple.finder NewWindowTarget -string "PfLo"
-defaults write com.apple.finder NewWindowTargetPath -string "file:///Users/$USER"
-
-# Finder 検索時の既定の検索範囲を「現在のフォルダ」にする
-defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
-
-# ゴミ箱に入れて 30 日経った項目を自動削除する
-defaults write com.apple.finder "FXRemoveOldTrashItems" -bool "true"
-
-# ----------------------------------------------------------------
 # Security & Privacy
 # ----------------------------------------------------------------
 echo "- 👮 Security & Privacy"
@@ -217,16 +154,6 @@ echo '- 📡 Remote Login'
 sudo launchctl load -w \
   /System/Library/LaunchDaemons/ssh.plist
 sudo launchctl list com.openssh.sshd
-
-# ----------------------------------------------------------------
-# Loginwindow
-# ----------------------------------------------------------------
-echo '- 🪟 window'
-
-# 再ログイン時に前回のウィンドウを自動で開き直さない
-# (「ウィンドウを再度開く」をオフにしても、バッテリー切れなどで正常に終了しなかった後は前回のアプリが全部起動する。
-#  旧 LoginwindowLaunchesRelaunchApps キーは現行 macOS では読まれない)
-defaults write com.apple.loginwindow TALBlockSavingAndLaunch -bool true
 
 # ----------------------------------------------------------------
 # Killall
