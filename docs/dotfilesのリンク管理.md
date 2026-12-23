@@ -58,11 +58,15 @@ aliases:
 
 運用時の制約とトラブル時の復旧手順をまとめる。
 
-- **worktree の削除**: worktree を一時適用したまま消すと `~` のリンクが切れるため、確認後は `mise run link` で本体の `home/` へ戻す
-- **`~/.config/mise` の切り替え**: `--config-dir config/mise` は `~/.config/mise` が未作成・空ディレクトリ・同一リンク先のいずれかである必要がある
+### 運用時の制約
+
+- worktree を一時適用したまま消すと `~` のリンクが切れるため、確認後は `mise run link` で本体の `home/` へ戻す
+- `--config-dir config/mise` は `~/.config/mise` が未作成・空ディレクトリ・同一リンク先のいずれかである必要がある
   - 既存の実ディレクトリがある環境では先に `mise run link` でディレクトリリンクへ切り替える
-- **マシン固有設定の置き場**: `~/.config/mise` がディレクトリリンクのため、`*.local.toml` 等を置くと `config/mise/` に現れる（必要になったら `.gitignore` で除外する）
-- **オフライン環境での `post-merge`**: `lefthook` から呼ぶ `mise run link` は、`mise` の `auto_install` が `mise.toml` の `[tools]`（`node`・`pnpm` 等）を入れようとするため失敗することがある
-- **復旧手順**:
-  - `mise` 未導入の環境: [公式手順](https://mise.jdx.dev/installing-mise.html) で `mise` を入れ、`mise trust` 後に `mise run link` を実行する
-  - 状態ファイル（`~/.local/state/mise/dotfiles`）が壊れたとき: 削除して `mise run link` をやり直す（管理外になった古いリンクは手動で消す）
+- `~/.config/mise` がディレクトリリンクのため、マシン固有ファイル（`*.local.toml` 等）を置くと `config/mise/` に現れる（必要になったら `.gitignore` で除外する）
+- `lefthook` から呼ぶ `mise run link` は、`mise` の `auto_install` が `mise.toml` の `[tools]`（`node`・`pnpm` 等）を入れようとするため、オフライン環境では失敗することがある
+
+### 復旧手順
+
+- `mise` 未導入の環境では [公式手順](https://mise.jdx.dev/installing-mise.html) で `mise` を入れ、`mise trust` 後に `mise run link` を実行する
+- 状態ファイル（`~/.local/state/mise/dotfiles`）が壊れたときは削除して `mise run link` をやり直す（管理外になった古いリンクは手動で消す）
