@@ -4,7 +4,7 @@ node = "26.15.0"
 bun = "1.5.0"
 pnpm = "12.29.0"
 uv = "0.14.0"
-"op" = "2.43.0"
+"op" = "2.44.0"
 rust = { version = "1.100.1", components = ["rust-analyzer"] }
 go = "1.27.5"
 "npm:@antfu/ni" = "30.6.0"
