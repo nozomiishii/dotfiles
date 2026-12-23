@@ -25,7 +25,7 @@ agy = "1.5.32"
 carapace = "1.8.6"
 
 # Cross-shell prompt for astronauts https://starship.rs
-starship = "1.28.0"
+starship = "1.28.1"
 
 # Pluggable terminal workspace, with terminal multiplexer as the base feature https://zellij.dev/
 zellij = "0.46.1"
