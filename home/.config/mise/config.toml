@@ -12,46 +12,46 @@ go = "1.27.5"
 # mise の zsh 補完用
 usage = "7.7.0"
 
-# Antigravity CLI
+# Antigravity の CLI
 agy = "1.6.1"
 
-# Google Workspace CLI https://github.com/googleworkspace/cli
+# Google Workspace の CLI https://github.com/googleworkspace/cli
 "github:googleworkspace/cli" = "0.22.5"
 
-# A CLI for configuring 'Night Shift' on macOS https://github.com/smudge/nightlight
+# macOS の Night Shift を設定する CLI https://github.com/smudge/nightlight
 "github:smudge/nightlight" = "1.2.0"
 
-# Multi-shell multi-command argument completer https://carapace.sh
+# 複数シェル対応のコマンド引数補完ツール https://carapace.sh
 carapace = "1.8.6"
 
-# Cross-shell prompt for astronauts https://starship.rs
+# シェル共通の高速プロンプト https://starship.rs
 starship = "1.28.1"
 
-# Pluggable terminal workspace, with terminal multiplexer as the base feature https://zellij.dev/
+# プラグイン拡張できるターミナルマルチプレクサ https://zellij.dev/
 zellij = "0.46.1"
 
-# Agent multiplexer that lives in your terminal https://herdr.dev
+# ターミナル上で動くエージェントマルチプレクサ https://herdr.dev
 herdr = "0.9.5"
 
-# Command-line fuzzy finder written in Go https://github.com/junegunn/fzf
+# CLI 用のファジーファインダー https://github.com/junegunn/fzf
 fzf = "0.76.0"
 
-# GitHub command-line tool. https://github.com/cli/cli
+# GitHub 公式 CLI https://github.com/cli/cli
 gh = "2.108.0"
 
-# Cat(1) clone with syntax highlighting and Git integration. https://github.com/sharkdp/bat
+# シンタックスハイライトと Git 連携付きの cat 代替 https://github.com/sharkdp/bat
 bat = "0.27.0"
 
-# Syntax-highlighting pager for git, diff, grep output https://github.com/dandavison/delta
+# git / diff / grep 用のシンタックスハイライト付きページャー https://github.com/dandavison/delta
 delta = "0.25.0"
 
-# Review-first terminal diff viewer for agent-authored changesets https://hunk.dev/
+# エージェントによる変更のレビュー向けターミナル diff ビューア https://hunk.dev/
 hunk = "0.26.0"
 
-# Lightweight and flexible command-line JSON processor https://stedolan.github.io/jq/
+# 軽量な JSON 処理 CLI https://stedolan.github.io/jq/
 jq = "1.8.2"
 
-# Feature-rich command-line audio/video downloader https://github.com/yt-dlp/yt-dlp
+# 音声・動画ダウンローダー CLI https://github.com/yt-dlp/yt-dlp
 yt-dlp = "2026.12.12"
 
 # https://mise.jdx.dev/bootstrap/command-line-tools.html
@@ -109,184 +109,184 @@ stderr_path = "/tmp/raycast-backup.log"
 # ----------------------------------------------------------------
 # Prompt
 # ----------------------------------------------------------------
-# Fish shell like syntax highlighting for zsh https://github.com/zsh-users/zsh-syntax-highlighting
+# zsh 用のシンタックスハイライト https://github.com/zsh-users/zsh-syntax-highlighting
 "brew:zsh-syntax-highlighting" = "latest"
 
-# Replace zsh tab completion menu with fzf https://github.com/Aloxaf/fzf-tab
+# zsh のタブ補完メニューを fzf に置き換えるプラグイン https://github.com/Aloxaf/fzf-tab
 "brew:fzf-tab" = "latest"
 
-# Remote desktop app https://jumpdesktop.com/connect/
+# リモートデスクトップアプリ https://jumpdesktop.com/connect/
 "brew-cask:jump-desktop-connect" = "latest"
 
 # ----------------------------------------------------------------
 # Local packages
 # ----------------------------------------------------------------
-# GUI: Mesh VPN based on WireGuard https://tailscale.com/
+# WireGuard ベースのメッシュ VPN（GUI） https://tailscale.com/
 "brew-cask:tailscale-app" = "latest"
 
-# Send clickable macOS notifications from the command line https://github.com/julienXX/terminal-notifier
+# CLI からクリック可能な macOS 通知を送るツール https://github.com/julienXX/terminal-notifier
 "brew:terminal-notifier" = "latest"
 
-# Password manager that keeps all passwords secure behind one password. https://1password.com
+# パスワードマネージャー https://1password.com
 "brew-cask:1password" = "latest"
 
-# Terminal emulator that uses platform-native UI and GPU acceleration https://ghostty.org/
+# GPU アクセラレーション対応のネイティブターミナル https://ghostty.org/
 "brew-cask:ghostty" = "latest"
 
-# Terminal multiplexer with persistent sessions https://www.superlogical.com/rex
+# セッション永続化対応のターミナルマルチプレクサ https://www.superlogical.com/rex
 "brew-cask:rex-app" = "latest"
 
-# Japanese programming font combining JetBrains Mono and BIZ UDGothic https://github.com/yuru7/udev-gothic
+# JetBrains Mono と BIZ UDGothic を合成した日本語プログラミングフォント https://github.com/yuru7/udev-gothic
 "brew-cask:font-udev-gothic" = "latest"
 
-# Dictation tool including LLM reformatting https://superwhisper.com/
+# LLM 整形付きの音声入力アプリ https://superwhisper.com/
 "brew-cask:superwhisper" = "latest"
 
-# Speech-to-text system https://withaqua.com/
+# 音声入力アプリ https://withaqua.com/
 "brew-cask:aqua-voice" = "latest"
 
 # ----------------------------------------------------------------
 # Brew
 # ----------------------------------------------------------------
-# Modern replacement for ls. https://github.com/eza-community/eza
+# モダンな ls 代替 CLI https://github.com/eza-community/eza
 "brew:eza" = "latest"
 
-# Distributed revision control system. https://git-scm.com
+# 分散バージョン管理システム https://git-scm.com
 "brew:git" = "latest"
 
-# GNU grep, egrep and fgrep https://www.gnu.org/software/grep/
+# GNU 版 grep https://www.gnu.org/software/grep/
 "brew:grep" = "latest"
 
-# Dependencies app.sh | Select default apps for documents and URL schemes on macOS https://github.com/moretension/duti/
+# scripts/default_apps.sh 用: macOS の既定アプリを設定する CLI https://github.com/moretension/duti/
 "brew:duti" = "latest"
 
-# File change monitor used by local LaunchAgents https://github.com/emcrisostomo/fswatch
+# ローカル LaunchAgent で使うファイル変更監視ツール https://github.com/emcrisostomo/fswatch
 "brew:fswatch" = "latest"
 
-# Play, record, convert, and stream audio and video https://ffmpeg.org/
+# 音声・動画の変換・処理 CLI https://ffmpeg.org/
 "brew:ffmpeg" = "latest"
 
-# Web browser focusing on privacy https://brave.com/
+# プライバシー重視の Web ブラウザ https://brave.com/
 "brew-cask:brave-browser" = "latest"
 
-# Anthropic's official Claude AI desktop app https://www.anthropic.com/
+# Anthropic 公式 Claude デスクトップアプリ https://www.anthropic.com/
 "brew-cask:claude" = "latest"
 
-# Google's desktop app for managing coding agents https://antigravity.google/
+# Google のコーディングエージェント管理アプリ https://antigravity.google/
 "brew-cask:antigravity" = "latest"
 
-# Extensible coding agent for the terminal https://x.ai/build
+# ターミナル向けの拡張可能なコーディングエージェント https://x.ai/build
 "brew-cask:grok-build" = "latest"
 
-# Interactive terminal coding agent https://dev.meta.ai/
+# 対話型ターミナルコーディングエージェント https://dev.meta.ai/
 "brew-cask:muse-code" = "latest"
 
-# Minimal GUI for AI code agents https://t3.codes/
+# AI コーディングエージェント向けの軽量 GUI https://t3.codes/
 "brew-cask:t3-code" = "latest"
 
-# Replacement for Docker Desktop https://orbstack.dev/
+# Docker Desktop 代替の軽量コンテナ・Linux 実行環境 https://orbstack.dev/
 "brew-cask:orbstack" = "latest"
 
-# Knowledge base that works on top of a local folder of plain text Markdown files https://obsidian.md/
+# ローカル Markdown で管理するナレッジベース https://obsidian.md/
 "brew-cask:obsidian" = "latest"
 
-# App to write, plan, collaborate, and get organised https://www.notion.com/
+# ドキュメント・タスク管理アプリ https://www.notion.com/
 "brew-cask:notion" = "latest"
 
-# Voice and text chat software. https://discord.com
+# 音声・テキストチャットアプリ https://discord.com
 "brew-cask:discord" = "latest"
 
-# Collaborative interface design tool. https://www.figma.com
+# UI デザイン・プロトタイピングツール https://www.figma.com
 "brew-cask:figma" = "latest"
 
-# Product development and issue tracking app https://linear.app/
+# プロダクト開発・Issue 管理アプリ https://linear.app/
 "brew-cask:linear" = "latest"
 
-# OpenAI's official ChatGPT desktop app https://chatgpt.com/
+# OpenAI 公式 ChatGPT デスクトップアプリ https://chatgpt.com/
 "brew-cask:chatgpt" = "latest"
 
-# xAI's AI teammates that work across your apps and tools https://x.ai/bot
+# アプリ横断で動く xAI の AI アシスタント https://x.ai/bot
 "brew-cask:grok-bot" = "latest"
 
-# Web browser. https://www.google.com/chrome
+# Google 製 Web ブラウザ https://www.google.com/chrome
 "brew-cask:google-chrome" = "latest"
 
-# Google Cloud SDK https://cloud.google.com/sdk/
+# Google Cloud 公式 CLI https://cloud.google.com/sdk/
 "brew-cask:gcloud-cli" = "latest"
 
-# Client for the Google Drive storage service https://www.google.com/drive/
+# Google ドライブ同期クライアント https://www.google.com/drive/
 "brew-cask:google-drive" = "latest"
 
-# Collaboration platform for API development. https://www.postman.com
+# API 開発・テスト用クライアント https://www.postman.com
 "brew-cask:postman" = "latest"
 
-# Control your tools with a few keystrokes https://raycast.app/
+# キーボード操作中心のランチャーアプリ https://raycast.app/
 "brew-cask:raycast" = "latest"
 
-# Team communication and collaboration software. https://slack.com
+# チームチャットアプリ https://slack.com
 "brew-cask:slack" = "latest"
 
-# Native GUI tool for relational databases https://tableplus.com/
+# リレーショナル DB 向けネイティブ GUI クライアント https://tableplus.com/
 "brew-cask:tableplus" = "latest"
 
-# SSH client https://www.termius.com/
+# SSH クライアント https://www.termius.com/
 "brew-cask:termius" = "latest"
 
-# Open-source code editor. https://code.visualstudio.com
+# コードエディタ https://code.visualstudio.com
 "brew-cask:visual-studio-code" = "latest"
 
-# Write, edit, and chat about your code with AI (Cursor / Grok Build) https://cursor.sh/
+# AI 統合コードエディタ（Cursor / Grok Build） https://cursor.sh/
 "brew-cask:grok-build-app" = "latest"
 
-# Lock/unlock Apple computers using the proximity of a bluetooth low energy device https://github.com/ts1/BLEUnlock
+# Bluetooth 機器との距離で Mac を自動ロック・解除するツール https://github.com/ts1/BLEUnlock
 "brew-cask:bleunlock" = "latest"
 
-# Tool for using an iPad as a second display https://www.duetdisplay.com/
+# iPad をサブディスプレイ化するアプリ https://www.duetdisplay.com/
 "brew-cask:duet" = "latest"
 
-# Stream Mac windows to iPhone and iPad https://getsill.app/
+# Mac のウィンドウを iPhone / iPad へ配信するアプリ https://getsill.app/
 "brew-cask:saffsanity/sill/sill" = "latest"
 
-# Mozilla Firefox https://www.mozilla.org/firefox
+# Mozilla 製 Web ブラウザ https://www.mozilla.org/firefox
 "brew-cask:firefox" = "latest"
 
-# Messaging app with a focus on speed and security https://macos.telegram.org/
+# メッセージングアプリ https://macos.telegram.org/
 "brew-cask:telegram" = "latest"
 
-# VPN client for secure internet access and private browsing https://nordvpn.com/
+# VPN クライアント https://nordvpn.com/
 "brew-cask:nordvpn" = "latest"
 
-# Video communication and virtual meeting platform https://www.zoom.us/
+# ビデオ会議アプリ https://www.zoom.us/
 "brew-cask:zoom" = "latest"
 
-# Wallet desktop application to maintain multiple cryptocurrencies https://www.ledgerwallet.com/live
+# 暗号資産ハードウェアウォレット管理アプリ https://www.ledgerwallet.com/live
 "brew-cask:ledger-wallet" = "latest"
 
-# Music streaming service. https://www.spotify.com
+# 音楽ストリーミングアプリ https://www.spotify.com
 "brew-cask:spotify" = "latest"
 
-# Virtual machines UI using QEMU https://getutm.app/
+# QEMU ベースの仮想マシン GUI アプリ https://getutm.app/
 "brew-cask:utm" = "latest"
 
-# Tools for building Android applications https://developer.android.com/studio
+# Android アプリ開発 IDE https://developer.android.com/studio
 "brew-cask:android-studio" = "latest"
 
-# Free and open-source 3D creation suite. https://www.blender.org
+# オープンソースの 3DCG 制作ソフト https://www.blender.org
 "brew-cask:blender" = "latest"
 
-# Instant messaging application focusing on security https://signal.org/
+# セキュリティ重視のメッセージングアプリ https://signal.org/
 "brew-cask:signal" = "latest"
 
-# Multimedia player. https://www.videolan.org/vlc
+# メディアプレイヤー https://www.videolan.org/vlc
 "brew-cask:vlc" = "latest"
 
-# Virtualization tool https://github.com/insidegui/VirtualBuddy
+# Apple Silicon 向けの macOS 仮想化ツール https://github.com/insidegui/VirtualBuddy
 "brew-cask:virtualbuddy" = "latest"
 
-# Open-source software for live streaming and screen recording https://obsproject.com/
+# 配信・画面録画ソフト https://obsproject.com/
 "brew-cask:obs" = "latest"
 
-# Apple Brooklyn event inspired screen saver for Apple Silicon https://github.com/nozomiishii/Brooklyn
+# Apple Silicon 向け Brooklyn スクリーンセーバー https://github.com/nozomiishii/Brooklyn
 "brew-cask:nozomiishii/tap/brooklyn" = "latest"
 
 # Mac App Store アプリは mas で管理せず、App Store から手動でインストールする（docs/miseによるパッケージ管理.md）
