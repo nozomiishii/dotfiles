@@ -38,10 +38,6 @@ EnableStandardClickToShowDesktop = false
 # ----------------------------------------------------------------
 # Menu bar
 # ----------------------------------------------------------------
-[bootstrap.settings.macos.defaults.NSGlobalDomain]
-# 時刻表示を 12 時間表記（AM/PM）にする
-AppleICUForce12HourTime = true
-
 [bootstrap.settings.macos.defaults."com.apple.systemuiserver"]
 # Time Machine をメニューバーに表示する
 "NSStatusItem VisibleCC com.apple.menuextra.TimeMachine" = true
@@ -96,3 +92,78 @@ domain = "com.apple.controlcenter"
 key = "NowPlaying"
 host = "current"
 value = 8
+
+# ----------------------------------------------------------------
+# Screenshot
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
+# スクリーンショット撮影後の右下サムネイル表示をオフにする
+show-thumbnail = false
+
+# ----------------------------------------------------------------
+# General (NSGlobalDomain)
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+# 時刻表示を 12 時間表記（AM/PM）にする
+AppleICUForce12HourTime = true
+
+# 外観をダークモードにする
+AppleInterfaceStyle = "Dark"
+
+# ウィンドウのタイトルバーをダブルクリックしたときの動作を「何もしない」にする
+# （通常動作のウィンドウ拡大/縮小を試しているため一時コメントアウト）
+# AppleActionOnDoubleClick = "None"
+
+# Finder で全ファイルの拡張子を常に表示する
+AppleShowAllExtensions = true
+
+# 警告音の音量を 0（消音）にする
+"com.apple.sound.beep.volume" = 0.0
+
+# ダイアログやシステム設定のボタン等も含めて Tab / Shift + Tab でフォーカス移動し、
+# Space で押せるようにする（キーボードナビゲーション有効化）
+AppleKeyboardUIMode = 2
+
+# テキスト予測変換をオフにする（音声入力中心のため様子見でコメントアウト）
+# NSAutomaticTextCompletionEnabled = false
+
+# スペース 2 回押しでのピリオド自動入力をオフにする
+NSAutomaticPeriodSubstitutionEnabled = false
+
+# ----------------------------------------------------------------
+# Keyboard
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.keyboard]
+# スペル自動修正をオフにする（音声入力中心のため様子見でコメントアウト）
+# automatic_spelling_correction = false
+
+# 文頭の自動大文字化をオフにする
+automatic_capitalization = false
+
+# ----------------------------------------------------------------
+# Finder
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.finder]
+# Finder の下部ステータスバーを表示する
+show_status_bar = true
+
+# Finder の下部パスバーを表示する
+show_pathbar = true
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+# 新規 Finder ウィンドウ（⌘ + N 等）を開いたときに「最近使った項目」ではなく
+# ホームフォルダ（~）を表示する（PfHm = ホームフォルダ / PfAF = 最近使った項目）
+NewWindowTarget = "PfHm"
+
+# Finder 検索時の検索範囲を「現在のフォルダ」にする（SCcf = 現在のフォルダ / SCev = この Mac 全体）
+FXDefaultSearchScope = "SCcf"
+
+# ゴミ箱に入れて 30 日経った項目を自動削除する
+FXRemoveOldTrashItems = true
+
+# ----------------------------------------------------------------
+# Loginwindow
+# ----------------------------------------------------------------
+[bootstrap.settings.macos.defaults."com.apple.loginwindow"]
+# 再ログイン時に前回のウィンドウを自動で開き直さない
+TALBlockSavingAndLaunch = true
