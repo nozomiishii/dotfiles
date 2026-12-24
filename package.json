@@ -33,7 +33,7 @@
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "lefthook": "2.3.3",
-    "oxfmt": "0.83.0",
+    "oxfmt": "0.84.0",
     "remark-cli": "12.0.1",
     "typescript": "6.0.3"
   },
