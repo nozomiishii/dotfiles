@@ -58,7 +58,8 @@ unset brew_prefix fzf_tab_path zsh_syntax_highlighting_path
 source "$HOME/.zsh/config.zsh"
 
 # Aliases
-source "$HOME/.zsh/alias/index.zsh"
+source "$HOME/.zsh/alias/git.zsh"
+source "$HOME/.zsh/alias/alias.zsh"
 
 # Functions
 source "$HOME/.zsh/functions.zsh"
@@ -77,13 +78,10 @@ if command -v mise >/dev/null; then
 fi
 
 # pm（VS Code Project Manager のプロジェクトへ移動する CLI）
-# 旧インストーラの ~/.local/bin/pm（init 非対応）を踏むと fzf が起動してシェルが止まるため除外する
 export PM_CONFIG="$HOME/Code/nozomiishii/infra/projects.json"
-pm_bin="$(whence -p pm 2>/dev/null || true)"
-if [[ -n "$pm_bin" && "$pm_bin" != "${XDG_BIN_HOME:-$HOME/.local/bin}/pm" ]]; then
-  eval "$("$pm_bin" init zsh)"
+if (( $+commands[pm] )); then
+  eval "$(command pm init zsh)"
   # Option+j (ESC+j / ∆)
   bindkey -s '^[j' 'pm^M'
   bindkey -s '∆' 'pm^M'
 fi
-unset pm_bin

@@ -1,14 +1,6 @@
 # Aliases
 
 # ----------------------------------------------------------------
-# NeoVim
-# ----------------------------------------------------------------
-if command -v nvim >/dev/null 2>&1; then
-  alias vi="nvim"
-  alias vim="nvim"
-fi
-
-# ----------------------------------------------------------------
 # Open editors
 # ----------------------------------------------------------------
 alias fj="cursor --classic ."
@@ -114,7 +106,6 @@ crc!() {
 alias ghb="gh browse"
 alias ghp="gh pr view --web"
 alias ghpc="gh pr create --assignee @me --web"
-alias grmb="git branch --merged|egrep -v '\*|master|main|dev|develop|development|stag|staging|prod|production'|xargs git branch -d && git fetch --prune"
 alias gsta="git stash -u"
 alias ghv="bunx git-harvest@latest"
 alias ghv!="bunx git-harvest@latest --yolo"
@@ -128,9 +119,3 @@ alias nozo="pnpx nozo@latest"
 # Docker
 # ----------------------------------------------------------------
 alias dsp="docker system prune --all --volumes"
-
-# ----------------------------------------------------------------
-# terraform
-# ----------------------------------------------------------------
-alias tf="terraform"
-alias tg="terragrunt"
