@@ -154,9 +154,6 @@ stderr_path = "/tmp/raycast-backup.log"
 # 分散バージョン管理システム https://git-scm.com
 "brew:git" = "latest"
 
-# GNU 版 grep https://www.gnu.org/software/grep/
-"brew:grep" = "latest"
-
 # ローカル LaunchAgent で使うファイル変更監視ツール https://github.com/emcrisostomo/fswatch
 "brew:fswatch" = "latest"
 

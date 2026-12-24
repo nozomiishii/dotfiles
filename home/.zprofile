@@ -4,10 +4,6 @@ export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 # 言語・文字コード設定
 export LANG="en_US.UTF-8"
 
-# grep のハイライト設定
-export GREP_OPTIONS='--color=always'
-export GREP_COLOR='1;32'
-
 # man コマンドの出力を bat でシンタックスハイライトする
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 
@@ -15,7 +11,7 @@ export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 
 # OrbStack
-export DOCKER_HOST="unix:///Users/$USER/.orbstack/run/docker.sock"
+export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
 
 # Obsidian CLI
 export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
