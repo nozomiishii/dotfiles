@@ -23,10 +23,10 @@ cp home/AGENTS.md ~/.gemini/GEMINI.md
 mkdir -p ~/.grok
 cp home/AGENTS.md ~/.grok/AGENTS.md
 
-# Agents (skills)
-mkdir -p ~/.agents ~/.claude/skills
+# Agents (MCP)
+# 非公開スキルは brain リポジトリで管理しているため公開 tarball には含めない
+mkdir -p ~/.agents
 cp -R home/.agents/. ~/.agents/
-cp -R home/.agents/skills/. ~/.claude/skills/
 
 # mise
 if ! command -v mise >/dev/null 2>&1; then

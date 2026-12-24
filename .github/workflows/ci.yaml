@@ -45,7 +45,6 @@ jobs:
               - "mise.toml"
               - "scripts/**"
               - "config/mise/**"
-              - "home/skills-lock.json"
               - "package.json"
               - "pnpm-lock.yaml"
               - "pnpm-workspace.yaml"

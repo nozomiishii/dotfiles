@@ -19,7 +19,6 @@ aliases:
 
 ## エージェント
 
-- [外部スキルの管理](外部スキルの管理.md): `vercel-labs/skills` と `home/skills-lock.json` による配布と手動更新の方針
 - [Statusline 実装ガイド](statusline.md): Claude Code の statusline を編集・確認するときの手順
 
 ## 手順

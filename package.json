@@ -25,7 +25,6 @@
     "oxfmt": "oxfmt",
     "prepare": "lefthook install",
     "remark": "remark --silently-ignore --no-stdout --quiet",
-    "skills": "cd home && skills install --frozen-lockfile -a universal",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
@@ -36,7 +35,6 @@
     "lefthook": "2.3.3",
     "oxfmt": "0.83.0",
     "remark-cli": "12.0.1",
-    "skills": "1.11.0",
     "typescript": "6.0.3"
   },
   "devEngines": {

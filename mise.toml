@@ -10,12 +10,9 @@ lockfile = true
 [dotfiles]
 "~" = { source = "home", mode = "symlink-each", exclude = [
   ".DS_Store",
+  # 既存マシンに旧外部スキルの残骸が残っていても ~/.agents/skills（brain 側管理）へ干渉しないよう除外する
   ".agents/skills",
-  "skills-lock.json",
 ] }
-# Codex は個別の SKILL.md ではなく、skill ディレクトリの symlink のみをサポートする。
-# https://developers.openai.com/codex/skills#where-codex-loads-local-skills
-"~/.agents/skills" = { source = "home/.agents/skills", mode = "symlink" }
 # mise bootstrap --config-dir と同じディレクトリ単位リンクに揃える（home/ 外に置いて symlink-each の掃除対象から外す）
 "~/.config/mise" = { source = "config/mise", mode = "symlink" }
 # Cursor / Grok Build へ VS Code の設定・スニペットを共有する
@@ -45,7 +42,6 @@ description = "Set up language toolchains"
 run = [
   "mise install",
   "pnpm install --frozen-lockfile",
-  "pnpm skills",
   "bash ./scripts/toolchains/claude-code.sh",
 ]
 
