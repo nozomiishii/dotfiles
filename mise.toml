@@ -40,7 +40,7 @@ run = [
 
 [tasks.toolchains]
 description = "Set up language toolchains"
-# リンク張り直しは mise run link で別実行する。理由は
+# リンク張り直しは mise run update で別実行する。理由は
 # docs/dotfilesのリンク管理.md#taskstoolchains-と分けている理由
 run = [
   "mise install",
@@ -54,17 +54,11 @@ run = [
 description = "Clone GitHub repositories"
 run = 'gh api repos/nozomiishii/infra/contents/scripts/clone_github_repos.sh -H "Accept: application/vnd.github.raw" | bash'
 
-[tasks.link]
-description = "Symlink dotfiles to home directory"
-run = '''
-set -Ceuo pipefail
-
-# worktree から呼ばれても本体の home/ を張る
-common="$(git rev-parse --path-format=absolute --git-common-dir)"
-
-echo "🔗 dotfiles link"
-mise -C "${common%/.git}" bootstrap dotfiles apply --yes --force
-'''
+[tasks.update]
+description = "Pull dotfiles and apply changes via mise bootstrap"
+# sudo パスワード入力や外部インストーラのプロンプトを端末へ直接繋ぐため必須
+raw = true
+run = "mise bootstrap --update --yes --force-dotfiles --skip task"
 
 [tasks.antigravity-sync]
 description = "Sync Claude Code permissions into Antigravity config.json"

@@ -4,7 +4,8 @@ tags:
   - mise
 aliases:
   - シンボリックリンク
-  - mise run link
+  - mise run update
+  - mise bootstrap --update
   - GNU Stow
   - symlink-each
   - dotfiles apply
@@ -25,7 +26,7 @@ aliases:
 | `~/.config/mise`（ソース: `config/mise/`） | `symlink`（ディレクトリ単位） | `install.sh` の `--config-dir config/mise` と揃え、`mise bootstrap --update` でグローバル設定経由の pull を使えるようにする。`home/` 外に置くことで `symlink-each` のリンク掃除対象から外し、`mise/` や `.config/mise/` と違ってプロジェクト設定として二重読み込みされるのも防ぐ |
 | `~/Library/Application Support/Cursor/User` | `symlink-each`（ファイル単位） | `home/Library/Application Support/Code/User` を Cursor / Grok Build へ共有する |
 
-- `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force`（`bootstrap` 実行時は `--force-dotfiles`）で上書きする
+- `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force-dotfiles`（`dotfiles apply` 実行時は `--force`）で上書きする
 
 ## GNU Stow ではなく mise を使う理由
 
@@ -38,21 +39,21 @@ aliases:
 
 ## 実行方法の使い分け
 
-初期セットアップは `install.sh`、日常の再適用は `[tasks.link]`、worktree の一時確認は `dotfiles apply` を使い分ける。
+初期セットアップは `install.sh`、日常の更新は [mise.toml](../mise.toml) の `[tasks.update]`、worktree の一時確認は `dotfiles apply` を使い分ける。
 
 | 場面 | コマンド | 挙動 |
 | --- | --- | --- |
 | 初期セットアップ | [install.sh](../install.sh) | `mise bootstrap --from ... --from-dir ... --config-dir config/mise --force-dotfiles` で `~/.config/mise` と `home/` をまとめて展開 |
-| 日常の再適用・`lefthook` `post-merge` | `mise run link` | `git rev-parse --git-common-dir` で本体リポジトリを特定し、worktree から実行しても本体の `home/` を張る |
-| worktree の変更を一時確認 | `mise -C <worktree> bootstrap dotfiles apply --force` | 対象 worktree の `home/` へ一時的に切り替える（確認後は `mise run link` で本体へ戻す） |
+| 日常の更新 | 本体リポジトリで `mise run update` | `mise bootstrap --update --yes --force-dotfiles --skip task` で本体リポジトリの pull と差分適用をまとめて実行 |
+| worktree の変更を一時確認 | `mise -C <worktree> bootstrap dotfiles apply --force` | 対象 worktree の `home/`・`config/mise/` へ一時的に切り替える（確認後は本体リポジトリで `mise bootstrap dotfiles apply --yes --force` を実行して戻す） |
 
-- `mise` の `dotfiles.root` は `source = "home"` を明示する構成では無視されるため、`[tasks.link]` で本体パスを `-C` に渡している
+- `--skip task` により、日常の更新で毎回 `[tasks.bootstrap]`（`sudo nvram` 等）が走らないようにしている
 
 ## `[tasks.toolchains]` と分けている理由
 
 ツール更新のつもりで `mise run toolchains` を実行したときに、リンクを張り直さないようにするため。
 
-- `[tasks.toolchains]` に `[tasks.link]` を入れると、毎回 `--force` で `~` の実ファイルが確認なしに上書きされてしまう
+- `[tasks.toolchains]` に dotfiles 適用を入れると、毎回 `--force-dotfiles`（または `dotfiles apply --force`）で `~` の実ファイルが確認なしに上書きされてしまう
 
 ## 注意点
 
@@ -60,13 +61,14 @@ aliases:
 
 ### 運用時の制約
 
-- worktree を一時適用したまま消すと `~` のリンクが切れるため、確認後は `mise run link` で本体の `home/` へ戻す
-- `--config-dir config/mise` は `~/.config/mise` が未作成・空ディレクトリ・同一リンク先のいずれかである必要がある
-  - 既存の実ディレクトリがある環境では先に `mise run link` でディレクトリリンクへ切り替える
+- worktree を一時適用したまま消すと `~` と `~/.config/mise` のリンクが切れるため、確認後は本体リポジトリで `mise bootstrap dotfiles apply --yes --force` を実行して戻す
+- `--update` は本体リポジトリの作業ツリーがクリーンかつ upstream が設定されていることを前提とし、未コミットの変更や分岐があると適用前に停止する
+- `[bootstrap.hooks]` の `post-defaults`（`Dock` / `Finder` / `SystemUIServer` / `ControlCenter` の再起動）は設定に差分がなくても毎回走る
+- `--config-dir config/mise` は `~/.config/mise` が未作成・空ディレクトリ・同一リンク先のいずれかである必要があり、`mise run update` は `~/.config/mise` が本体リポジトリの `config/mise` へのディレクトリリンクであることを前提とする
+  - 既存の実ディレクトリがある環境では本体リポジトリで `mise bootstrap dotfiles apply --yes --force` を 1 回実行して切り替える
 - `~/.config/mise` がディレクトリリンクのため、マシン固有ファイル（`*.local.toml` 等）を置くと `config/mise/` に現れる（必要になったら `.gitignore` で除外する）
-- `lefthook` から呼ぶ `mise run link` は、`mise` の `auto_install` が `mise.toml` の `[tools]`（`node`・`pnpm` 等）を入れようとするため、オフライン環境では失敗することがある
 
 ### 復旧手順
 
-- `mise` 未導入の環境では [公式手順](https://mise.jdx.dev/installing-mise.html) で `mise` を入れ、`mise trust` 後に `mise run link` を実行する
-- 状態ファイル（`~/.local/state/mise/dotfiles`）が壊れたときは削除して `mise run link` をやり直す（管理外になった古いリンクは手動で消す）
+- `mise` 未導入の環境では [公式手順](https://mise.jdx.dev/installing-mise.html) で `mise` を入れ、`mise trust` 後に本体リポジトリで `mise bootstrap dotfiles apply --yes --force` を実行する
+- 状態ファイル（`~/.local/state/mise/dotfiles`）が壊れたときは削除して本体リポジトリで `mise run update`（または `mise bootstrap dotfiles apply --yes --force`）をやり直す（管理外になった古いリンクは手動で消す）

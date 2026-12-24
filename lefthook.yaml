@@ -15,26 +15,6 @@ post-merge:
   # 無関係なマージでスキップできるよう、マージ差分を各ジョブへ渡す。
   files: git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD
   jobs:
-    - name: mise-sync
-      group:
-        piped: true
-        jobs:
-          - name: symlink
-            glob: "home/**"
-            # home/ 配下の追加・削除時だけリンクを更新する。既存ファイルの編集はリンク先が
-            # すでに実体を指しているため張り直し不要。削除時は記録からリンク切れを掃除する。
-            files: git diff-tree -r --name-only --no-commit-id --diff-filter=AD ORIG_HEAD HEAD
-            run: mise run link
-          - name: packages
-            glob: "config/mise/config.toml"
-            interactive: true
-            run: MISE_TASK_RUN_AUTO_INSTALL=0 mise run packages
-          - name: launchd-agents
-            glob: "config/mise/config.toml"
-            run: '[ "$(uname -s)" != "Darwin" ] || mise bootstrap macos launchd-agents apply --yes'
-          - name: macos-defaults
-            glob: "config/mise/conf.d/macos.toml"
-            run: '[ "$(uname -s)" != "Darwin" ] || mise bootstrap macos defaults apply --yes'
     - name: skills
       glob: "home/skills-lock.json"
       run: pnpm skills
