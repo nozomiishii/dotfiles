@@ -303,5 +303,5 @@ run = "gh auth login --hostname github.com --git-protocol https --web --scopes n
 [settings]
 auto_update = true
 
-# 個人リポジトリ配下の mise 設定を自動で信頼する（外部・受託リポジトリは対象外とし、必要なときだけ個別に mise trust する）
+# 個人リポジトリ配下の mise 設定を自動で信頼する
 trusted_config_paths = ["~/Code/nozomiishii"]
