@@ -170,6 +170,20 @@
   "terraform.experimentalFeatures.validateOnSave": true,
 
   // ----------------------------------------------------------------
+  // HCL
+  // ----------------------------------------------------------------
+  // https://github.com/hashicorp/vscode-hcl/issues/98
+  "emeraldwalk.runonsave": {
+    "commands": [
+      {
+        "match": "\\.hcl$",
+        "cmd": "terragrunt hcl fmt --file ${file}",
+        "autoShowOutputPanel": "error",
+      },
+    ],
+  },
+
+  // ----------------------------------------------------------------
   // Prisma
   // ----------------------------------------------------------------
   "[prisma]": {
@@ -457,6 +471,19 @@
   // Github Copilot
   // ----------------------------------------------------------------
   "chat.viewSessions.enabled": false,
+
+  // ----------------------------------------------------------------
+  // Action Buttons
+  // ----------------------------------------------------------------
+  "actionButtons": {
+    "defaultColor": "#727072",
+    "commands": [
+      {
+        "name": "$(pencil) obsidian",
+        "command": "open \"obsidian://adv-uri?vault=brain&filepath=$(echo '${file}' | sed 's|.*/brain/||')\"",
+      },
+    ],
+  },
 
   // ----------------------------------------------------------------
   // Github Local Actions
