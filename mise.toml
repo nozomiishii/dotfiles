@@ -18,9 +18,12 @@ lockfile = true
 
 [tasks.bootstrap]
 description = "Run imperative setup steps after mise bootstrap"
+shell = "bash -eo pipefail -c"
 run = [
   "bash ./scripts/darwin/macos.sh",
-  "mise run toolchains",
+  "pnpm install --frozen-lockfile",
+  # 自動更新が効く公式ネイティブインストーラを使う https://code.claude.com/docs/en/setup
+  "curl -fsSL https://claude.ai/install.sh | bash",
   "swift ./scripts/darwin/default_apps.swift",
 ]
 
@@ -33,18 +36,6 @@ description = "Configure macOS settings"
 run = [
   "mise bootstrap --only files,firewall,macos-defaults,macos-launchd-agents --yes",
   "bash ./scripts/darwin/macos.sh",
-]
-
-[tasks.toolchains]
-description = "Set up language toolchains"
-shell = "bash -eo pipefail -c"
-# リンク張り直しは mise run update で別実行する。理由は
-# docs/dotfilesのリンク管理.md#taskstoolchains-と分けている理由
-run = [
-  "mise install",
-  "pnpm install --frozen-lockfile",
-  # 自動更新が効く公式ネイティブインストーラを使う https://code.claude.com/docs/en/setup
-  "curl -fsSL https://claude.ai/install.sh | bash",
 ]
 
 [tasks.repo]

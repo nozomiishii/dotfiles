@@ -49,12 +49,6 @@ aliases:
 
 - `--skip task` により、日常の更新で毎回 `[tasks.bootstrap]`（`sudo nvram` 等）が走らないようにしている
 
-## `[tasks.toolchains]` と分けている理由
-
-ツール更新のつもりで `mise run toolchains` を実行したときに、リンクを張り直さないようにするため。
-
-- `[tasks.toolchains]` に dotfiles 適用を入れると、毎回 `--force-dotfiles`（または `dotfiles apply --force`）で `~` の実ファイルが確認なしに上書きされてしまう
-
 ## 注意点
 
 運用時の制約とトラブル時の復旧手順をまとめる。
