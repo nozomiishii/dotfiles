@@ -21,6 +21,9 @@ agy = "1.6.1"
 # macOS の Night Shift を設定する CLI https://github.com/smudge/nightlight
 "github:smudge/nightlight" = "1.2.0"
 
+# VS Code Project Manager のプロジェクトへ移動する CLI https://github.com/nozomiishii/pm
+"github:nozomiishii/pm" = "0.2.8"
+
 # 複数シェル対応のコマンド引数補完ツール https://carapace.sh
 carapace = "1.8.6"
 

@@ -47,7 +47,6 @@ run = [
   "pnpm install --frozen-lockfile",
   "pnpm skills",
   "bash ./scripts/toolchains/claude-code.sh",
-  "bash ./scripts/toolchains/pm.sh",
 ]
 
 [tasks.repo]
