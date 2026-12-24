@@ -12,7 +12,7 @@ fi
 export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
 
-# 初回インストール専用。CI でチェックアウト済み PR を検証するときだけ環境変数で上書きする
+# 初回インストール専用。CI でチェックアウト済みリポジトリを検証するときだけ環境変数で上書きする
 DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/nozomiishii/dotfiles.git}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Code/nozomiishii/dotfiles}"
 

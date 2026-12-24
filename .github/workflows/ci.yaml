@@ -108,7 +108,6 @@ jobs:
           persist-credentials: false
 
       - name: Run install
-        if: github.event_name == 'pull_request'
         run: |
           DOTFILES_REPO="$(git config --get remote.origin.url)"
           DOTFILES_DIR="$PWD"
