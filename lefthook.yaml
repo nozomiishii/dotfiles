@@ -10,15 +10,6 @@
 extends:
   - node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml
 
-post-merge:
-  # post-merge は変更ファイル一覧を自動で渡さないため、glob だけでは絞り込めない。
-  # 無関係なマージでスキップできるよう、マージ差分を各ジョブへ渡す。
-  files: git diff-tree -r --name-only --no-commit-id ORIG_HEAD HEAD
-  jobs:
-    - name: skills
-      glob: "home/skills-lock.json"
-      run: pnpm skills
-
 pre-commit:
   parallel: true
   jobs:

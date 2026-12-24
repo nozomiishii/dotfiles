@@ -209,9 +209,6 @@ importers:
       remark-cli:
         specifier: 12.0.1
         version: 12.0.1(supports-color@9.4.0)
-      skills:
-        specifier: 1.11.0
-        version: 1.11.0
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -2354,9 +2351,6 @@ packages:
     resolution: {integrity: sha512-V6gygoYb/5EmNI+MEGrWkC+e6+Rr7mTmfHrxDbLzxQogBkgzo76rkok0Am6thgSF7Mv2nLOajAJj5vDJZEFn7g==}
     engines: {node: ^16.14.0 || >=18.0.0}
 
-  nostics@1.4.0:
-    resolution: {integrity: sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA==}
-
   npm-install-checks@6.3.0:
     resolution: {integrity: sha512-W29RiK/xtpCGqn6f3ixfRYGk+zRyr+Ew9F2E20BfXxT5/euLdA/Nm7fO7OeTGuAmTs30cpgInyJ0cYe708YTZw==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
@@ -2621,11 +2615,6 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  skills@1.11.0:
-    resolution: {integrity: sha512-vR7f/MGsM35UERuDF+puDh/7I4YtJEouYMnw1VplAeyvPLu9+sec4Cph6xsZbP0kUpQUEzczb1J5k1SUMFrfrw==}
-    engines: {node: '>=22.20.0'}
-    hasBin: true
-
   sort-object-keys@2.1.0:
     resolution: {integrity: sha512-SOiEnthkJKPv2L6ec6HMwhUcN0/lppkeYuN1x63PbyPRrgSPIuBJCiYxYyvWRTtjMlOi14vQUCGUJqS6PLVm8g==}
 
@@ -2729,10 +2718,6 @@ packages:
   tapable@2.3.6:
     resolution: {integrity: sha512-PLvwBVHOkT+I3o03s88ZTNf9xid1+7kS5qGKxIXUsC8iEfpmvRYCzptLiajDcpbS8tVmMUlAFQk9NdgF1UUQWA==}
     engines: {node: '>=6'}
-
-  tar@8.1.9:
-    resolution: {integrity: sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==}
-    engines: {node: '>=22'}
 
   text-table@0.2.0:
     resolution: {integrity: sha512-N+8UisAXDGk8PFXP4HAzVR9nbfmVJ3zYLAWiTIoqC5v5isinhr+r5uaO8+7r3BMfuNIufIsA7RdpVgacC2cSpw==}
@@ -5282,8 +5267,6 @@ snapshots:
       semver: 7.8.6
       validate-npm-package-license: 3.0.4
 
-  nostics@1.4.0: {}
-
   npm-install-checks@6.3.0:
     dependencies:
       semver: 7.8.6
@@ -5606,12 +5589,6 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  skills@1.11.0:
-    dependencies:
-      nostics: 1.4.0
-      tar: 8.1.9
-      yaml: 2.9.1
-
   sort-object-keys@2.1.0: {}
 
   sort-package-json@4.1.0:
@@ -5714,8 +5691,6 @@ snapshots:
   tailwindcss@4.3.5: {}
 
   tapable@2.3.6: {}
-
-  tar@8.1.9: {}
 
   text-table@0.2.0: {}
 

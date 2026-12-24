@@ -17,16 +17,16 @@ aliases:
 
 ## リンク構成
 
-基本はファイル単位（`symlink-each`）で展開し、制約がある 2 箇所だけディレクトリ単位（`symlink`）でリンクする。
+基本はファイル単位（`symlink-each`）で展開し、制約がある `~/.config/mise` だけディレクトリ単位（`symlink`）でリンクする。
 
 | 対象 | リンク方式 | 理由 |
 | --- | --- | --- |
 | `home/` → `~`（既定） | `symlink-each`（ファイル単位） | 外部ツールがディレクトリ内へ書き込んだファイルがリポジトリへ混ざるのを防ぐ |
-| `~/.agents/skills` | `symlink`（ディレクトリ単位） | Codex が個別ファイルリンクを読めない制約に合わせる |
 | `~/.config/mise`（ソース: `config/mise/`） | `symlink`（ディレクトリ単位） | `install.sh` の `--config-dir config/mise` と揃え、`mise bootstrap --update` でグローバル設定経由の pull を使えるようにする。`home/` 外に置くことで `symlink-each` のリンク掃除対象から外し、`mise/` や `.config/mise/` と違ってプロジェクト設定として二重読み込みされるのも防ぐ |
 | `~/Library/Application Support/Cursor/User` | `symlink-each`（ファイル単位） | `home/Library/Application Support/Code/User` を Cursor / Grok Build へ共有する |
 
 - `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force-dotfiles`（`dotfiles apply` 実行時は `--force`）で上書きする
+- グローバルスキル（`~/.agents/skills`・`~/.claude/skills`）のリンク管理は [brain のグローバルスキルの管理](https://github.com/nozomiishii/brain/blob/main/docs/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%AE%E7%AE%A1%E7%90%86.md) に任せる
 
 ## GNU Stow ではなく mise を使う理由
 

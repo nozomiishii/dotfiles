@@ -8,10 +8,6 @@ on:
       - "home/.agents/**"
       - "home/.claude/**"
       - "home/AGENTS.md"
-      - "home/skills-lock.json"
-      - "mise.toml"
-      - "package.json"
-      - "pnpm-lock.yaml"
       - "scripts/cloud/**"
   workflow_dispatch:
 
@@ -32,17 +28,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: Setup mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
-
-      - name: Install external skills
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm skills
 
       # cloud-setup tarball を作成して _site/ に配置
       - name: Build tarball
