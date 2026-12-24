@@ -14,7 +14,7 @@ aliases:
 
 # mise によるパッケージ管理
 
-日常使う CLI ツール・システム向け formula・macOS GUI アプリは [home/.config/mise/config.toml](../home/.config/mise/config.toml) にまとめ、リポジトリ固有の開発 CLI は各リポジトリの `mise.toml` に分けて [mise](https://mise.jdx.dev/) で導入から更新までを管理する。
+日常使う CLI ツール・システム向け formula・macOS GUI アプリは [config/mise/config.toml](../config/mise/config.toml) にまとめ、リポジトリ固有の開発 CLI は各リポジトリの `mise.toml` に分けて [mise](https://mise.jdx.dev/) で導入から更新までを管理する。
 
 ## 宣言先の使い分け
 
@@ -30,7 +30,7 @@ aliases:
 
 ## 1 ファイルにまとめる理由
 
-すべての `[bootstrap.packages]` は環境ごとにファイルを分けず、[home/.config/mise/config.toml](../home/.config/mise/config.toml) の 1 ファイルにまとめる。
+すべての `[bootstrap.packages]` は環境ごとにファイルを分けず、[config/mise/config.toml](../config/mise/config.toml) の 1 ファイルにまとめる。
 
 - `mise bootstrap packages prune` は読み込まれた設定に載っていないパッケージを削除対象にするため、ファイルを分けると読み込み条件次第で別ファイル側のアプリが誤って削除対象になる危険がある
 - 1 ファイルに集約すれば、[install.sh](../install.sh) でも日常の `mise run packages`・`prune` でも常に同じパッケージ一覧を参照できる
@@ -48,7 +48,7 @@ Mac App Store アプリは `mas:` バックエンド（[mise mas](https://mise.j
 通常の導入・更新・整理は [mise.toml](../mise.toml) の `[tasks.packages]` と `mise bootstrap` サブコマンドで行う。
 
 - `mise install` は `[bootstrap.packages]` を処理しないため、システムパッケージの適用・更新は `mise run packages`（および `lefthook` の `post-merge`）で実行する
-- `mise` の `brew:` / `brew-cask:` は Homebrew 本体（`brew` コマンド）を使わず `/opt/homebrew` に直接展開するため、ログインシェル（[home/.zprofile](../home/.zprofile)）と LaunchAgent（[home/.config/mise/config.toml](../home/.config/mise/config.toml) の `environment.PATH`）で `/opt/homebrew/bin` を `PATH` に通している
+- `mise` の `brew:` / `brew-cask:` は Homebrew 本体（`brew` コマンド）を使わず `/opt/homebrew` に直接展開するため、ログインシェル（[home/.zprofile](../home/.zprofile)）と LaunchAgent（[config/mise/config.toml](../config/mise/config.toml) の `environment.PATH`）で `/opt/homebrew/bin` を `PATH` に通している
 - Homebrew が導入した cask（`/opt/homebrew/Caskroom/<token>/.metadata` を持つもの）は `installed and managed by Homebrew` と判定されて `apply` / `upgrade` / `prune` の対象外になる。`mise` 管理（`.mise-cask.toml`）へ揃える場合は、対象の Caskroom ディレクトリ（`/opt/homebrew/Caskroom/<token>`）とアプリを取り除いたうえで `mise run packages` を実行する
 - `brew-cask` の `prune` は `mise` 自身が導入した未変更 cask のみを対象にし、自動更新アプリや `.pkg` 形式の cask（`tailscale-app`・`google-drive`・`nordvpn`・`zoom`・`jump-desktop-connect`）は自動削除しない
 - `brew:` のバージョン指定はバージョン付き formula 名（例: `postgresql@17`）のみ対応し、通常の formula と `brew-cask:` は常に実行時の最新版が入る

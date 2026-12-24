@@ -12,7 +12,8 @@ fi
 export LC_ALL=C.UTF-8
 export LANG=C.UTF-8
 
-DOTFILES_REPO="https://github.com/nozomiishii/dotfiles.git"
+# 初回インストール専用。CI でチェックアウト済み PR を検証するときだけ環境変数で上書きする
+DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/nozomiishii/dotfiles.git}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/Code/nozomiishii/dotfiles}"
 
 # ----------------------------------------------------------------
@@ -87,22 +88,6 @@ ensure_xcode_clt() {
   exit 1
 }
 
-clone_dotfiles_repo() {
-  if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
-    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    return
-  fi
-
-  if [[ -d "$DOTFILES_DIR/.git" ]]; then
-    echo "👨🏻‍🚀 Updating existing dotfiles repository..."
-    git -C "$DOTFILES_DIR" pull --rebase
-  else
-    echo "👨🏻‍🚀 Cloning dotfiles repository..."
-    git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
-  fi
-  SCRIPT_DIR="$DOTFILES_DIR"
-}
-
 # ----------------------------------------------------------------
 # Install
 # ----------------------------------------------------------------
@@ -126,16 +111,20 @@ echo -e "${reset}"
 request_admin_privileges
 ensure_mise
 ensure_xcode_clt
-clone_dotfiles_repo
-# mise.sh で ~/.config/mise/ を先にリンクしてから bootstrap 全体を実行する。
-# packages・files・firewall は dotfiles より前のステップで走るため先行リンクが必要。
-# リンク適用は [tasks.link] 1 箇所へ集約する方針のため dotfiles ステップはスキップする。
-bash "$SCRIPT_DIR/scripts/toolchains/mise.sh"
 # shims と /opt/homebrew を含めて後続タスクへ通す
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
-mise -C "$SCRIPT_DIR" bootstrap --yes --skip dotfiles
+# clone・~/.config/mise リンク・dotfiles 展開・パッケージ・macOS 設定・ツール導入を 1 コマンドで実行する
+# https://mise.jdx.dev/bootstrap/from-repository.html#global-config-elsewhere
+mise bootstrap \
+  --from "$DOTFILES_REPO" \
+  --from-dir "$DOTFILES_DIR" \
+  --config-dir config/mise \
+  --yes \
+  --force-dotfiles
+# 以降の mise run / lefthook 用に trust を永続化する
+mise trust "$DOTFILES_DIR/mise.toml"
 # 初期セットアップ時だけ設定対象アプリを開く（再実行される [tasks.bootstrap] には含めない）
-bash "$SCRIPT_DIR/scripts/darwin/open_config_apps.sh"
+bash "$DOTFILES_DIR/scripts/darwin/open_config_apps.sh"
 
 echo -e "${yellow}"
 printf '%s\n' \
@@ -162,13 +151,13 @@ printf '%s\n' \
   "📦 If package installation was interrupted:" \
   "" \
   "    run:" \
-  "      mise --cd \"$SCRIPT_DIR\" run packages" \
+  "      mise --cd \"$DOTFILES_DIR\" run packages" \
   "" \
   "" \
   "📦 After restarting, complete the remaining setup:" \
   "" \
   "    Follow the \"After installation\" section in:" \
-  "      $SCRIPT_DIR/README.md" \
+  "      $DOTFILES_DIR/README.md" \
   "" \
   ""
 echo -e "${reset}"
