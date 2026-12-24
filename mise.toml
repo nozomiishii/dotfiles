@@ -18,7 +18,11 @@ lockfile = true
 
 [tasks.bootstrap]
 description = "Run imperative setup steps after mise bootstrap"
-run = ["bash ./scripts/darwin/macos.sh", "mise run toolchains", "bash ./scripts/default_apps.sh"]
+run = [
+  "bash ./scripts/darwin/macos.sh",
+  "mise run toolchains",
+  "swift ./scripts/darwin/default_apps.swift",
+]
 
 [tasks.packages]
 description = "Install/upgrade mise-managed system packages"
