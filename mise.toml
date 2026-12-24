@@ -49,6 +49,7 @@ run = [
 
 [tasks.repo]
 description = "Clone GitHub repositories"
+shell = "bash -eo pipefail -c"
 run = 'gh api repos/nozomiishii/infra/contents/scripts/clone_github_repos.sh -H "Accept: application/vnd.github.raw" | bash'
 
 [tasks.update]
