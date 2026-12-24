@@ -1,2 +1,6 @@
 # https://pnpm.io/cli/config
+engineStrict: true
+initAuthorName: "Nozomi Ishii"
+initLicense: "UNLICENSED"
+initVersion: "0.0.0"
 savePrefix: ""

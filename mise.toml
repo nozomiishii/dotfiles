@@ -39,11 +39,7 @@ run = [
 description = "Set up language toolchains"
 # リンク張り直しは mise run update で別実行する。理由は
 # docs/dotfilesのリンク管理.md#taskstoolchains-と分けている理由
-run = [
-  "mise install",
-  "pnpm install --frozen-lockfile",
-  "bash ./scripts/toolchains/claude-code.sh",
-]
+run = ["mise install", "pnpm install --frozen-lockfile", "bash ./scripts/toolchains/claude-code.sh"]
 
 [tasks.repo]
 description = "Clone GitHub repositories"
