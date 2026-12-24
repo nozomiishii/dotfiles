@@ -7,7 +7,7 @@ uv = "0.14.0"
 "op" = "2.44.0"
 rust = { version = "1.100.1", components = ["rust-analyzer"] }
 go = "1.27.5"
-"npm:@antfu/ni" = "30.6.0"
+"npm:@antfu/ni" = "30.7.0"
 
 # mise の zsh 補完用
 usage = "7.7.0"
