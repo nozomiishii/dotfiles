@@ -19,17 +19,6 @@
   "projectManager.sortList": "Saved",
 
   // ----------------------------------------------------------------
-  // dev container
-  // ----------------------------------------------------------------
-  // linuxでは動くがmacOSでは動かない
-  // "terminal.integrated.profiles.linux": {
-  //   "zsh": { "path": "/usr/bin/zsh", "args": ["-l"] }
-  // },
-  // "terminal.integrated.defaultProfile.linux": "zsh",
-  // "dev.containers.defaultFeatures": {},
-  // "dev.containers.defaultExtensions": ["anthropic.claude-code"],
-
-  // ----------------------------------------------------------------
   // General
   // ----------------------------------------------------------------
   "workbench.startupEditor": "newUntitledFile",
@@ -142,17 +131,12 @@
   // ----------------------------------------------------------------
   // File associations
   // ----------------------------------------------------------------
-  // "files.associations": {
-  //   "flake.lock": "json",
-  //   "*.plist": "xml",
-  //   "vimrc": "viml",
-  //   ".actrc*": "properties",
-  //   ".tool-versions": "properties",
-  //   ".ssh/config": "ssh-config",
-  //   ".env*": "dotenv",
-  //   "*.ejs": "html",
-  //   "CODEOWNERS": "ignore"
-  // },
+  "files.associations": {
+    "*.ejs": "html",
+    "flake.lock": "json",
+    ".env*": "dotenv",
+    "CODEOWNERS": "ignore",
+  },
 
   // ----------------------------------------------------------------
   // Git
@@ -171,13 +155,6 @@
   // Docker
   // ----------------------------------------------------------------
   "docker.enableDockerComposeLanguageService": true,
-  "vs-kubernetes": {
-    "vscode-kubernetes.minikube-path.mac": "/Users/nozomiishii/.vs-kubernetes/tools/minikube/darwin-arm64/minikube",
-    "vscode-kubernetes.kubectl-path.mac": "/Users/nozomiishii/.vs-kubernetes/tools/kubectl/kubectl",
-  },
-  // "[dockerfile]": {
-  //   "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode"
-  // },
 
   // ----------------------------------------------------------------
   // Security - Dev container
@@ -194,7 +171,7 @@
   "terraform.experimentalFeatures.validateOnSave": true,
 
   // ----------------------------------------------------------------
-  //　HCL
+  // HCL
   // ----------------------------------------------------------------
   // https://github.com/hashicorp/vscode-hcl/issues/98
   "emeraldwalk.runonsave": {
@@ -380,19 +357,18 @@
   // ----------------------------------------------------------------
   // Extensions
   // ----------------------------------------------------------------
-  "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
   "liveServer.settings.donotShowInfoMsg": true,
   "lldb.suppressUpdateNotifications": true,
-  "gitlens.currentLine.enabled": false,
   "liveshare.presence": false,
-  "tabnine.experimentalAutoImports": true,
   "errorLens.enabledDiagnosticLevels": ["error", "warning"],
 
   // ----------------------------------------------------------------
-  // Github Pull Requests
+  // GitHub Pull Requests
   // ----------------------------------------------------------------
   "githubPullRequests.notifications": "pullRequests",
   "githubPullRequests.commentExpandState": "collapseAll",
+  "githubPullRequests.terminalLinksHandler": "github",
+  "githubPullRequests.pullBranch": "never",
 
   // ----------------------------------------------------------------
   // scaffdog
@@ -417,16 +393,6 @@
   "i18n-ally.translate.openai.apiModel": "gpt-4",
 
   // ----------------------------------------------------------------
-  // GitLens
-  // ----------------------------------------------------------------
-  "gitlens.views.scm.grouped.views": {
-    "stashes": false,
-  },
-  "gitlens.codeLens.enabled": false,
-  "gitlens.codeLens.authors.enabled": false,
-  "gitlens.codeLens.recentChange.enabled": false,
-
-  // ----------------------------------------------------------------
   // Go
   // ----------------------------------------------------------------
   "go.toolsManagement.autoUpdate": true,
@@ -439,11 +405,6 @@
     "javascript": "javascriptreact",
     "typescript": "typescriptreact",
   },
-  // ----------------------------------------------------------------
-  // Github pull requests
-  // ----------------------------------------------------------------
-  "githubPullRequests.terminalLinksHandler": "github",
-  "githubPullRequests.pullBranch": "never",
 
   // ----------------------------------------------------------------
   // vscode-icons
@@ -513,11 +474,6 @@
   "chat.viewSessions.enabled": false,
 
   // ----------------------------------------------------------------
-  // codeQL
-  // ----------------------------------------------------------------
-  "codeQL.telemetry.enableTelemetry": true,
-
-  // ----------------------------------------------------------------
   // Action Buttons
   // ----------------------------------------------------------------
   "actionButtons": {
@@ -544,13 +500,6 @@
   },
 
   // ----------------------------------------------------------------
-  // なんかこれ消しても消しても勝手に出てくる
-  // ----------------------------------------------------------------
-  "editor.tokenColorCustomizations": {
-    "textMateRules": [],
-  },
-
-  // ----------------------------------------------------------------
   // Cursor
   // ----------------------------------------------------------------
   "cursor.composer.shouldChimeAfterChatFinishes": false,
@@ -561,11 +510,6 @@
   // ----------------------------------------------------------------
   "claudeCode.preferredLocation": "panel",
   "claudeCode.selectedModel": "opus",
-  "files.associations": {
-    "*.ejs": "html",
-    "flake.lock": "json",
-    ".env*": "dotenv",
-  },
   "yaml.disableSchemaDetection": [
     "**/.github/workflows/*.yml",
     "**/.github/workflows/*.yaml",
@@ -586,6 +530,4 @@
   "extensions.supportAgentsWindow": {
     "monokai.theme-monokai-pro-vscode": true,
   },
-
-  ///////////////////////////////////////////////////////////////////
 }
