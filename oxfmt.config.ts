@@ -1,7 +1,7 @@
 // @see https://oxc.rs/docs/guide/usage/formatter/config
-// @see https://github.com/nozomiishii/configs/tree/main/packages/oxfmt-config
+// @see https://github.com/nozomiishii/config
 
-import nozomiishii from "@nozomiishii/oxfmt-config";
+import nozomiishii from "@nozomiishii/config/oxfmt";
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({

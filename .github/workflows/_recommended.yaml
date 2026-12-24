@@ -21,4 +21,4 @@ jobs:
       contents: read # actions/checkout でリポジトリを取得するため
       pull-requests: write # write: revert PR タイトル整形 / read: PR タイトル検証・変更ファイル取得（dorny/paths-filter）
       actions: read # zizmor の persona 監査と referenced_workflows 解決のため
-    uses: nozomiishii/workflows/.github/workflows/recommended.yaml@15d62a2814e6d9d9a48e1b78abf35bb3fcb9867f # v4.8.0
+    uses: nozomiishii/workflows/.github/workflows/recommended.yaml@b57c0fa6c3e725138cc40e0aa0d9a9d0ad8332e9 # v5.0.0
