@@ -20,7 +20,7 @@ lockfile = true
 description = "Install tools and dependencies"
 run = """
 mise install
-mise exec -- pnpm install
+pnpm install
 """
 
 [tasks.bootstrap]
