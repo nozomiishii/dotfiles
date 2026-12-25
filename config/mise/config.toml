@@ -306,7 +306,9 @@ raw = true
 run = "gh auth login --hostname github.com --git-protocol https --web --scopes notifications,workflow"
 
 [settings]
-auto_update = true
+# 公開直後の乗っ取り版を避けるため、Renovate と同じく 3 日経過した版だけを mise 本体の更新対象にする
+self_update.auto = true
+self_update.minimum_release_age = "3d"
 
 # 個人リポジトリ配下の mise 設定を自動で信頼する
 trusted_config_paths = ["~/Code/nozomiishii"]
