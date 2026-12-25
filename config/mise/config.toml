@@ -297,10 +297,6 @@ description = "Log in to GitHub CLI with required scopes"
 raw = true
 run = "gh auth login --hostname github.com --git-protocol https --web --scopes notifications,workflow"
 
-[tasks.raycast-import]
-description = "Open Raycast backup file to import settings and data"
-run = 'open -a Raycast "$HOME/.config/raycast/backup/Raycast.rayconfig"'
-
 [settings]
 auto_update = true
 

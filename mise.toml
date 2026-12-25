@@ -52,3 +52,7 @@ run = "mise bootstrap --update --yes --force-dotfiles --skip task"
 [tasks.antigravity-sync]
 description = "Sync Claude Code permissions into Antigravity config.json"
 run = "node ./scripts/sync-antigravity-permissions.ts"
+
+[tasks.raycast-import]
+description = "Open Raycast backup file to import settings and data"
+run = "open -a Raycast ./home/.config/raycast/backup/Raycast.rayconfig"

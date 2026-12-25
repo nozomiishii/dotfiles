@@ -41,4 +41,4 @@ Raycast の手動 export ファイルを受け取る監視先を `~/Desktop` に
   - 環境を切り替えたら一度実際に export して動作を確かめる
 - `~/Desktop` 全体の変更イベントが届くが、`.rayconfig` 以外のファイルは無視する
 - 環境変数 `RAYCAST_EXPORT_DIR` で監視先を実体のあるフォルダへ変えられるため、固定名（`Raycast.rayconfig`）を除外するガードを残している
-- `~/.config/raycast/backup/Raycast.rayconfig` へのシンボリックリンクは `mise run raycast-import` でインポート画面を開くときの参照先として使う
+- `~/.config/raycast/backup/` へのシンボリックリンクは Raycast 本体が読まないため、不要と判断したら外してよい
