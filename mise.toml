@@ -28,25 +28,28 @@ lefthook install
 [tasks.bootstrap]
 description = "Run imperative setup steps after mise bootstrap"
 shell = "bash -eo pipefail -c"
-run = [
-  "bash ./scripts/darwin/macos.sh",
-  "pnpm install --frozen-lockfile",
-  "lefthook install",
-  # 自動更新が効く公式ネイティブインストーラを使う https://code.claude.com/docs/en/setup
-  "curl -fsSL https://claude.ai/install.sh | bash",
-  "swift ./scripts/darwin/default_apps.swift",
-]
+run = """
+bash ./scripts/darwin/macos.sh
+pnpm install --frozen-lockfile
+lefthook install
+# 自動更新が効く公式ネイティブインストーラを使う https://code.claude.com/docs/en/setup
+curl -fsSL https://claude.ai/install.sh | bash
+swift ./scripts/darwin/default_apps.swift
+"""
 
 [tasks.packages]
 description = "Install/upgrade mise-managed system packages"
-run = ["mise bootstrap packages apply --yes", "mise bootstrap packages upgrade --yes"]
+run = """
+mise bootstrap packages apply --yes
+mise bootstrap packages upgrade --yes
+"""
 
 [tasks.macos]
 description = "Configure macOS settings"
-run = [
-  "mise bootstrap --only files,firewall,macos-defaults,macos-launchd-agents --yes",
-  "bash ./scripts/darwin/macos.sh",
-]
+run = """
+mise bootstrap --only files,firewall,macos-defaults,macos-launchd-agents --yes
+bash ./scripts/darwin/macos.sh
+"""
 
 [tasks.repo]
 description = "Clone GitHub repositories"
@@ -66,7 +69,7 @@ run = "node ./scripts/sync-antigravity-permissions.ts"
 [tasks.raycast-import]
 description = "Copy Raycast passphrase to clipboard and open backup file"
 shell = "bash -eo pipefail -c"
-run = [
-  'op read --no-newline "op://dotfiles/raycast/RAYCAST_EXPORT_PASSPHRASE" | pbcopy',
-  "open -a Raycast ./home/.config/raycast/backup/Raycast.rayconfig",
-]
+run = """
+op read --no-newline "op://dotfiles/raycast/RAYCAST_EXPORT_PASSPHRASE" | pbcopy
+open -a Raycast ./home/.config/raycast/backup/Raycast.rayconfig
+"""
