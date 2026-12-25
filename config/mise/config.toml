@@ -306,7 +306,7 @@ raw = true
 run = "gh auth login --hostname github.com --git-protocol https --web --scopes notifications,workflow"
 
 [settings]
-auto_update = true
+self_update.auto = true
 
 # 個人リポジトリ配下の mise 設定を自動で信頼する
 trusted_config_paths = ["~/Code/nozomiishii"]
