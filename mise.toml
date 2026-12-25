@@ -52,3 +52,11 @@ run = "mise bootstrap --update --yes --force-dotfiles --skip task"
 [tasks.antigravity-sync]
 description = "Sync Claude Code permissions into Antigravity config.json"
 run = "node ./scripts/sync-antigravity-permissions.ts"
+
+[tasks.raycast-import]
+description = "Copy Raycast passphrase to clipboard and open backup file"
+shell = "bash -eo pipefail -c"
+run = [
+  'op read --no-newline "op://dotfiles/raycast/RAYCAST_EXPORT_PASSPHRASE" | pbcopy',
+  "open -a Raycast ./home/.config/raycast/backup/Raycast.rayconfig",
+]
