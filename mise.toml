@@ -16,6 +16,13 @@ lockfile = true
   ".DS_Store",
 ] }
 
+[tasks.setup]
+description = "Install tools and dependencies"
+run = """
+mise install --locked
+mise exec -- pnpm install
+"""
+
 [tasks.bootstrap]
 description = "Run imperative setup steps after mise bootstrap"
 shell = "bash -eo pipefail -c"
