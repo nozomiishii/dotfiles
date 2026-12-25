@@ -30,8 +30,6 @@ description = "Run imperative setup steps after mise bootstrap"
 shell = "bash -eo pipefail -c"
 run = '''
 bash ./scripts/darwin/macos.sh
-pnpm install --frozen-lockfile
-lefthook install
 # 自動更新が効く公式ネイティブインストーラを使う https://code.claude.com/docs/en/setup
 curl -fsSL https://claude.ai/install.sh | bash
 swift ./scripts/darwin/default_apps.swift
