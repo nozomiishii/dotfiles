@@ -58,7 +58,16 @@ unset brew_prefix fzf_tab_path zsh_syntax_highlighting_path
 source "$HOME/.zsh/config.zsh"
 
 # Aliases
-source "$HOME/.zsh/alias/git.zsh"
+# oh-my-zsh の git プラグイン（config/mise/config.toml の [bootstrap.repos] で取得）
+if [[ -r "$HOME/.local/share/ohmyzsh/lib/git.zsh" && -r "$HOME/.local/share/ohmyzsh/plugins/git/git.plugin.zsh" ]]; then
+  # プロンプトは starship を使うため、oh-my-zsh 側の非同期プロンプトフックを無効化する
+  zstyle ':omz:alpha:lib:git' async-prompt no
+  # 上流スクリプト内のトップレベル local 変数がシェルへ漏れないよう無名関数内で読み込む
+  () {
+    source "$HOME/.local/share/ohmyzsh/lib/git.zsh"
+    source "$HOME/.local/share/ohmyzsh/plugins/git/git.plugin.zsh"
+  }
+fi
 source "$HOME/.zsh/alias/alias.zsh"
 
 # Functions

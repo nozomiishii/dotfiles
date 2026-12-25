@@ -61,6 +61,11 @@ yt-dlp = "2026.12.12"
 [bootstrap.macos]
 command_line_tools = true
 
+# https://mise.jdx.dev/bootstrap/repos.html
+[bootstrap.repos]
+# oh-my-zsh の git プラグイン（lib/git.zsh・plugins/git）を読み込むために取得する
+"~/.local/share/ohmyzsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git", depth = 1 }
+
 # Touch ID で sudo を認証する（macOS アップデートでも維持される sudo_local を管理）
 # https://mise.jdx.dev/bootstrap/files.html
 [bootstrap.files."/etc/pam.d/sudo_local"]
