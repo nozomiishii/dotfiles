@@ -109,6 +109,24 @@ alias ghpc="gh pr create --assignee @me --web"
 alias gsta="git stash -u"
 alias ghv="bunx git-harvest@latest"
 alias ghv!="bunx git-harvest@latest --yolo"
+# 直前のコミットだけ取り消し、変更はステージに残す
+alias greset="git reset --soft HEAD^"
+alias gdd="hunk diff"
+
+# 現在のブランチを main 最新へ rebase して同期する
+gmm() {
+  git stash push
+  git checkout main
+  git pull origin main
+  git checkout -
+  git rebase main
+
+  if git stash list | grep -q 'stash@{0}'; then
+    git stash pop
+  else
+    echo "No stash found, skipping git stash pop."
+  fi
+}
 
 # ----------------------------------------------------------------
 # nozo

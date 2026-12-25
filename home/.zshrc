@@ -68,7 +68,6 @@ if [[ -r "$HOME/.local/share/ohmyzsh/lib/git.zsh" && -r "$HOME/.local/share/ohmy
     source "$HOME/.local/share/ohmyzsh/plugins/git/git.plugin.zsh"
   }
 fi
-source "$HOME/.zsh/alias/git.zsh"
 source "$HOME/.zsh/alias/alias.zsh"
 
 # Functions
