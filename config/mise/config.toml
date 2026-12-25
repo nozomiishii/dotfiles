@@ -39,6 +39,9 @@ fzf = "0.76.0"
 # GitHub 公式 CLI https://github.com/cli/cli
 gh = "2.108.0"
 
+# GitHub Actions をローカルで実行する CLI https://github.com/nektos/act
+act = "0.2.99"
+
 # シンタックスハイライトと Git 連携付きの cat 代替 https://github.com/sharkdp/bat
 bat = "0.27.0"
 
