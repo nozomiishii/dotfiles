@@ -7,7 +7,6 @@
 # 依存パッケージのライフサイクルスクリプトの許可リスト
 allowBuilds:
   "@swc/core": false
-  lefthook: false
 
 # transitive dependencyをrootのnode_modulesまで巻き上げる
 publicHoistPattern:

@@ -3,6 +3,7 @@ node = "26.15.1"
 pnpm = "12.30.1"
 shellcheck = "0.12.0"
 shfmt = "3.15.0"
+lefthook = "2.3.3"
 
 [settings]
 lockfile = true
@@ -17,10 +18,11 @@ lockfile = true
 ] }
 
 [tasks.setup]
-description = "Install tools and dependencies"
+description = "Install tools, dependencies, and git hooks"
 run = """
 mise install
 pnpm install
+lefthook install
 """
 
 [tasks.bootstrap]
@@ -29,6 +31,7 @@ shell = "bash -eo pipefail -c"
 run = [
   "bash ./scripts/darwin/macos.sh",
   "pnpm install --frozen-lockfile",
+  "lefthook install",
   # 自動更新が効く公式ネイティブインストーラを使う https://code.claude.com/docs/en/setup
   "curl -fsSL https://claude.ai/install.sh | bash",
   "swift ./scripts/darwin/default_apps.swift",
