@@ -2,6 +2,12 @@
 
 macOS の開発環境セットアップを自動化する dotfiles リポジトリ。`home/` 内の dotfiles は mise の [\[dotfiles\]](https://mise.jdx.dev/dotfiles.html)（symlink-each）で `~` に、`config/mise/` は `~/.config/mise` にシンボリックリンクされる。
 
+## セットアップ
+
+```sh
+mise run setup
+```
+
 ## 設定の更新
 
 - `~/` 配下のファイルを新規作成・編集する前に、まず `home/` または `config/mise/` に対応するソースがないか確認し、あればそちらを編集する。
