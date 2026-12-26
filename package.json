@@ -23,7 +23,7 @@
     "lint": "pnpm eslint",
     "lint:fix": "pnpm eslint:fix",
     "oxfmt": "oxfmt",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
