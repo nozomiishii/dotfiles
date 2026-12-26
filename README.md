@@ -25,7 +25,7 @@ English | [日本語](README.ja.md)
 ### Install
 
 ```shell
-curl -fsSL https://dotfiles.nozo.sh | bash
+curl -fsSL https://dotfiles.nozomiishii.dev | bash
 ```
 
 ## After installation
