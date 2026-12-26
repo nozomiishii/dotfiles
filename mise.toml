@@ -29,9 +29,13 @@ lefthook install
 description = "Run imperative setup steps after mise bootstrap"
 shell = "bash -eo pipefail -c"
 run = '''
+# mise bootstrap で宣言できない macOS 設定（起動音・バッテリー・Night Shift）を適用する
 bash ./scripts/darwin/macos.sh
+
 # 自動更新が効く公式ネイティブインストーラを使う https://code.claude.com/docs/en/setup
 curl -fsSL https://claude.ai/install.sh | bash
+
+# 拡張子ごとの既定アプリを設定する
 swift ./scripts/darwin/default_apps.swift
 '''
 
