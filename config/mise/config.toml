@@ -189,6 +189,9 @@ stderr_path = "/tmp/raycast-backup.log"
 # Nous Research のオープンソース AI エージェントデスクトップアプリ https://hermesagent.com/desktop
 "brew-cask:hermes-desktop" = "latest"
 
+# AI コーディングエージェント向けのオーケストレーション IDE https://orca.dev/
+"brew-cask:stablyai/orca/orca" = "latest"
+
 # Docker Desktop 代替の軽量コンテナ・Linux 実行環境 https://orbstack.dev/
 "brew-cask:orbstack" = "latest"
 
