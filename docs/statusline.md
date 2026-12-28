@@ -14,10 +14,7 @@ Claude Code の statusline（[home/.claude/settings.json](../home/.claude/settin
 
 ## worktree の変更をローカルで確認する
 
-`~/.claude/statusline.sh` は通常、本体リポジトリの `home/` を指している（詳細は [dotfiles のリンク管理](dotfilesのリンク管理.md#注意点)）。
-
-- worktree で編集した `statusline.sh` を PR 前に試したいときは、`mise -C <worktree> bootstrap dotfiles apply --force` で一時的にリンクを向ける
-- 確認が終わったら本体リポジトリで `mise bootstrap dotfiles apply --yes --force` を実行して本体の `home/` へ戻す
+`~/.claude/statusline.sh` は通常、本体リポジトリの `home/` を指している。worktree で編集した `statusline.sh` を PR 前に試すときと、確認後に本体リポジトリへ戻すときのコマンドは [dotfiles のリンク管理](dotfilesのリンク管理.md#実行方法の使い分け) を参照する。
 
 ## 色やレイアウトの候補を見比べる
 
