@@ -17,8 +17,9 @@ macOS を入れ直す前に行う準備チェックリスト。上から順に�
 
 ## アプリ・CLI の後片付け
 
-- TablePlus: ライセンスを登録画面からライセンスを解除する
-- GitHub CLI（任意）: [GitHub CLI の認可一覧](https://github.com/settings/apps/authorizations) から失効できる（全マシンの `gh` トークンが無効になるため注意）
+- TablePlus: ライセンス登録画面からライセンスを解除する
+- GitHub CLI（任意）: [GitHub CLI の認可一覧](https://github.com/settings/apps/authorizations) から失効できる
+  - 失効すると全マシンの `gh` トークンが無効になるため注意する
 
 ## すべてのコンテンツと設定を消去
 

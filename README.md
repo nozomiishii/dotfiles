@@ -39,17 +39,17 @@ sudo reboot
 ## Required app setup
 
 - Raycast
-  - Just get ⌘ space working for now. Want movement to be smooth first. Login etc. later.
+  - Set up ⌘ Space first to move smoothly. Handle login and other settings later.
 
-- 1password
-  - Preferences > General > Keyboard shortcuts > show password: ⌥⌘X
+- 1Password
+  - Settings > General > Shortcuts > Show Quick Access: ⌥⌘X
 
 - Chrome
 - ChatGPT
 - Claude Code
 - Jump Desktop
 
-- Github login and download repositories
+- GitHub login and download repositories
 
 ```shell
 mise run gh-login
@@ -62,48 +62,16 @@ mise --cd "$HOME/Code/nozomiishii/dotfiles" run repo
 mise --cd "$HOME/Code/nozomiishii/infra" run gws-setup
 ```
 
-## Other app setup
-
-### 💻 System Preferences
+## System Settings
 
 - Screen Saver settings
-- Security & Privacy
-  - FileVault  
-    Click the lock to make changes > Turn on
+- Privacy & Security > FileVault > Turn On
 - Time Machine settings
 
-### 🫐 BLEUnlock
+## Other app setup
 
-- Device: Select your device
-- Unlock RSSI: -60dBm
-- Lock RSSI: -75dBm
-- Check 'Pause "Now Playing" while Locked'
-- Check 'Use Screensaver to Lock'
-- Check 'Launch at Login'
+Manual setup notes for optional apps are in [Optional app setup](docs/任意アプリの手動設定.md) (Japanese).
 
-### 🐵 Blender
+## Documentation
 
-- Sign in
-- Edit > Preferences > Add-ons > search "ID" to find "System: Blender ID authentication" >  
-  login!
-- [Download Blender Cloud add-on](https://cloud.blender.org/r/downloads/blender_cloud-latest-addon.zip)
-- Edit > Preferences > Add-ons > install >  
-  install Add-on "blender_cloud-X.XX.addon.zip"  
-   ⚠️ DO NOT UNZIP
-- Edit > Preferences > Input > Keyboard >  
-  Emulate Numpad
-
-### 🐸 Android Studio
-
-- Preferences > Editor > General > Font > Size >  
-  Font Size: 14
-- Plugins  
-  Monokai Pro Theme
-
-### 🍎 Xcode
-
-- Add Account
-- Preferences > Themes >  
-  Monokai Pro
-- Preferences > Navigation >  
-  Command-click on Code: Jumps to definition
+Design decisions, symlink management, package management, and maintenance guides are listed in [Documentation index](docs/README.md) (Japanese).

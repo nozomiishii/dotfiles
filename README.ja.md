@@ -39,17 +39,17 @@ sudo reboot
 ## 必須アプリの設定
 
 - Raycast
-  - ⌘ spaceができるようにだけしとく。とりあえず移動をスムーズにしたい。ログインとかは別途する。
+  - ⌘ Space が使えるようにだけしておく。まず移動をスムーズにし、ログインなどは後から行う。
 
-- 1password
-  - Preferences > General > Keyboard shortcuts > show password: ⌥⌘X
+- 1Password
+  - Settings > General > Shortcuts > Show Quick Access: ⌥⌘X
 
 - Chrome
 - ChatGPT
 - Claude Code
 - Jump Desktop
 
-- Github loginとレポジトリダウンロード
+- GitHub ログインとリポジトリのダウンロード
 
 ```shell
 mise run gh-login
@@ -62,48 +62,16 @@ mise --cd "$HOME/Code/nozomiishii/dotfiles" run repo
 mise --cd "$HOME/Code/nozomiishii/infra" run gws-setup
 ```
 
-## その他アプリの設定
-
-### 💻 システム設定
+## システム設定
 
 - スクリーンセーバーの設定
-- セキュリティとプライバシー
-  - FileVault  
-    鍵アイコンをクリックして変更を許可 > オン
-- Time Machineの設定
+- プライバシーとセキュリティ > FileVault > オンにする
+- Time Machine の設定
 
-### 🫐 BLEUnlock
+## その他アプリの設定
 
-- Device: デバイスを選択
-- Unlock RSSI: -60dBm
-- Lock RSSI: -75dBm
-- 「Pause "Now Playing" while Locked」にチェック
-- 「Use Screensaver to Lock」にチェック
-- 「Launch at Login」にチェック
+初期セットアップの必須項目に含めない任意アプリの手動設定は [任意アプリの手動設定](docs/任意アプリの手動設定.md) を参照する。
 
-### 🐵 Blender
+## ドキュメント
 
-- サインイン
-- Edit > Preferences > Add-ons > 「ID」で検索して「System: Blender ID authentication」を見つける >  
-  ログインしてください
-- [Blender Cloud add-on をダウンロード](https://cloud.blender.org/r/downloads/blender_cloud-latest-addon.zip)
-- Edit > Preferences > Add-ons > install >  
-  「blender_cloud-X.XX.addon.zip」をインストール  
-   ⚠️ 解凍しないでください
-- Edit > Preferences > Input > Keyboard >  
-  Emulate Numpad をオン
-
-### 🐸 Android Studio
-
-- Preferences > Editor > General > Font > Size >  
-  フォントサイズ: 14
-- Plugins  
-  Monokai Pro Theme をインストール
-
-### 🍎 Xcode
-
-- アカウントを追加
-- Preferences > Themes >  
-  Monokai Pro を選択
-- Preferences > Navigation >  
-  Command-click on Code: Jumps to definition に変更
+設計判断、リンク管理、パッケージ管理、運用手順は [ドキュメント一覧](docs/README.md) を参照する。
