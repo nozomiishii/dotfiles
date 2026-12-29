@@ -3,6 +3,9 @@
     "cloudflare": {
       "url": "https://mcp.cloudflare.com/mcp"
     },
+    "food": {
+      "url": "https://food.nozomiishii.dev/mcp"
+    },
     "mobbin": {
       "url": "https://api.mobbin.com/mcp"
     }
