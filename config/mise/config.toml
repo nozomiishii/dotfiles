@@ -34,7 +34,7 @@ starship = "1.28.1"
 herdr = "0.9.5"
 
 # CLI 用のファジーファインダー https://github.com/junegunn/fzf
-fzf = "0.76.0"
+fzf = "0.77.0"
 
 # GitHub 公式 CLI https://github.com/cli/cli
 gh = "2.108.0"
