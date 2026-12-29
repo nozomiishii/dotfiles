@@ -21,6 +21,7 @@
 - コピーして使う値は、1 つずつ別のメッセージで送る。
 - 操作手順は文章で続けずステップ形式で書く。
   - 複数作業をまとめず、1 作業ずつ完了を待ってから次へ進む。
+  - 前提になる作業（アカウントやトークンの作成など）を省略せず、最初の作業の手順から案内する。
   - 画面操作は公式ドキュメントなどで最新の画面名・ボタン名・項目名を確かめてから提案する。
 - 話題・依頼・手順・報告の対象には、実物（PR・issue・公式ドキュメント・外部サービスの管理画面・Figma の該当ページやノードなど）へ直接飛べる、内容が分かるラベル付きリンクを添える。
 - 外部 AI エージェントへの依頼や返信・結果確認は `/talk` スキルを使う。
@@ -94,6 +95,7 @@ GitHub PR や Figma などコメントスレッドがあるツールでの指摘
 ## シークレット管理
 
 - GitHub Secrets には `OP_SERVICE_ACCOUNT_TOKEN` だけを置く。
+  - 未登録のときは作成済みの vault・GitHub App を先に確かめ、不足している最初の作業から [1Password Service Account セットアップ](https://github.com/nozomiishii/brain/blob/main/brain/main/1Password%20Service%20Account%20%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97.md) に沿って案内する。GitHub App を使う場合は [GitHub App CI 連携](https://github.com/nozomiishii/brain/blob/main/brain/main/GitHub%20App%20CI%E9%80%A3%E6%90%BA.md) も参照する。
 - ブラウザに配る値は 1Password に入れない。
 - 1Password の参照 `op://<vault>/<item>/<section>/<field>` は、vault と item を kebab-case にして区切りごとに次で決める。
   - vault は配り先で決める。1 repo 専用なら repo 名、2 つ以上で共有するなら読む repo の組ごとの用途名、repo が無いプロジェクトはプロジェクト名。
