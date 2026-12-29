@@ -6,7 +6,6 @@
 
 # 依存パッケージのライフサイクルスクリプトの許可リスト
 allowBuilds:
-  "@swc/core": false
   esbuild: false
 
 # transitive dependencyをrootのnode_modulesまで巻き上げる
@@ -24,3 +23,8 @@ savePrefix: ""
 
 # ログ出力形式をカスタマイズ
 reporter: append-only
+
+# ロックファイルから消えたパッケージの許可設定を自動で削除する
+permissions:
+  unused: prune
+  rules: {}
