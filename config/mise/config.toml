@@ -39,6 +39,9 @@ fzf = "0.77.0"
 # GitHub 公式 CLI https://github.com/cli/cli
 gh = "2.108.0"
 
+# AWS 公式 CLI https://aws.amazon.com/cli/
+awscli = "2.44.8"
+
 # GitHub Actions をローカルで実行する CLI https://github.com/nektos/act
 act = "0.2.99"
 
