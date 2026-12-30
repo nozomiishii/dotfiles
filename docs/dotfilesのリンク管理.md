@@ -26,8 +26,8 @@ aliases:
   - `home/` の外（`config/mise/`）に置くことで `symlink-each` のリンク掃除対象から外し、プロジェクト設定として二重読み込みされるのも防ぐため
 - `~/.codex/config.toml` を `merge = true, prune = true` で部分マージする理由
   - Codex がマシン固有の `trust_level` や絶対パスを自動追記するため、シンボリックリンクではなく共有キーだけを同期する（ソースは `symlink-each` 対象外の `config/codex/config.toml` に置く）
-- `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force-dotfiles` または `dotfiles apply --force` で上書きする
-- グローバル `AGENTS.md`・場面別ガイド・スキルのリンク管理は [brain のグローバル設定の管理](https://github.com/nozomiishii/brain/blob/main/docs/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E8%A8%AD%E5%AE%9A%E3%81%AE%E7%AE%A1%E7%90%86.md) に任せる
+- `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force-dotfiles` または `dotfiles apply --force` で `~/.local/state/mise/dotfiles-backups/` へ退避して張り替える
+- グローバル設定（`~/.agents`・`~/AGENTS.md` など）のリンク管理は [brain のグローバル設定の管理](https://github.com/nozomiishii/brain/blob/main/docs/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E8%A8%AD%E5%AE%9A%E3%81%AE%E7%AE%A1%E7%90%86.md) に任せる
 
 ## GNU Stow ではなく mise を使う理由
 
