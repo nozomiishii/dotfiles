@@ -7,24 +7,10 @@ curl -fsSL "https://nozomiishii.github.io/dotfiles/cloud-setup.tar.gz" | tar xz
 
 # Claude Code
 mkdir -p ~/.claude
-cp home/AGENTS.md ~/AGENTS.md
 jq 'del(.statusLine, .sandbox)' home/.claude/settings.json >~/.claude/settings.json
 
-# Codex
-mkdir -p ~/.codex
-cp home/AGENTS.md ~/.codex/AGENTS.md
-
-# Antigravity / T3 Code
-mkdir -p ~/.gemini/config/rules
-cp home/AGENTS.md ~/.gemini/config/rules/AGENTS.md
-cp home/AGENTS.md ~/.gemini/GEMINI.md
-
-# Grok CLI
-mkdir -p ~/.grok
-cp home/AGENTS.md ~/.grok/AGENTS.md
-
 # Agents (MCP)
-# 非公開スキルは brain リポジトリで管理しているため公開 tarball には含めない
+# 非公開の共通 AGENTS.md・ガイド・スキルは brain リポジトリで管理しているため公開 tarball には含めない
 mkdir -p ~/.agents
 cp -R home/.agents/. ~/.agents/
 

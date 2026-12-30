@@ -7,7 +7,6 @@ on:
     paths:
       - "home/.agents/**"
       - "home/.claude/**"
-      - "home/AGENTS.md"
       - "scripts/cloud/**"
   workflow_dispatch:
 
@@ -34,7 +33,6 @@ jobs:
         run: |
           mkdir _site
           tar czf _site/cloud-setup.tar.gz \
-            home/AGENTS.md \
             home/.claude/settings.json \
             home/.agents/
 
