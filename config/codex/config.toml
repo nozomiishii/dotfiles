@@ -1,0 +1,9 @@
+[tui]
+alternate_screen = "always"
+
+# PR のマージは手動で行い、agent に実行させない
+[apps.github.tools."github.merge_pull_request"]
+enabled = false
+
+[apps.github.tools."github.enable_auto_merge"]
+enabled = false

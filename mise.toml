@@ -12,6 +12,8 @@ lockfile = true
 "~" = { source = "home", mode = "symlink-each", exclude = [".DS_Store"] }
 # mise bootstrap --config-dir と同じディレクトリ単位リンクに揃える（home/ 外に置いて symlink-each の掃除対象から外す）
 "~/.config/mise" = { source = "config/mise", mode = "symlink" }
+# Codex が trust_level 等を自動追記するため、共有キーだけ部分マージし削除キーも追従させる（home/ 外に置いて symlink-each から外す）
+"~/.codex/config.toml/shared" = { source = "config/codex/config.toml", merge = true, prune = true }
 # Cursor / Grok Build へ VS Code の設定・スニペットを共有する
 "~/Library/Application Support/Cursor/User" = { source = "home/Library/Application Support/Code/User", mode = "symlink-each", exclude = [
   ".DS_Store",

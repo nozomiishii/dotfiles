@@ -44,7 +44,7 @@ jobs:
               - "install.sh"
               - "mise.toml"
               - "scripts/**"
-              - "config/mise/**"
+              - "config/**"
               - "package.json"
               - "pnpm-lock.yaml"
               - "pnpm-workspace.yaml"
