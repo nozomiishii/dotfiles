@@ -26,7 +26,7 @@ aliases:
 | `[bootstrap.packages]`（`brew:` / `brew-cask:`） | `/opt/homebrew` に置く formula・cask（採用） | Homebrew 本体なしで公式ボトルや cask を直接取得でき、宣言を `mise` に統一できる | バージョン固定は不可。既存 Homebrew 導入済み cask と `.pkg` 形式 cask は `prune` で自動削除されない |
 | Homebrew（`Brewfile` + `brew bundle`） | formula / cask の一括管理（不採用） | `--force-cleanup` で未宣言 cask も含めて一括削除できる | `mise` とは別に Ruby 製 CLI の導入・管理が必要になる |
 
-- リポジトリ固有の開発・検証 CLI（`hadolint`・`shellcheck`・`awscli`・`stripe` 等）はグローバル設定に入れず、使うリポジトリ側の `mise.toml` に宣言する
+- 認証や日常操作でリポジトリ外からも使う CLI（`op`・`gh`・`awscli`・`gcloud-cli` 等）はグローバル設定に置き、リポジトリ固有の開発・検証 CLI（`hadolint`・`shellcheck`・`stripe` 等）は使うリポジトリ側の `mise.toml` に宣言する
 
 ## 1 ファイルにまとめる理由
 
