@@ -13,17 +13,19 @@ aliases:
 
 # dotfiles のリンク管理
 
-`home/` と `config/mise/` からホームディレクトリへのシンボリックリンクは [mise の dotfiles 機能](https://mise.jdx.dev/dotfiles.html)（[mise.toml](../mise.toml) の `[dotfiles]`）で管理する。編集時の基本ルールは [AGENTS.md](../AGENTS.md) を参照する。
+`home/` と `config/` からホームディレクトリへの展開（シンボリックリンク・部分マージ）は [mise の dotfiles 機能](https://mise.jdx.dev/dotfiles.html)（[mise.toml](../mise.toml) の `[dotfiles]`）で管理する。編集時の基本ルールは [AGENTS.md](../AGENTS.md) を参照する。
 
 ## リンク構成
 
-基本はファイル単位（`symlink-each`）で展開し、グローバル設定ディレクトリである `~/.config/mise` だけディレクトリ単位（`symlink`）でリンクする。対象一覧は [mise.toml](../mise.toml) の `[dotfiles]` で管理する。
+基本はファイル単位（`symlink-each`）で展開し、用途に応じてディレクトリ単位のリンク（`symlink`）や部分マージ（`merge = true, prune = true`）を使い分ける。対象一覧は [mise.toml](../mise.toml) の `[dotfiles]` で管理する。
 
 - ファイル単位（`symlink-each`）を基本にする理由
   - 外部ツールがディレクトリ内へ書き込んだファイルがリポジトリへ混ざるのを防ぐため
 - `~/.config/mise` だけディレクトリ単位（`symlink`）にする理由
   - [install.sh](../install.sh) の `--config-dir config/mise` と揃え、`mise run update` でグローバル設定経由の pull を使えるようにするため
   - `home/` の外（`config/mise/`）に置くことで `symlink-each` のリンク掃除対象から外し、プロジェクト設定として二重読み込みされるのも防ぐため
+- `~/.codex/config.toml` を `merge = true, prune = true` で部分マージする理由
+  - Codex がマシン固有の `trust_level` や絶対パスを自動追記するため、シンボリックリンクではなく共有キーだけを同期する（ソースは `symlink-each` 対象外の `config/codex/config.toml` に置く）
 - `~` に衝突する実ファイルがある場合はリポジトリ側を優先し、`--force-dotfiles` または `dotfiles apply --force` で上書きする
 - グローバルスキル（`~/.agents/skills`・`~/.claude/skills`）のリンク管理は [brain のグローバルスキルの管理](https://github.com/nozomiishii/brain/blob/main/docs/%E3%82%B0%E3%83%AD%E3%83%BC%E3%83%90%E3%83%AB%E3%82%B9%E3%82%AD%E3%83%AB%E3%81%AE%E7%AE%A1%E7%90%86.md) に任せる
 
@@ -44,9 +46,9 @@ aliases:
 | --- | --- | --- |
 | 初期セットアップ | [install.sh](../install.sh) | `~/.config/mise` のリンク作成と `home/` 展開、パッケージ・macOS 設定の導入をまとめて実行する |
 | 日常の更新 | 本体リポジトリで `mise run update` | 本体リポジトリの pull と差分適用をまとめて実行する |
-| 作業ツリーが汚れている状態でリンクだけ反映 | 本体リポジトリで `mise bootstrap dotfiles apply --yes --force` | git pull や他フェーズを走らせずシンボリックリンクだけ反映する |
-| worktree の変更を一時確認 | `mise -C <worktree> bootstrap dotfiles apply --force` | 対象 worktree の `home/`・`config/mise/` へ一時的にリンクを切り替える |
-| worktree 確認後に本体へ戻す | 本体リポジトリで `mise bootstrap dotfiles apply --yes --force` | リンク先を本体リポジトリの `home/`・`config/mise/` へ戻す |
+| 作業ツリーが汚れている状態で dotfiles だけ反映 | 本体リポジトリで `mise bootstrap dotfiles apply --yes --force` | git pull や他フェーズを走らせず `[dotfiles]`（リンク・部分マージ）だけ反映する |
+| worktree の変更を一時確認 | `mise -C <worktree> bootstrap dotfiles apply --force` | 対象 worktree の `home/`・`config/` を一時的に適用する |
+| worktree 確認後に本体へ戻す | 本体リポジトリで `mise bootstrap dotfiles apply --yes --force` | 本体リポジトリの `home/`・`config/` へ戻す |
 
 - `[tasks.update]` では `--skip task` を付けており、日常の更新で毎回 `[tasks.bootstrap]`（`sudo nvram` 等）が走らないようにしている
 

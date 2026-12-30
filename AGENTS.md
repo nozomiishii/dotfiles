@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-macOS の開発環境セットアップを自動化する dotfiles リポジトリ。`home/` 内の dotfiles は mise の [dotfiles](https://mise.jdx.dev/dotfiles.html)（`symlink-each`）で `~` に、`config/mise/` は `~/.config/mise` にシンボリックリンクされる。
+macOS の開発環境セットアップを自動化する dotfiles リポジトリ。`home/` と `config/` 配下の設定ファイルは mise の [dotfiles](https://mise.jdx.dev/dotfiles.html)（[mise.toml](mise.toml) の `[dotfiles]`）で `~` へ展開される。
 
 ## セットアップ
 
@@ -14,7 +14,7 @@ mise run setup
 
 ## 設定の更新
 
-- `~/` 配下のファイルを新規作成・編集する前に、まず `home/` または `config/mise/` に対応するソースがないか確認し、あればそちらを編集する。
+- `~/` 配下のファイルを新規作成・編集する前に、まず `home/` または `config/` に対応するソースがないか確認し、あればそちらを編集する。
 - シンボリックリンクの反映や `mise run update`（[mise.toml](mise.toml) の `[tasks.update]`）は通常、本体リポジトリで実行する。
   - worktree からリンクを適用したまま worktree を削除すると `~` や `~/.config/mise` のリンクが切れる。
   - worktree の変更を一時確認して戻すコマンドや実行方法の使い分けは [docs/dotfilesのリンク管理.md](docs/dotfilesのリンク管理.md#実行方法の使い分け) を参照する。
