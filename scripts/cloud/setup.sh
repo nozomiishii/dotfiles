@@ -5,14 +5,11 @@ set -euo pipefail
 
 curl -fsSL "https://nozomiishii.github.io/dotfiles/cloud-setup.tar.gz" | tar xz
 
+# 非公開の共通 AGENTS.md・ガイド・運用ルール・MCP 設定・スキルは brain リポジトリで管理しているため公開 tarball には含めない
+
 # Claude Code
 mkdir -p ~/.claude
 jq 'del(.statusLine, .sandbox)' home/.claude/settings.json >~/.claude/settings.json
-
-# Agents (MCP)
-# 非公開の共通 AGENTS.md・ガイド・スキルは brain リポジトリで管理しているため公開 tarball には含めない
-mkdir -p ~/.agents
-cp -R home/.agents/. ~/.agents/
 
 # mise
 if ! command -v mise >/dev/null 2>&1; then
