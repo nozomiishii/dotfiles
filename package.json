@@ -22,17 +22,19 @@
     "format:fix": "pnpm oxfmt .",
     "lint": "pnpm eslint",
     "lint:fix": "pnpm eslint:fix",
+    "lint:secret": "secretlint \"**/*\"",
     "oxfmt": "oxfmt",
     "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@nozomiishii/config": "1.5.0",
+    "@nozomiishii/config": "1.6.0",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
     "oxfmt": "0.84.0",
     "remark-cli": "12.0.1",
+    "secretlint": "15.5.0",
     "typescript": "6.0.3"
   },
   "devEngines": {
