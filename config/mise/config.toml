@@ -10,7 +10,7 @@ go = "1.27.5"
 "npm:@antfu/ni" = "30.7.0"
 
 # mise の zsh 補完用
-usage = "7.7.0"
+usage = "7.8.0"
 
 # Antigravity の CLI
 agy = "1.6.5"
