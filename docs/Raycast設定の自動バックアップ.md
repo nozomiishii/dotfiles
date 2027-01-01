@@ -25,8 +25,7 @@ Raycast の手動 export ファイルを受け取る監視先を `~/Desktop` に
   → 一時 worktree で home/.config/raycast/backup/Raycast.rayconfig を更新して PR 作成
   → 成功したら Desktop のファイルを削除（失敗時は通知が出て Desktop に残る）
   → t3 thread start で dotfiles プロジェクトの T3 Code セッションを開始
-  → セッションが PR の CI・マージを監視し、マージ後に各 Mac の main を最新化
-  → 作成元が Mac mini 以外なら、Mac mini で mise run raycast-import を実行してインポート画面を開く
+  → PR がマージされたら、Mac mini で mise run raycast-import を実行して報告
 ```
 
 ## 監視先を Desktop にしている理由
@@ -46,7 +45,7 @@ Raycast の手動 export ファイルを受け取る監視先を `~/Desktop` に
 
 | 選択肢 | 特徴 |
 | --- | --- |
-| 半自動（採用） | 既存の 1Password アプリ連携をそのまま使え、Raycast の UI 変更や Mac mini の画面ロックに左右されにくい。1Password がロック中で進まない場合はコマンド実行を案内する |
+| 半自動（採用） | 既存の 1Password アプリ連携をそのまま使え、Raycast の UI 変更や Mac mini の画面ロックに左右されにくい |
 | 完全自動（不採用） | 1Password Service Account やキーチェーンによる非対話取得と、アクセシビリティ権限を使った GUI 自動操作の保守が要る |
 
 ## 注意点
