@@ -29,7 +29,7 @@ jobs:
       contents: read # actions/checkout でリポジトリを取得するため
       pull-requests: read # dorny/paths-filter で PR の差分を読むため
     outputs:
-      install: ${{ steps.changes.outputs.install }}
+      src: ${{ steps.changes.outputs.src }}
     steps:
       - name: Get code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,7 +40,7 @@ jobs:
         id: changes
         with:
           filters: |
-            install:
+            src:
               - "install.sh"
               - "mise.toml"
               - "scripts/**"
@@ -94,7 +94,7 @@ jobs:
 
   install:
     needs: changes
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.install == 'true'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.src == 'true'
     runs-on: macos-latest
     timeout-minutes: 40
     permissions:
