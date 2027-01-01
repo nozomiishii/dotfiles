@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Raycast の手動 export を検知し、dotfiles の更新 PR を作る。
+# Raycast の手動 export を検知し、dotfiles の更新 PR 作成と T3 Code セッション開始を行う。
 # 常駐 watcher のため errexit は付けず、1 回の失敗で止めない (PR 作成側は set -Ceu)。
 set -uo pipefail
 
@@ -129,6 +129,41 @@ create_pr() (
   printf 'PR\t%s\n' "$url"
 )
 
+# T3 Code CLI の実体パスを解決する。LaunchAgent から ~/.local/bin 経由で見つからない場合に備え ~/.t3/bin/t3 も見る。
+resolve_t3_bin() {
+  if command -v t3 >/dev/null 2>&1; then
+    command -v t3
+  elif [ -x "$HOME/.t3/bin/t3" ]; then
+    printf '%s\n' "$HOME/.t3/bin/t3"
+  else
+    return 1
+  fi
+}
+
+# PR 作成後に T3 Code のセッションを開始し、マージ待ちと Mac mini への半自動適用を進める。
+start_t3_session() {
+  local url="$1" pr_number="${1##*/}" t3_bin source_host title thread_id
+  t3_bin="$(resolve_t3_bin)" || return 1
+
+  source_host="$(scutil --get ComputerName 2>/dev/null || hostname)"
+  title="Raycast 設定の反映 (#$pr_number)"
+  thread_id="$(
+    "$t3_bin" thread start --title "$title" "$repo_root" - <<EOF
+Raycast バックアップ PR を作成しました: $url
+作成元マシン: $source_host
+
+次の順で進めてください。
+
+1. pr スキルに従って、この PR に担当ラベルを付け、CI を確認してマージを待つ（T3 Code では watch_pull_request を until: "merged" で使う）。
+2. PR がマージされたら、pr スキルのマージ後手順に従って、手元と他マシン（Mac mini 等）の dotfiles リポジトリ本体の main を最新化する。
+3. 作成元マシンが Mac mini 自身でない場合、リンク済みの Mac mini（t3_environment_links で確認）の dotfiles リポジトリで \`mise run raycast-import\` を実行し、Raycast のインポート画面を開いてパスフレーズをクリップボードへコピーする。
+   - 1Password がロック中や承認待ちで 15 秒以内に進まない場合、または失敗した場合は中断し、Mac mini の dotfiles が最新である旨と、画面共有等で Mac mini の dotfiles リポジトリから \`mise run raycast-import\` を実行する手順を案内して終える。
+   - インポート画面を開けた場合は、画面共有等で貼り付けて確定するよう案内して終える。
+EOF
+  )" || return 1
+  printf 'Raycast backup: started T3 thread %s for %s\n' "$thread_id" "$url"
+}
+
 handle_export() {
   local candidate="$1" name="${1##*/}" identity dev inode file_key result url
 
@@ -163,7 +198,11 @@ handle_export() {
   case "$result" in
   PR$'\t'*)
     url="${result#*$'\t'}"
-    notify success "PRを作成しました" "$url" || true
+    if start_t3_session "$url"; then
+      notify success "PR を作成し、T3 Code セッションを開始しました" "$url" || true
+    else
+      notify failure "PR は作成しましたが、T3 Code セッションを開始できませんでした" "$url" || true
+    fi
     ;;
   NO_CHANGES) notify success "バックアップに変更はありませんでした" || true ;;
   esac
