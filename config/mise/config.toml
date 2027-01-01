@@ -52,7 +52,7 @@ bat = "0.27.0"
 delta = "0.25.0"
 
 # エージェントによる変更のレビュー向けターミナル diff ビューア https://hunk.dev/
-hunk = "0.26.0"
+hunk = "0.27.0"
 
 # 軽量な JSON 処理 CLI https://stedolan.github.io/jq/
 jq = "1.8.2"
