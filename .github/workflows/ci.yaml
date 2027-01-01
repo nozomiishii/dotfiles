@@ -4,7 +4,6 @@ on:
   schedule:
     # 毎週月曜 00:00 UTC（日本時間 09:00）に定期実行する
     - cron: "0 0 * * 1"
-  workflow_dispatch:
   push:
     branches:
       - main
@@ -94,7 +93,7 @@ jobs:
 
   install:
     needs: changes
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.changes.outputs.src == 'true'
+    if: github.event_name == 'schedule' || needs.changes.outputs.src == 'true'
     runs-on: macos-latest
     timeout-minutes: 40
     permissions:
