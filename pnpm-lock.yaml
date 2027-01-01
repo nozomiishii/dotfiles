@@ -189,8 +189,8 @@ importers:
         specifier: 21.3.0
         version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       '@nozomiishii/config':
-        specifier: 1.7.0
-        version: 1.7.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3))(@types/node@26.6.12)(@types/react@19.3.4)(@typescript-eslint/eslint-plugin@8.78.0(@typescript-eslint/parser@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@typescript-eslint/utils@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(oxfmt@0.84.0)(react@19.3.1)(remark-cli@12.0.1(supports-color@9.4.0))(secretlint@15.5.0(supports-color@9.4.0))(storybook@11.1.2(@types/react@19.3.4)(react@19.3.1))(supports-color@9.4.0)(typescript@6.0.3)
+        specifier: 1.8.0
+        version: 1.8.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3))(@types/node@26.6.12)(@types/react@19.3.4)(@typescript-eslint/eslint-plugin@8.78.0(@typescript-eslint/parser@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@typescript-eslint/utils@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(oxfmt@0.84.0)(react@19.3.1)(remark-cli@12.0.1(supports-color@9.4.0))(secretlint@15.5.0(supports-color@9.4.0))(storybook@11.1.2(@types/react@19.3.4)(react@19.3.1))(supports-color@9.4.0)(typescript@6.0.3)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -818,8 +818,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@nozomiishii/config@1.7.0':
-    resolution: {integrity: sha512-vbMIlNPWCnMONjan2KLDu4/vbvLxjUmLRtzNKWAr24XpAv8JzuBsH2Oez9E9WxcG5VZTvSsOTjzK+/dHISNQ9A==}
+  '@nozomiishii/config@1.8.0':
+    resolution: {integrity: sha512-wmmraGk18jJxZGW4RqMvvmHaYHVeKRcZykWlGQKDSy9VY3Z1qh2vyR4wy3f9WmyR5w1uFxY3fGAb94EEkVs+zQ==}
     peerDependencies:
       '@commitlint/cli': ^21.3.0
       '@vitest/browser-playwright': ^5.1.2
@@ -4242,7 +4242,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@nozomiishii/config@1.7.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3))(@types/node@26.6.12)(@types/react@19.3.4)(@typescript-eslint/eslint-plugin@8.78.0(@typescript-eslint/parser@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@typescript-eslint/utils@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(oxfmt@0.84.0)(react@19.3.1)(remark-cli@12.0.1(supports-color@9.4.0))(secretlint@15.5.0(supports-color@9.4.0))(storybook@11.1.2(@types/react@19.3.4)(react@19.3.1))(supports-color@9.4.0)(typescript@6.0.3)':
+  '@nozomiishii/config@1.8.0(@commitlint/cli@21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3))(@types/node@26.6.12)(@types/react@19.3.4)(@typescript-eslint/eslint-plugin@8.78.0(@typescript-eslint/parser@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(@typescript-eslint/utils@8.78.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(oxfmt@0.84.0)(react@19.3.1)(remark-cli@12.0.1(supports-color@9.4.0))(secretlint@15.5.0(supports-color@9.4.0))(storybook@11.1.2(@types/react@19.3.4)(react@19.3.1))(supports-color@9.4.0)(typescript@6.0.3)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
