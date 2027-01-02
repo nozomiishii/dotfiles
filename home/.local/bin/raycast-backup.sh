@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Raycast の手動 export を検知し、dotfiles の更新 PR を作る。
+# Raycast の手動 export を検知し、dotfiles の更新 PR 作成と T3 Code セッション開始を行う。
 # 常駐 watcher のため errexit は付けず、1 回の失敗で止めない (PR 作成側は set -Ceu)。
 set -uo pipefail
 
@@ -129,6 +129,33 @@ create_pr() (
   printf 'PR\t%s\n' "$url"
 )
 
+# T3 Code CLI の実体パスを解決する。LaunchAgent から ~/.local/bin 経由で見つからない場合に備え ~/.t3/bin/t3 も見る。
+resolve_t3_bin() {
+  if command -v t3 >/dev/null 2>&1; then
+    command -v t3
+  elif [ -x "$HOME/.t3/bin/t3" ]; then
+    printf '%s\n' "$HOME/.t3/bin/t3"
+  else
+    return 1
+  fi
+}
+
+# PR 作成後に T3 Code のセッションを開始し、マージ後の Mac mini への設定反映へつなげる。
+start_t3_session() {
+  local url="$1" pr_number="${1##*/}" t3_bin title thread_id
+  t3_bin="$(resolve_t3_bin)" || return 1
+
+  title="Raycast 設定の反映 (#$pr_number)"
+  thread_id="$(
+    "$t3_bin" thread start --title "$title" "$repo_root" - <<EOF
+$url
+
+この PR がマージされたら、Mac mini で \`mise run raycast-import\` を実行して報告してください。
+EOF
+  )" || return 1
+  printf 'Raycast backup: started T3 thread %s for %s\n' "$thread_id" "$url"
+}
+
 handle_export() {
   local candidate="$1" name="${1##*/}" identity dev inode file_key result url
 
@@ -163,7 +190,11 @@ handle_export() {
   case "$result" in
   PR$'\t'*)
     url="${result#*$'\t'}"
-    notify success "PRを作成しました" "$url" || true
+    if start_t3_session "$url"; then
+      notify success "PR を作成し、T3 Code セッションを開始しました" "$url" || true
+    else
+      notify failure "PR は作成しましたが、T3 Code セッションを開始できませんでした" "$url" || true
+    fi
     ;;
   NO_CHANGES) notify success "バックアップに変更はありませんでした" || true ;;
   esac

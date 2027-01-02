@@ -1,7 +1,7 @@
 # https://starship.rs/config/
 
 # スキーマに基づくエディタ補完を有効にする
-"$schema" = 'https://starship.rs/config-schema.json'
+"$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = false
 
@@ -20,44 +20,44 @@ $character
 
 # username と hostname は SSH 先でだけ表示する (ssh_only は既定値)
 [username]
-format = '[$user](bold yellow)@'
+format = "[$user](bold yellow)@"
 
 [hostname]
 ssh_only = true
-format = '[$hostname](bold yellow) '
+format = "[$hostname](bold yellow) "
 
 [character]
-success_symbol = '[→](bold green)'
-error_symbol = '[x](bold red)'
+success_symbol = "[→](bold green)"
+error_symbol = "[x](bold red)"
 
 [cmd_duration]
-format = '[$duration]($style) '
+format = "[$duration]($style) "
 show_notifications = true
 min_time_to_notify = 60_000
 
 [git_branch]
 format = '[git:\([($branch)](bold red)\)]($style) '
-style = 'bold blue'
+style = "bold blue"
 
 [git_state]
-style = 'bold red'
-format = '[$state( $progress_current/$progress_total)]($style) '
+style = "bold red"
+format = "[$state( $progress_current/$progress_total)]($style) "
 
 [git_commit]
-format = '[$hash$tag]($style) '
-style = 'bold blue'
-tag_symbol = 'tag: '
+format = "[$hash$tag]($style) "
+style = "bold blue"
+tag_symbol = "tag: "
 
 [git_status]
-format = '$conflicted[$ahead_behind](bold blue)$stashed$staged$deleted$renamed$modified$untracked'
-conflicted = '[~${count}](bold red) '
-ahead = '⇡${count} '
-behind = '⇣${count} '
-diverged = '⇡${ahead_count}⇣${behind_count} '
-up_to_date = ''
-untracked = '[?${count}](bold yellow) '
-stashed = '[*${count}](bold blue) '
-modified = '[!${count}](bold yellow) '
-staged = '[+${count}](bold yellow) '
-renamed = '[»${count}](bold yellow) '
-deleted = '[-${count}](bold yellow) '
+format = "$conflicted[$ahead_behind](bold blue)$stashed$staged$deleted$renamed$modified$untracked"
+conflicted = "[~${count}](bold red) "
+ahead = "⇡${count} "
+behind = "⇣${count} "
+diverged = "⇡${ahead_count}⇣${behind_count} "
+up_to_date = ""
+untracked = "[?${count}](bold yellow) "
+stashed = "[*${count}](bold blue) "
+modified = "[!${count}](bold yellow) "
+staged = "[+${count}](bold yellow) "
+renamed = "[»${count}](bold yellow) "
+deleted = "[-${count}](bold yellow) "
