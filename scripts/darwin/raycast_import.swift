@@ -336,13 +336,15 @@ guard let app = waitUntil(timeout: 10, { raycastApplication() }) else {
   failWithClipboardFallback(passphrase, "Raycast プロセスを検出できませんでした")
 }
 
-// Step 1: 「Import Settings & Data」画面の「Import ⌘\n↵」ボタンを押す（既にパスワード画面ならスキップ）
+// Step 1: 「Import Settings & Data」画面の「Import ⌘\n↵」ボタンを押す
+// 前回のインポート完了画面（Continue ↵）が残っている場合は先に閉じて開き直す
 enum InitialScreen {
   case importSelection(AXUIElement)
+  case previousSummary(AXUIElement)
   case passwordModal
 }
 
-let initialScreen: InitialScreen? = waitUntil(timeout: 15) {
+func detectInitialScreen(in app: NSRunningApplication) -> InitialScreen? {
   let elements = collectElements(in: raycastWindows(app))
   if findPasswordField(in: elements) != nil {
     return .passwordModal
@@ -350,7 +352,23 @@ let initialScreen: InitialScreen? = waitUntil(timeout: 15) {
   if let button = findButton(in: elements, exactTitle: "Import ⌘\n↵") {
     return .importSelection(button)
   }
+  if let continueButton = findButton(in: elements, titlePrefix: "Continue") {
+    return .previousSummary(continueButton)
+  }
   return nil
+}
+
+var initialScreen = waitUntil(timeout: 15) { detectInitialScreen(in: app) }
+
+if case .previousSummary(let continueButton) = initialScreen {
+  _ = AXUIElementPerformAction(continueButton, kAXPressAction as CFString)
+  Thread.sleep(forTimeInterval: 0.5)
+  _ = runProcess("/usr/bin/open", arguments: ["-a", "Raycast", configPath])
+  initialScreen = waitUntil(timeout: 15) {
+    let screen = detectInitialScreen(in: app)
+    if case .previousSummary = screen { return nil }
+    return screen
+  }
 }
 
 switch initialScreen {
@@ -361,7 +379,7 @@ case .importSelection(let button):
   }
 case .passwordModal:
   break
-case .none:
+case .previousSummary, .none:
   failWithClipboardFallback(passphrase, "Raycast のインポート画面を検出できませんでした")
 }
 
@@ -459,6 +477,13 @@ let finished = waitUntil(timeout: 120, interval: 0.5) { () -> Bool? in
 guard finished == true else {
   notify(.failure, "Raycast のインポート完了待ちがタイムアウトしました（Raycast 画面で進行状況を確認してください）")
   exit(1)
+}
+
+// 完了サマリ画面の「Continue ↵」が表示されていれば閉じておく
+if let continueButton = waitUntil(timeout: 3, {
+  findButton(in: collectElements(in: raycastWindows(app)), titlePrefix: "Continue")
+}) {
+  _ = AXUIElementPerformAction(continueButton, kAXPressAction as CFString)
 }
 
 notify(.success, "Raycast 設定のインポートが完了しました")
