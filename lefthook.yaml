@@ -9,3 +9,13 @@
 #   pnpx lefthook run --verbose post-merge
 extends:
   - node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml
+
+pre-commit:
+  jobs:
+    - name: swiftformat
+      glob: "*.swift"
+      run: swiftformat {staged_files}
+      stage_fixed: true
+    - name: swiftlint
+      glob: "*.swift"
+      run: swiftlint --strict --config .swiftlint.yaml --cache-path .swiftlint-cache {staged_files}
