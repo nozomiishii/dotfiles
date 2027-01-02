@@ -13,7 +13,7 @@ go = "1.27.5"
 usage = "7.8.0"
 
 # Antigravity の CLI
-agy = "1.6.5"
+agy = "1.6.6"
 
 # Google Workspace の CLI https://github.com/googleworkspace/cli
 "github:googleworkspace/cli" = "0.22.5"
