@@ -167,8 +167,11 @@ func openImportScreen(configPath: String) throws -> NSRunningApplication {
     guard run("/usr/bin/open", ["-a", "Raycast", configPath]).code == 0 else {
         throw ImportError("Raycast でバックアップファイルを開けませんでした")
     }
-    guard AXIsProcessTrusted() else {
-        throw ImportError("アクセシビリティ権限が無いため自動入力できません")
+    let promptKey = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
+    guard AXIsProcessTrustedWithOptions([promptKey: true] as CFDictionary) else {
+        throw ImportError(
+            "アクセシビリティ権限が無いため自動入力できません。表示されたダイアログから「システム設定を開く」を選び、実行元アプリを許可してから再実行してください",
+        )
     }
     guard let app = waitFor(timeout: 10, {
         NSRunningApplication.runningApplications(withBundleIdentifier: "com.raycast.macos").first
