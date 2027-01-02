@@ -25,7 +25,8 @@
     "lint:secret": "secretlint \"**/*\"",
     "oxfmt": "oxfmt",
     "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p userscripts/tsconfig.json --noEmit",
+    "userscript:build": "node ./scripts/build-userscripts.ts && pnpm oxfmt home/.config/tampermonkey"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
@@ -35,7 +36,9 @@
     "oxfmt": "0.85.0",
     "remark-cli": "12.0.1",
     "secretlint": "15.5.0",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vite-plugin-monkey": "9.0.1"
   },
   "devEngines": {
     "packageManager": {
