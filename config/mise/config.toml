@@ -49,7 +49,7 @@ act = "0.2.99"
 bat = "0.27.0"
 
 # git / diff / grep 用のシンタックスハイライト付きページャー https://github.com/dandavison/delta
-delta = "0.25.0"
+delta = "0.26.3"
 
 # エージェントによる変更のレビュー向けターミナル diff ビューア https://hunk.dev/
 hunk = "0.27.0"
