@@ -68,6 +68,9 @@ jobs:
       - name: Format check
         run: pnpm format
 
+      - name: Swift format check
+        run: swiftformat scripts --lint
+
   lint:
     runs-on: ubuntu-slim
     timeout-minutes: 10
@@ -87,6 +90,9 @@ jobs:
 
       - name: Lint
         run: pnpm lint
+
+      - name: Swift lint
+        run: swiftlint --strict --config .swiftlint.yaml --cache-path .swiftlint-cache scripts
 
       - name: Typecheck
         run: pnpm typecheck

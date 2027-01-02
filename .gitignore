@@ -21,5 +21,8 @@ lefthook-local.yaml
 *.log
 *.log.*
 
+# SwiftLint
+.swiftlint-cache/
+
 # Worktree
 .worktrees/
