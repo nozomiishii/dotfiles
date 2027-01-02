@@ -10,10 +10,10 @@ go = "1.27.5"
 "npm:@antfu/ni" = "30.7.0"
 
 # mise の zsh 補完用
-usage = "7.7.0"
+usage = "7.8.0"
 
 # Antigravity の CLI
-agy = "1.6.4"
+agy = "1.6.5"
 
 # Google Workspace の CLI https://github.com/googleworkspace/cli
 "github:googleworkspace/cli" = "0.22.5"
@@ -40,7 +40,7 @@ fzf = "0.77.0"
 gh = "2.108.0"
 
 # AWS 公式 CLI https://aws.amazon.com/cli/
-awscli = "2.44.8"
+awscli = "2.44.9"
 
 # GitHub Actions をローカルで実行する CLI https://github.com/nektos/act
 act = "0.2.99"
@@ -52,7 +52,7 @@ bat = "0.27.0"
 delta = "0.25.0"
 
 # エージェントによる変更のレビュー向けターミナル diff ビューア https://hunk.dev/
-hunk = "0.26.0"
+hunk = "0.27.0"
 
 # 軽量な JSON 処理 CLI https://stedolan.github.io/jq/
 jq = "1.8.2"

@@ -32,7 +32,7 @@
     "@nozomiishii/config": "1.8.0",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
-    "oxfmt": "0.84.0",
+    "oxfmt": "0.85.0",
     "remark-cli": "12.0.1",
     "secretlint": "15.5.0",
     "typescript": "6.0.3"
